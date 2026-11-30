@@ -65,7 +65,7 @@
 | [ ] | A11 Android 실기기 게이트(사용자 기기): 시스템 터치음 ON에서 숫자패드·툴바 이중음 없음, 200회 연타 뒤에도 소리와 앱이 정상 | 사용자 | - | 실기기 확인 기록 |
 | [x] | A12 번들·Android 앱 ID `com.jang.sudoku` → `io.minbuild.sudoku`(2026-10-26, 사용자 요청). pbxproj·build.gradle.kts·Kotlin 패키지·`ios_config_test` | AI | - | `ios_config_test` 통과, `grep com.jang` 코드 0건 |
 | [x] | A13 앱 이름 World Sudoku(2026-11-30, 사용자 요청): iOS `CFBundleDisplayName`·`InfoPlist.xcstrings`, Android `android:label`, ARB `appTitle`·`footer` 33개 언어, JANG 배지 삭제. 번들 ID·저장 키(`sudoku_jang_*`)는 그대로 | AI | - | `arb_test` 브랜드 검사 |
-| [x] | A14 세계 도전(도시별 월간 1등): 지도 데이터 `tool/gen_world.dart`(Natural Earth), 일시정지 없는 도전·시도마다 다른 대칭 변환 퍼즐·서버 시작 시각 대조·난이도별 하한·App Check, 재도전권 IAP. 지도 그림(Gemini 랜드마크 33개·구름·핀·왕관, 아무 도시 버튼) | AI | - | `test/services/city`, `test/screens/world_screen_test.dart`, `test/services/world_data_test.dart`(랜드마크 도시·그림), `layout_test` 세계 도전 |
+| [x] | A14 세계 도전(도시별 월간 1등): 지도 데이터 `tool/gen_world.dart`(Natural Earth), 일시정지 없는 도전·시도마다 다른 대칭 변환 퍼즐·서버 시작 시각 대조·난이도별 하한·App Check, 재도전권 IAP. 지도 그림(Gemini 랜드마크 328개·구름·핀·왕관, 아무 도시 버튼, 랜드마크는 보일 때 읽기) | AI | - | `test/services/city`, `test/screens/world_screen_test.dart`, `test/services/world_data_test.dart`(랜드마크 도시·그림), `test/services/map_art_test.dart`(메모리 캐시), `layout_test` 세계 도전 |
 
 ## B. 서명
 

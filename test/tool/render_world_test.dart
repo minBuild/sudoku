@@ -28,7 +28,7 @@ void main() {
     // 지도 그림을 파일에서 디코딩해 넣는다.
     final art = <String, ui.Image>{};
     await tester.runAsync(() async {
-      for (final s in MapArt.sprites) {
+      for (final s in [...MapArt.sprites, ...MapArt.landmarks.values]) {
         final codec = await ui.instantiateImageCodec(
           File(MapArt.asset(s)).readAsBytesSync(),
         );

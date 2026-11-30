@@ -193,12 +193,23 @@ class _WorldMapState extends State<WorldMap> with TickerProviderStateMixin {
   void _onTapUp(TapUpDetails d) {
     final p = d.localPosition;
     final s = _scale;
+    final w = widget;
+    final shown = MapArt.loaded.value == null
+        ? const <String, Rect>{}
+        : _visibleLandmarks(w.data, _content, s);
+    final hidden = _coverTest(shown, {
+      ...shown.keys,
+      ...w.champ,
+      ...w.played,
+      ?w.selected,
+    });
     City? nearest(double radius) {
       City? best;
       var bestD = radius;
-      for (final c in widget.data.cities) {
-        final dx = c.x * _content.width - p.dx;
-        final dy = c.y * _content.height - p.dy;
+      for (final c in w.data.cities) {
+        final at = Offset(c.x * _content.width, c.y * _content.height);
+        if (hidden(c, at)) continue;
+        final dx = at.dx - p.dx, dy = at.dy - p.dy;
         final dist = math.sqrt(dx * dx + dy * dy);
         if (dist < bestD) {
           best = c;
@@ -210,17 +221,15 @@ class _WorldMapState extends State<WorldMap> with TickerProviderStateMixin {
 
     // 보이는 랜드마크 그림을 눌러도 그 도시를 고른다 (위에 그려진 것부터).
     City? landmark() {
-      if (MapArt.loaded.value == null) return null;
-      final shown = _visibleLandmarks(widget.data, _content, s);
       for (final id in shown.keys.toList().reversed) {
-        if (shown[id]!.contains(p)) return widget.data.city(id);
+        if (shown[id]!.contains(p)) return w.data.city(id);
       }
       return null;
     }
 
-    // 점을 정확히 누르면 그 도시, 아니면 랜드마크, 아니면 가까운 점.
+    // 보이는 점을 정확히 누르면 그 도시, 아니면 랜드마크, 아니면 가까운 점.
     final c = nearest(12 / s) ?? landmark() ?? nearest(28 / s);
-    if (c != null) widget.onCityTap(c);
+    if (c != null) w.onCityTap(c);
   }
 
   @override
@@ -328,6 +337,9 @@ Rect _landmarkRect(Offset city, double scale) {
 /// 이 배율에서 보이는 랜드마크 (도시 ID → 그림 영역). 많이 겹치면 [MapArt.landmarks] 에서
 /// 앞선(더 유명한) 것만 남겨, 축소했을 때 어수선하지 않게 한다. 북쪽부터 (= 그리는 순서).
 Map<String, Rect> _visibleLandmarks(WorldData data, Size size, double scale) {
+  // 핀이 튀는 동안 매 프레임 부르므로 같은 배율이면 지난 결과를 쓴다.
+  final key = (data, size, scale);
+  if (_landmarkMemo case (final k, final v) when k == key) return v;
   final kept = <String, Rect>{};
   final cores = <Rect>[];
   for (final id in MapArt.landmarks.keys) {
@@ -342,7 +354,25 @@ Map<String, Rect> _visibleLandmarks(WorldData data, Size size, double scale) {
   }
   final ids = kept.keys.toList()
     ..sort((a, b) => kept[a]!.bottom.compareTo(kept[b]!.bottom));
-  return {for (final id in ids) id: kept[id]!};
+  final result = {for (final id in ids) id: kept[id]!};
+  _landmarkMemo = (key, result);
+  return result;
+}
+
+((WorldData, Size, double), Map<String, Rect>)? _landmarkMemo;
+
+/// 랜드마크 그림 밑에 숨는 도시인지 (그리지도 누르지도 않는다, 확대하면 다시 보인다).
+/// [front] 도시(랜드마크 도시·도전·1등·선택)는 늘 보인다.
+bool Function(City, Offset) _coverTest(
+  Map<String, Rect> landmarks,
+  Set<String> front, [
+  Rect? view,
+]) {
+  final cover = [
+    for (final r in landmarks.values)
+      if (view == null || view.overlaps(r)) r.deflate(r.width * 0.15),
+  ];
+  return (c, p) => !front.contains(c.id) && cover.any((r) => r.contains(p));
 }
 
 /// 스프라이트를 [box] 안에 비율을 지켜 그린다.
@@ -553,7 +583,7 @@ class _CityPainter extends CustomPainter {
     required this.textScale,
     required this.rtl,
     required this.art,
-  }) : super(repaint: clock == null ? tc : Listenable.merge([tc, clock]));
+  }) : super(repaint: Listenable.merge([tc, MapArt.landmarkLoads, ?clock]));
 
   final WorldData data;
   final String lang;
@@ -603,24 +633,18 @@ class _CityPainter extends CustomPainter {
     final a = art;
     Offset at(City c) => Offset(c.x * size.width, c.y * size.height);
 
-    // 2) 랜드마크 (도시 점 아래). 겹치면 덜 유명한 쪽은 확대해야 보인다.
+    // 2) 도시 점과 랜드마크. 겹치는 랜드마크는 덜 유명한 쪽을 숨기고(확대하면 보인다), 다른
+    //    도시 점은 그림 밑에 둔다. 랜드마크 도시·도전·1등·선택한 도시 점은 그림 위에 그린다.
+    a?.nextFrame();
     final landmarks = a == null
         ? const <String, Rect>{}
         : _visibleLandmarks(data, size, s);
-    for (final MapEntry(key: id, value: r) in landmarks.entries) {
-      final img = a?[MapArt.landmarks[id]!];
-      if (img == null || !view.overlaps(r)) continue;
-      _drawSprite(canvas, img, r);
-    }
-
-    // 3) 도시 점: 중요도가 낮은 도시부터 그려 큰 도시가 위에 오게 한다.
+    final front = {...landmarks.keys, ...champ, ...played, ?selected};
+    final hidden = _coverTest(landmarks, front, view);
     final halo = Paint()..color = Colors.white;
     final dot = Paint()..isAntiAlias = true;
     final shadow = Paint()..color = const Color(0x33000000);
-    for (var i = data.cities.length - 1; i >= 0; i--) {
-      final c = data.cities[i];
-      final p = at(c);
-      if (!view.contains(p)) continue;
+    void drawDot(City c, Offset p) {
       final isChamp = champ.contains(c.id);
       final isPlayed = played.contains(c.id);
       final r = (c.capital || c.rank < 60 ? 4.6 : 3.6) / s;
@@ -633,6 +657,26 @@ class _CityPainter extends CustomPainter {
       canvas.drawCircle(p, r + 1.6 / s, halo);
       canvas.drawCircle(p, r, dot);
     }
+
+    // 중요도가 낮은 도시부터 그려 큰 도시가 위에 오게 한다.
+    void dots({required bool top}) {
+      for (var i = data.cities.length - 1; i >= 0; i--) {
+        final c = data.cities[i];
+        final p = at(c);
+        if (front.contains(c.id) != top || !view.contains(p) || hidden(c, p)) {
+          continue;
+        }
+        drawDot(c, p);
+      }
+    }
+
+    dots(top: false);
+    for (final MapEntry(key: id, value: r) in landmarks.entries) {
+      final img = a?.landmark(MapArt.landmarks[id]!);
+      if (img == null || !view.overlaps(r)) continue;
+      _drawSprite(canvas, img, r);
+    }
+    dots(top: true);
 
     // 4) 깃발(도전함)·왕관(내가 1등).
     if (a != null) {
@@ -709,7 +753,7 @@ class _CityPainter extends CustomPainter {
     for (final c in data.cities) {
       if (labels >= 50) break;
       final p = at(c);
-      if (!view.contains(p)) continue;
+      if (!view.contains(p) || hidden(c, p)) continue;
       final bold = c.id == selected || champ.contains(c.id);
       final tp = _label(c, bold);
       final padX = 5 / s, padY = 2 / s;

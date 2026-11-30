@@ -1,5 +1,8 @@
 import 'dart:io';
+import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sudoku/services/world/map_art.dart';
 import 'package:sudoku/services/world/world_data.dart';
@@ -79,12 +82,43 @@ void main() {
     }
     // 같은 그림을 두 도시에 쓰지 않는다.
     expect(MapArt.landmarks.values.toSet().length, MapArt.landmarks.length);
+    // 폴더의 그림은 모두 쓰인다 (안 쓰는 그림이 앱 용량을 늘리지 않게).
+    final files = {
+      for (final f in Directory('assets/world/art').listSync())
+        if (f.path.endsWith('.png'))
+          f.uri.pathSegments.last.replaceAll('.png', ''),
+    };
+    expect(files, {...MapArt.sprites, ...MapArt.landmarks.values});
     addTearDown(() => MapArt.debugSet(null));
     final art = await tester.runAsync(MapArt.ensure);
     expect(art, isNotNull);
     for (final s in MapArt.sprites) {
       expect(art![s], isNotNull, reason: s);
     }
+    // 랜드마크는 지도에 보일 때 읽는다: 처음엔 null, 읽고 나면 그림.
+    expect(art!.landmark('lm_eiffel'), isNull);
+    await tester.runAsync(() async {
+      for (var i = 0; i < 300 && art.landmark('lm_eiffel') == null; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+    });
+    expect(art.landmark('lm_eiffel'), isNotNull);
+    // 모든 랜드마크 그림이 번들에 있고 디코딩된다.
+    await tester.runAsync(() async {
+      for (final s in MapArt.landmarks.values) {
+        final data = await rootBundle.load(MapArt.asset(s));
+        final codec = await ui.instantiateImageCodec(
+          data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+        );
+        final img = (await codec.getNextFrame()).image;
+        expect(
+          math.max(img.width, img.height),
+          inInclusiveRange(96, 256),
+          reason: s,
+        );
+        img.dispose();
+      }
+    });
   });
 
   test('형식이 틀리면 FormatException', () {
