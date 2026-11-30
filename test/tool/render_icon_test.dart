@@ -16,9 +16,10 @@ const _px = 1024.0;
 const _primary = Color(0xFF3B5BDB);
 const _white = Color(0xFFFFFFFF);
 
-/// 1024 캔버스 기준 글리프 폭. iOS 풀블리드 0.60, Android 전경·모노크롬 0.42 (D16).
-const _gIos = 0.60;
-const _gAdaptive = 0.42;
+/// 1024 캔버스 기준 지구본 지름. iOS 풀블리드 0.72, Android 전경·모노크롬 0.58
+/// (108dp 캔버스의 66dp 안전원 = 반지름 0.3056 안).
+const _gIos = 0.72;
+const _gAdaptive = 0.58;
 
 BrandMarkPainter _ios({Color? bg, double radius = 0}) => BrandMarkPainter(
   style: BrandMarkStyle.onPrimary,

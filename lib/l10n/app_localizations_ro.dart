@@ -9,10 +9,7 @@ class AppLocalizationsRo extends AppLocalizations {
   AppLocalizationsRo([String locale = 'ro']) : super(locale);
 
   @override
-  String get appTitle => 'Sudoku';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => 'Concentrare liniștită, o pauză zilnică pentru minte';
@@ -320,7 +317,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get appVersion => 'Versiunea aplicației';
 
   @override
-  String get footer => 'Sudoku JANG';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Ușor';
@@ -472,4 +469,167 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get save => 'Salvează';
+
+  @override
+  String get worldTitle => 'Provocare mondială';
+
+  @override
+  String get worldCardSub => 'Alege un oraș și luptă pentru locul 1 al lunii';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Locul 1 în $count de orașe',
+      few: 'Locul 1 în $count orașe',
+      one: 'Locul 1 în $count oraș',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'Provocarea din $month';
+  }
+
+  @override
+  String get worldSearchHint => 'Caută orașe sau țări';
+
+  @override
+  String get worldSearchEmpty => 'Niciun oraș găsit';
+
+  @override
+  String get worldMapHint => 'Mută harta și atinge un oraș';
+
+  @override
+  String get worldLegendOpen => 'Disponibil';
+
+  @override
+  String get worldLegendPlayed => 'Jucat';
+
+  @override
+  String get worldLegendChamp => 'Locul meu 1';
+
+  @override
+  String get worldLoadFailed => 'Harta nu a putut fi încărcată';
+
+  @override
+  String get cityRule =>
+      'Pentru fiecare oraș și dificultate, prima încercare din lună e gratuită. Pentru încă una ai nevoie de un bilet.';
+
+  @override
+  String get cityLoadFailed => 'Recordurile nu au putut fi încărcate';
+
+  @override
+  String get cityChallenge => 'La luptă!';
+
+  @override
+  String get cityRetry => 'Din nou';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Din nou $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Folosește un bilet';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de bilete',
+      few: '$count bilete',
+      one: '$count bilet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Continuă';
+
+  @override
+  String cityMyTime(String time) {
+    return 'Timpul meu $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Provocare eșuată';
+
+  @override
+  String get cityMyEnded => 'Încheiată fără timp';
+
+  @override
+  String get cityOnlineRequired =>
+      'Pentru o provocare ai nevoie de conexiune la internet';
+
+  @override
+  String get cityStartFailed =>
+      'Provocarea nu a putut porni. Încearcă din nou mai târziu';
+
+  @override
+  String get cityWarnTitle => 'Începi provocarea?';
+
+  @override
+  String get cityWarnNoPause =>
+      'După start nu poți pune pauză. Timpul curge chiar dacă ieși din aplicație.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Fără indicii. Provocarea se încheie după $max de greșeli.',
+      few: 'Fără indicii. Provocarea se încheie după $max greșeli.',
+      one: 'Fără indicii. Provocarea se încheie după $max greșeală.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => 'Începe când o poți termina dintr-o suflare';
+
+  @override
+  String cityChip(String city) {
+    return 'Provocare $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Părăsești provocarea?';
+
+  @override
+  String get cityLeaveBody =>
+      'Timpul continuă să curgă. Poți relua din jocul în curs de pe ecranul principal.';
+
+  @override
+  String get cityLeave => 'Ieși';
+
+  @override
+  String cityResultChampion(String city) {
+    return 'Locul 1 în $city luna aceasta!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return 'Locul 1: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Verificăm timpul…';
+
+  @override
+  String get cityRejected =>
+      'Timpul nu a putut fi verificat, așa că nu a fost înregistrat';
+
+  @override
+  String get citySendFailed =>
+      'Conexiunea s-a pierdut, timpul nu a fost trimis';
+
+  @override
+  String get cityBackToMap => 'Alt oraș';
+
+  @override
+  String get worldRandomCity => 'Oraș aleatoriu';
 }

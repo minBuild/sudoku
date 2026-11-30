@@ -9,10 +9,7 @@ class AppLocalizationsHu extends AppLocalizations {
   AppLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
-  String get appTitle => 'Sudoku';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => 'Nyugodt összpontosítás, napi pihenő az elmének';
@@ -313,7 +310,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get appVersion => 'Alkalmazásverzió';
 
   @override
-  String get footer => 'Sudoku JANG';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Könnyű';
@@ -465,4 +462,164 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get save => 'Mentés';
+
+  @override
+  String get worldTitle => 'Világkihívás';
+
+  @override
+  String get worldCardSub => 'Válassz egy várost, és törj a hónap első helyére';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Első $count városban',
+      one: 'Első $count városban',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'Kihívás: $month';
+  }
+
+  @override
+  String get worldSearchHint => 'Városok vagy országok keresése';
+
+  @override
+  String get worldSearchEmpty => 'Nincs ilyen város';
+
+  @override
+  String get worldMapHint => 'Mozgasd a térképet, és koppints egy városra';
+
+  @override
+  String get worldLegendOpen => 'Nyitott';
+
+  @override
+  String get worldLegendPlayed => 'Játszott';
+
+  @override
+  String get worldLegendChamp => 'Én vagyok az első';
+
+  @override
+  String get worldLoadFailed => 'Nem sikerült betölteni a térképet';
+
+  @override
+  String get cityRule =>
+      'Minden városban és nehézségi szinten a hónap első próbálkozása ingyenes. Újabbhoz jegy kell.';
+
+  @override
+  String get cityLoadFailed => 'Nem sikerült betölteni a rekordokat';
+
+  @override
+  String get cityChallenge => 'Rajta!';
+
+  @override
+  String get cityRetry => 'Újra';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Újra $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Jegy felhasználása';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jegy',
+      one: '$count jegy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Folytatás';
+
+  @override
+  String cityMyTime(String time) {
+    return 'Időm: $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Sikertelen kihívás';
+
+  @override
+  String get cityMyEnded => 'Idő nélkül ért véget';
+
+  @override
+  String get cityOnlineRequired => 'A kihíváshoz internetkapcsolat szükséges';
+
+  @override
+  String get cityStartFailed =>
+      'Nem sikerült elindítani a kihívást. Próbáld újra később';
+
+  @override
+  String get cityWarnTitle => 'Indulhat a kihívás?';
+
+  @override
+  String get cityWarnNoPause =>
+      'Indítás után nincs szünet. Az idő akkor is telik, ha kilépsz az alkalmazásból.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Nincs tipp. A kihívás $max hiba után véget ér.',
+      one: 'Nincs tipp. A kihívás $max hiba után véget ér.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady =>
+      'Akkor kezdd, amikor egy ültő helyedben végig tudod csinálni';
+
+  @override
+  String cityChip(String city) {
+    return 'Kihívás: $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Kilépsz a kihívásból?';
+
+  @override
+  String get cityLeaveBody =>
+      'Az idő tovább telik. A kezdőképernyő folyamatban lévő játékából folytathatod.';
+
+  @override
+  String get cityLeave => 'Kilépés';
+
+  @override
+  String cityResultChampion(String city) {
+    return 'Ebben a hónapban te vagy az első itt: $city!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return 'Első: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Időd ellenőrzése…';
+
+  @override
+  String get cityRejected =>
+      'Az idődet nem sikerült ellenőrizni, ezért nem került rögzítésre';
+
+  @override
+  String get citySendFailed =>
+      'Megszakadt a kapcsolat, az időd nem lett elküldve';
+
+  @override
+  String get cityBackToMap => 'Másik város';
+
+  @override
+  String get worldRandomCity => 'Véletlen város';
 }

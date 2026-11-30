@@ -9,10 +9,7 @@ class AppLocalizationsEl extends AppLocalizations {
   AppLocalizationsEl([String locale = 'el']) : super(locale);
 
   @override
-  String get appTitle => 'Σουντόκου';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline =>
@@ -314,7 +311,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get appVersion => 'Έκδοση εφαρμογής';
 
   @override
-  String get footer => 'Σουντόκου (Sudoku JANG)';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Εύκολο';
@@ -468,4 +465,163 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get save => 'Αποθήκευση';
+
+  @override
+  String get worldTitle => 'Παγκόσμια πρόκληση';
+
+  @override
+  String get worldCardSub => 'Διάλεξε πόλη και κυνήγησε την 1η θέση του μήνα';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '1η θέση σε $count πόλεις',
+      one: '1η θέση σε $count πόλη',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'Πρόκληση · $month';
+  }
+
+  @override
+  String get worldSearchHint => 'Αναζήτηση πόλεων ή χωρών';
+
+  @override
+  String get worldSearchEmpty => 'Δεν βρέθηκαν πόλεις';
+
+  @override
+  String get worldMapHint => 'Μετακίνησε τον χάρτη και πάτησε μια πόλη';
+
+  @override
+  String get worldLegendOpen => 'Ανοιχτή';
+
+  @override
+  String get worldLegendPlayed => 'Παιγμένη';
+
+  @override
+  String get worldLegendChamp => 'Είμαι 1ος';
+
+  @override
+  String get worldLoadFailed => 'Δεν ήταν δυνατή η φόρτωση του χάρτη';
+
+  @override
+  String get cityRule =>
+      'Σε κάθε πόλη και δυσκολία η πρώτη προσπάθεια του μήνα είναι δωρεάν. Για νέα προσπάθεια χρειάζεσαι εισιτήριο.';
+
+  @override
+  String get cityLoadFailed => 'Δεν ήταν δυνατή η φόρτωση των ρεκόρ';
+
+  @override
+  String get cityChallenge => 'Πρόκληση!';
+
+  @override
+  String get cityRetry => 'Ξανά';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Ξανά $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Χρήση εισιτηρίου';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count εισιτήρια',
+      one: '$count εισιτήριο',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Συνέχεια';
+
+  @override
+  String cityMyTime(String time) {
+    return 'Ο χρόνος μου $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Η πρόκληση απέτυχε';
+
+  @override
+  String get cityMyEnded => 'Τελείωσε χωρίς χρόνο';
+
+  @override
+  String get cityOnlineRequired =>
+      'Για την πρόκληση χρειάζεται σύνδεση στο διαδίκτυο';
+
+  @override
+  String get cityStartFailed =>
+      'Δεν ήταν δυνατή η έναρξη της πρόκλησης. Δοκίμασε ξανά αργότερα';
+
+  @override
+  String get cityWarnTitle => 'Έναρξη πρόκλησης;';
+
+  @override
+  String get cityWarnNoPause =>
+      'Μετά την έναρξη δεν υπάρχει παύση. Ο χρόνος τρέχει ακόμη κι αν βγεις από την εφαρμογή.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Χωρίς βοήθειες. Η πρόκληση τελειώνει μετά από $max λάθη.',
+      one: 'Χωρίς βοήθειες. Η πρόκληση τελειώνει μετά από $max λάθος.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => 'Ξεκίνα όταν μπορείς να τελειώσεις μονορούφι';
+
+  @override
+  String cityChip(String city) {
+    return 'Πρόκληση $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Έξοδος από την πρόκληση;';
+
+  @override
+  String get cityLeaveBody =>
+      'Ο χρόνος συνεχίζει να τρέχει. Μπορείς να συνεχίσεις από το παιχνίδι σε εξέλιξη στην αρχική οθόνη.';
+
+  @override
+  String get cityLeave => 'Έξοδος';
+
+  @override
+  String cityResultChampion(String city) {
+    return '1η θέση στην πόλη $city αυτόν τον μήνα!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return '1η θέση: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Έλεγχος χρόνου…';
+
+  @override
+  String get cityRejected =>
+      'Ο χρόνος σου δεν επαληθεύτηκε και δεν καταγράφηκε';
+
+  @override
+  String get citySendFailed => 'Η σύνδεση χάθηκε και ο χρόνος σου δεν στάλθηκε';
+
+  @override
+  String get cityBackToMap => 'Άλλη πόλη';
+
+  @override
+  String get worldRandomCity => 'Τυχαία πόλη';
 }

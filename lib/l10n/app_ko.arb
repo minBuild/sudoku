@@ -1,12 +1,8 @@
 {
   "@@locale": "ko",
-  "appTitle": "스도쿠",
+  "appTitle": "World Sudoku",
   "@appTitle": {
-    "description": "앱 제목(홈 로고)"
-  },
-  "appBadge": "JANG",
-  "@appBadge": {
-    "description": "브랜드 배지. 번역하지 않음"
+    "description": "앱 이름(홈 로고). 브랜드라 번역하지 않음"
   },
   "tagline": "정돈된 몰입, 두뇌를 위한 일상의 휴식",
   "@tagline": {
@@ -398,9 +394,9 @@
   "@appVersion": {
     "description": "앱 버전 항목"
   },
-  "footer": "스도쿠 장 (Sudoku JANG)",
+  "footer": "World Sudoku",
   "@footer": {
-    "description": "설정 하단 앱 이름, 앱 창 제목"
+    "description": "설정 맨 아래 브랜드 표기. 번역하지 않음"
   },
   "difficultyEasy": "쉬움",
   "@difficultyEasy": {
@@ -610,5 +606,214 @@
   "save": "저장",
   "@save": {
     "description": "저장 버튼"
+  },
+  "worldTitle": "세계 도전",
+  "@worldTitle": {
+    "description": "세계 도전 기능 이름 (홈 카드·화면 제목)"
+  },
+  "worldCardSub": "도시를 골라 이번 달 1등에 도전하세요",
+  "@worldCardSub": {
+    "description": "홈 세계 도전 카드 설명"
+  },
+  "worldChampCount": "{count, plural, other{{count}개 도시에서 1등}}",
+  "@worldChampCount": {
+    "description": "홈 카드: 이번 달 내가 1등인 도시 수",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worldMonth": "{month} 도전",
+  "@worldMonth": {
+    "description": "도시 도전 달 제목. month 는 기기 언어의 달 이름",
+    "placeholders": {
+      "month": {
+        "type": "String",
+        "example": "12월"
+      }
+    }
+  },
+  "worldSearchHint": "도시·나라 검색",
+  "@worldSearchHint": {
+    "description": "도시 검색 입력란·버튼"
+  },
+  "worldSearchEmpty": "찾는 도시가 없어요",
+  "@worldSearchEmpty": {
+    "description": "도시 검색 결과 없음"
+  },
+  "worldMapHint": "지도를 움직여 도시를 눌러 보세요",
+  "@worldMapHint": {
+    "description": "세계 지도 사용 안내"
+  },
+  "worldLegendOpen": "도전 가능",
+  "@worldLegendOpen": {
+    "description": "지도 범례: 아직 도전하지 않은 도시"
+  },
+  "worldLegendPlayed": "도전함",
+  "@worldLegendPlayed": {
+    "description": "지도 범례: 이번 달 도전한 도시"
+  },
+  "worldLegendChamp": "내가 1등",
+  "@worldLegendChamp": {
+    "description": "지도 범례: 내가 1등인 도시"
+  },
+  "worldLoadFailed": "지도를 불러오지 못했어요",
+  "@worldLoadFailed": {
+    "description": "지도 데이터를 읽지 못함"
+  },
+  "cityRule": "도시·난이도마다 이번 달 첫 도전은 무료예요. 다시 도전하려면 재도전권이 필요해요",
+  "@cityRule": {
+    "description": "도시 도전 규칙: 첫 도전 무료, 재도전은 재도전권"
+  },
+  "cityLoadFailed": "1등 기록을 불러오지 못했어요",
+  "@cityLoadFailed": {
+    "description": "도시 1등 기록을 불러오지 못함"
+  },
+  "cityChallenge": "도전!",
+  "@cityChallenge": {
+    "description": "도시 도전 시작 버튼"
+  },
+  "cityRetry": "재도전",
+  "@cityRetry": {
+    "description": "재도전 버튼 (스토어를 쓸 수 없을 때)"
+  },
+  "cityRetryPrice": "재도전 {price}",
+  "@cityRetryPrice": {
+    "description": "가격이 붙은 재도전 버튼. price 는 스토어가 포맷한 값",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "cityUseTicket": "재도전권 사용",
+  "@cityUseTicket": {
+    "description": "가진 재도전권으로 다시 도전하는 버튼"
+  },
+  "cityTickets": "{count, plural, other{재도전권 {count}장}}",
+  "@cityTickets": {
+    "description": "남은 재도전권 수",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cityResume": "이어서 풀기",
+  "@cityResume": {
+    "description": "진행 중인 도시 도전을 이어서 푸는 버튼"
+  },
+  "cityMyTime": "내 기록 {time}",
+  "@cityMyTime": {
+    "description": "도시·난이도 내 기록. time 은 mm:ss.s",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "04:12.3"
+      }
+    }
+  },
+  "cityMyFailed": "도전 실패",
+  "@cityMyFailed": {
+    "description": "내 상태: 실수 초과로 실패"
+  },
+  "cityMyEnded": "기록 없이 끝났어요",
+  "@cityMyEnded": {
+    "description": "내 상태: 판을 마치지 않고 끝남(다른 게임으로 덮어씀)"
+  },
+  "cityOnlineRequired": "도전하려면 인터넷 연결이 필요해요",
+  "@cityOnlineRequired": {
+    "description": "오프라인에서 도전을 누름"
+  },
+  "cityStartFailed": "도전을 시작하지 못했어요. 잠시 후 다시 시도해 주세요",
+  "@cityStartFailed": {
+    "description": "서버가 도전 시작을 받지 않음"
+  },
+  "cityWarnTitle": "도전을 시작할까요?",
+  "@cityWarnTitle": {
+    "description": "도전 시작 확인 제목"
+  },
+  "cityWarnNoPause": "시작하면 멈출 수 없어요. 앱을 나가도 시간이 계속 흘러요.",
+  "@cityWarnNoPause": {
+    "description": "도전 안내: 일시정지 없음"
+  },
+  "cityWarnRules": "{max, plural, other{힌트는 쓸 수 없고, 실수 {max}번이면 도전이 끝나요.}}",
+  "@cityWarnRules": {
+    "description": "도전 안내: 힌트 없음·실수 한도",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "cityWarnReady": "끝까지 풀 수 있을 때 시작하세요",
+  "@cityWarnReady": {
+    "description": "도전 안내 마지막 줄"
+  },
+  "cityChip": "{city} 도전",
+  "@cityChip": {
+    "description": "게임 화면 도시 칩. city 는 도시 이름",
+    "placeholders": {
+      "city": {
+        "type": "String",
+        "example": "서울"
+      }
+    }
+  },
+  "cityLeaveTitle": "도전을 나갈까요?",
+  "@cityLeaveTitle": {
+    "description": "도전 중 나가기 확인 제목"
+  },
+  "cityLeaveBody": "시간은 계속 흘러요. 홈의 진행 중인 게임에서 이어서 풀 수 있어요.",
+  "@cityLeaveBody": {
+    "description": "도전 중 나가기 확인 본문"
+  },
+  "cityLeave": "나가기",
+  "@cityLeave": {
+    "description": "도전 중 나가기 버튼"
+  },
+  "cityResultChampion": "{city} 이번 달 1등!",
+  "@cityResultChampion": {
+    "description": "결과: 이번 달 1등이 됨",
+    "placeholders": {
+      "city": {
+        "type": "String",
+        "example": "서울"
+      }
+    }
+  },
+  "cityResultNotChampion": "1등 {nick} · {time}",
+  "@cityResultNotChampion": {
+    "description": "결과: 현재 1등의 닉네임과 기록",
+    "placeholders": {
+      "nick": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String",
+        "example": "03:21.5"
+      }
+    }
+  },
+  "citySending": "기록을 확인하고 있어요…",
+  "@citySending": {
+    "description": "결과: 서버에 기록 보내는 중"
+  },
+  "cityRejected": "기록을 확인하지 못해 등록되지 않았어요",
+  "@cityRejected": {
+    "description": "결과: 서버가 기록을 받지 않음"
+  },
+  "citySendFailed": "연결이 끊겨 기록을 보내지 못했어요",
+  "@citySendFailed": {
+    "description": "결과: 연결이 끊겨 보내지 못함"
+  },
+  "cityBackToMap": "다른 도시 도전",
+  "@cityBackToMap": {
+    "description": "결과 시트: 지도로 돌아가 다른 도시 고르기"
+  },
+  "worldRandomCity": "랜덤 도시",
+  "@worldRandomCity": {
+    "description": "세계 지도: 아직 도전하지 않은 도시 하나로 이동하는 버튼"
   }
 }

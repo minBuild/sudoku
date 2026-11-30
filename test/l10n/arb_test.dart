@@ -12,7 +12,7 @@ final _langs = [
 ]..sort();
 
 /// 번역 대상이 아닌 브랜드 키.
-const _brandKeys = {'appBadge', 'appTitle', 'footer'};
+const _brandKeys = {'appTitle', 'footer'};
 
 /// en 과 반드시 달라야 하는 핵심 키.
 const _coreKeys = {'newGame', 'settings', 'records', 'cancel', 'undo'};
@@ -146,10 +146,16 @@ void main() {
     expect(diff / hant.length, greaterThanOrEqualTo(0.4));
   });
 
-  test('브랜드: appBadge 는 JANG, footer 에 Sudoku JANG', () {
+  test('브랜드: 모든 언어에서 앱 이름은 World Sudoku, 옛 이름·배지는 없다', () {
     for (final l in _langs) {
-      expect(msgs[l]!['appBadge'], 'JANG', reason: l);
-      expect(msgs[l]!['footer'], contains('Sudoku JANG'), reason: l);
+      expect(msgs[l]!['appTitle'], 'World Sudoku', reason: l);
+      expect(msgs[l]!['footer'], contains('World Sudoku'), reason: l);
+      expect(msgs[l]!.containsKey('appBadge'), isFalse, reason: l);
+      expect(
+        msgs[l]!.values.where((v) => v.contains('JANG')),
+        isEmpty,
+        reason: l,
+      );
     }
   });
 

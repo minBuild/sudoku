@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import '../services/city/city_board.dart';
 import '../services/weekly/weekly_board.dart';
 import 'difficulty.dart';
 
@@ -26,6 +27,9 @@ class SavedGame {
   /// 이 판에서 쓴 힌트 수.
   final int hintsUsed;
 
+  /// 도시 도전이면 보드·시도·시작 시각. 일반 판은 null.
+  final CityChallenge? challenge;
+
   SavedGame({
     required this.difficulty,
     required this.solution,
@@ -39,6 +43,7 @@ class SavedGame {
     required this.savedAt,
     this.weeklyBoard,
     this.hintsUsed = 0,
+    this.challenge,
   });
 
   /// 빈칸 중 채워진 비율 (0.0 ~ 1.0).
@@ -67,6 +72,11 @@ class SavedGame {
     'savedAt': savedAt.toIso8601String(),
     'wk': ?weeklyBoard,
     'hints': hintsUsed,
+    if (challenge case final ch?) ...{
+      'cb': ch.board.id,
+      'ca': ch.attempt,
+      'cs': ch.startedAt.millisecondsSinceEpoch,
+    },
   };
 
   /// 형식이 맞지 않으면 null.
@@ -107,6 +117,20 @@ class SavedGame {
       final hints = json['hints'] as int? ?? 0;
       if (hints < 0) return null;
 
+      CityChallenge? challenge;
+      final cb = json['cb'];
+      if (cb != null) {
+        final board = cb is String ? CityBoard.parse(cb) : null;
+        final ca = json['ca'], cs = json['cs'];
+        if (board == null || board.difficulty != d) return null;
+        if (ca is! int || ca < 0 || cs is! int || cs < 0) return null;
+        challenge = CityChallenge(
+          board: board,
+          attempt: ca,
+          startedAt: DateTime.fromMillisecondsSinceEpoch(cs, isUtc: true),
+        );
+      }
+
       return SavedGame(
         difficulty: d,
         solution: sol,
@@ -122,6 +146,7 @@ class SavedGame {
             DateTime.now(),
         weeklyBoard: wk as String?,
         hintsUsed: hints,
+        challenge: challenge,
       );
     } catch (_) {
       return null;

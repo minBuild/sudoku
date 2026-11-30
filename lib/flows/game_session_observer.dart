@@ -119,6 +119,8 @@ class GameSessionObserver {
 
   @visibleForTesting
   void handleInactive() {
+    // 도시 도전은 멈추지 않는다 (앱을 나가도 시간이 흐른다).
+    if (_c.challenge != null) return;
     if (_c.status == GameStatus.playing) {
       _c.pause();
       _resumeOnShow = true;
@@ -127,7 +129,7 @@ class GameSessionObserver {
 
   @visibleForTesting
   void handleHide() {
-    if (_c.status == GameStatus.playing) {
+    if (_c.status == GameStatus.playing && _c.challenge == null) {
       _c.pause();
       _resumeOnShow = true;
     }

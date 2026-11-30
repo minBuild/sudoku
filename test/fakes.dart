@@ -12,6 +12,9 @@ import 'package:sudoku/services/game_save_store.dart';
 import 'package:sudoku/services/hint_budget.dart';
 import 'package:sudoku/services/purchase/entitlement_store.dart';
 import 'package:sudoku/services/purchase/purchase_service.dart';
+import 'package:sudoku/services/purchase/retry_ticket_store.dart';
+import 'package:sudoku/services/city/city_service.dart';
+import 'package:sudoku/services/world/world_data.dart';
 import 'package:sudoku/services/record_store.dart';
 import 'package:sudoku/services/settings_store.dart';
 import 'package:sudoku/services/sound/sound_service.dart';
@@ -105,11 +108,28 @@ class FakeAds implements AdGateway {
 }
 
 class FakePurchase implements PurchaseGateway {
-  FakePurchase([PurchaseUiState initial = const PurchaseLoading()])
-    : state = ValueNotifier(initial);
+  FakePurchase([
+    PurchaseUiState initial = const PurchaseLoading(),
+    PurchaseUiState retry = const PurchaseUnavailable('test'),
+  ]) : state = ValueNotifier(initial),
+       retryState = ValueNotifier(retry);
 
   @override
   final ValueNotifier<PurchaseUiState> state;
+
+  @override
+  final ValueNotifier<PurchaseUiState> retryState;
+
+  int buyRetryCalls = 0;
+
+  /// 재도전 구매가 바로 끝난 것처럼 지급한다 (null 이면 지급 없음).
+  RetryTicketStore? grantTo;
+
+  @override
+  Future<void> buyRetry() async {
+    buyRetryCalls++;
+    await grantTo?.grant('fake-$buyRetryCalls');
+  }
 
   final errorsController = StreamController<PurchaseError>.broadcast();
   int buyCalls = 0;
@@ -230,6 +250,8 @@ AppDeps fakeDeps(
   FakeSound? sound,
   HintBudget? hintBudget,
   WeeklyService? weekly,
+  CityService? city,
+  WorldRepository? world,
 }) => AppDeps(
   prefs: prefs,
   entitlement: EntitlementStore(prefs),
@@ -245,4 +267,6 @@ AppDeps fakeDeps(
   sound: sound,
   hintBudget: hintBudget,
   weekly: weekly,
+  city: city,
+  world: world,
 );

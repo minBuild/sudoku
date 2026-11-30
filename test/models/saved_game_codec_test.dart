@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sudoku/controllers/sudoku_controller.dart';
 import 'package:sudoku/models/difficulty.dart';
 import 'package:sudoku/models/saved_game.dart';
+import 'package:sudoku/services/city/city_board.dart';
 
 import '../fakes.dart';
 
@@ -105,6 +106,47 @@ void main() {
     expect(s.hintsUsed, 0);
     expect(s.toJson().containsKey('wk'), isFalse);
     expect(s.toJson()['hints'], 0);
+  });
+
+  group('도시 도전', () {
+    Map<String, dynamic> cityJson() => validJson()
+      ..['cb'] = const CityBoard('2026-12', 'seoul-kr', Difficulty.hard).id
+      ..['ca'] = 3
+      ..['cs'] = DateTime.utc(2026, 12, 10, 3).millisecondsSinceEpoch;
+
+    test('보드·시도·시작 시각을 저장하고 읽는다', () {
+      final s = SavedGame.tryFromJson(cityJson())!;
+      expect(s.challenge?.board.cityId, 'seoul-kr');
+      expect(s.challenge?.attempt, 3);
+      expect(s.challenge?.startedAt, DateTime.utc(2026, 12, 10, 3));
+      final back = s.toJson();
+      expect(back['cb'], cityJson()['cb']);
+      expect(back['ca'], 3);
+      expect(back['cs'], cityJson()['cs']);
+    });
+
+    test('일반 판은 도시 필드가 없다', () {
+      final s = SavedGame.tryFromJson(validJson())!;
+      expect(s.challenge, isNull);
+      expect(s.toJson().keys, isNot(contains('cb')));
+    });
+
+    test('형식이 틀리거나 난이도가 다르면 null', () {
+      expect(SavedGame.tryFromJson(cityJson()..['cb'] = 'seoul'), isNull);
+      expect(
+        SavedGame.tryFromJson(
+          cityJson()
+            ..['cb'] = const CityBoard(
+              '2026-12',
+              'seoul-kr',
+              Difficulty.easy,
+            ).id,
+        ),
+        isNull,
+      );
+      expect(SavedGame.tryFromJson(cityJson()..['ca'] = -1), isNull);
+      expect(SavedGame.tryFromJson(cityJson()..remove('cs')), isNull);
+    });
   });
 
   test('잘못된 wk 나 음수 hints 면 null', () {

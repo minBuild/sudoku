@@ -14,6 +14,7 @@ import '../l10n/l10n.dart';
 import '../l10n/difficulty_label.dart';
 import '../models/game_status.dart';
 import '../services/settings_store.dart';
+import '../services/world/world_data.dart';
 import '../theme/app_theme.dart';
 import '../theme/sudoku_colors.dart';
 import '../util/format.dart';
@@ -24,6 +25,16 @@ import '../widgets/result_sheet.dart';
 import '../widgets/stat_chip.dart';
 import '../widgets/tool_bar.dart';
 import 'prepare_screen.dart';
+import 'world_screen.dart';
+
+/// 도시 도전 판의 도시 이름 (지도 데이터를 아직 못 읽었으면 ID).
+String challengeCityName(BuildContext context, SudokuController c) {
+  final ch = c.challenge;
+  if (ch == null) return '';
+  final data = context.read<AppDeps>().world.data.value;
+  final city = data?.city(ch.board.cityId);
+  return city?.name(worldLang(context.l10n.localeName)) ?? ch.board.cityId;
+}
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key});
@@ -103,6 +114,7 @@ class _GameScreenState extends State<GameScreen> {
 
   Future<void> _onFinished(GameStatus status, bool isNewBest) async {
     if (!mounted) return;
+    if (_c.challenge != null) return _onChallengeFinished(status, isNewBest);
     final solved = status == GameStatus.solved;
     final board = _c.weeklyBoard;
     final weekly = _deps.weekly;
@@ -150,9 +162,68 @@ class _GameScreenState extends State<GameScreen> {
       case ResultAction.retry:
         _restart();
       case ResultAction.home:
+      case ResultAction.worldMap:
       case null:
         Navigator.pop(context);
     }
+  }
+
+  /// 도시 도전: 이어 도전·재시작 없이 결과만 보여 주고 지도나 홈으로 간다.
+  Future<void> _onChallengeFinished(GameStatus status, bool isNewBest) async {
+    final ch = _c.challenge!;
+    final city = _deps.city;
+    final solved = status == GameStatus.solved;
+    if (!solved) city?.onFailed(ch);
+    final a = await ResultSheet.show(
+      context,
+      solved: solved,
+      elapsedSeconds: _c.elapsedMs ~/ 1000,
+      wrongCount: _c.wrongCount,
+      difficulty: _c.difficulty,
+      isNewBest: isNewBest,
+      elapsedMs: _c.elapsedMs,
+      cityName: challengeCityName(context, _c),
+      cityState: solved && city != null
+          ? city.onCleared(ch, _c.elapsedMs)
+          : null,
+      onSetNickname: NicknameDialog.edit,
+    );
+    if (!mounted) return;
+    if (a == ResultAction.worldMap && city != null) {
+      // 지도에서 왔으면 지도로 돌아가고, 홈(이어하기)에서 왔으면 지도를 연다.
+      final nav = Navigator.of(context);
+      var found = false;
+      nav.popUntil((r) {
+        if (r.settings.name == WorldScreen.routeName) found = true;
+        return found || r.isFirst;
+      });
+      if (!found) nav.push(WorldScreen.route(city));
+    } else {
+      Navigator.pop(context);
+    }
+  }
+
+  /// 도전 중에 나가려 하면 시간이 계속 흐른다고 알린다.
+  Future<void> _confirmLeave() async {
+    final l10n = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.cityLeaveTitle),
+        content: Text(l10n.cityLeaveBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.cityLeave),
+          ),
+        ],
+      ),
+    );
+    if (ok == true && mounted) Navigator.pop(context);
   }
 
   void _restart() {
@@ -192,13 +263,23 @@ class _GameScreenState extends State<GameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, box) {
-            final w = box.maxWidth, h = box.maxHeight;
-            return w > h ? _landscape(w, h) : _portrait(w, h);
-          },
+    // 도시 도전은 나가도 시간이 흐르므로 한 번 확인한다. 끝난 판은 그냥 닫는다.
+    final guard = context.select<SudokuController, bool>(
+      (c) => c.challenge != null && !c.status.isOver,
+    );
+    return PopScope(
+      canPop: !guard,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && guard) _confirmLeave();
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final w = box.maxWidth, h = box.maxHeight;
+              return w > h ? _landscape(w, h) : _portrait(w, h);
+            },
+          ),
         ),
       ),
     );
@@ -243,6 +324,8 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   Widget _toolBar() {
+    // 도시 도전에는 힌트가 없다.
+    if (_c.challenge != null) return const GameToolBar();
     final removed = _deps.entitlement.adsRemoved;
     final free = _deps.hintBudget.freeLeft;
     return ListenableBuilder(
@@ -361,17 +444,20 @@ class _TopBar extends StatelessWidget {
             iconColor: AppTheme.textSecondary,
             onSelected: onMenu,
             itemBuilder: (_) => [
-              PopupMenuItem(
-                value: _MenuAction.restart,
-                enabled: !c.status.isOver,
-                child: Text(context.l10n.restartSame),
-              ),
-              CheckedPopupMenuItem(
-                value: _MenuAction.instantCheck,
-                checked: c.instantCheck,
-                enabled: !c.status.isOver,
-                child: Text(context.l10n.instantCheck),
-              ),
+              // 도시 도전은 다시 시작·즉시 체크 끄기가 없다.
+              if (c.challenge == null) ...[
+                PopupMenuItem(
+                  value: _MenuAction.restart,
+                  enabled: !c.status.isOver,
+                  child: Text(context.l10n.restartSame),
+                ),
+                CheckedPopupMenuItem(
+                  value: _MenuAction.instantCheck,
+                  checked: c.instantCheck,
+                  enabled: !c.status.isOver,
+                  child: Text(context.l10n.instantCheck),
+                ),
+              ],
               // 게임이 끝난 뒤에도 끌 수 있다.
               CheckedPopupMenuItem(
                 value: _MenuAction.sound,
@@ -405,6 +491,11 @@ class _Chips extends StatelessWidget {
             builder: (_, s, _) =>
                 StatChip(icon: Icons.timer_outlined, text: formatClock(s)),
           ),
+          if (c.challenge != null)
+            StatChip(
+              icon: Icons.public_rounded,
+              text: context.l10n.cityChip(challengeCityName(context, c)),
+            ),
           if (c.weeklyBoard != null)
             c.hintsUsed == 0
                 ? StatChip(

@@ -9,10 +9,7 @@ class AppLocalizationsSk extends AppLocalizations {
   AppLocalizationsSk([String locale = 'sk']) : super(locale);
 
   @override
-  String get appTitle => 'Sudoku';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => 'Pokojné sústredenie, každodenný oddych pre myseľ';
@@ -320,7 +317,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get appVersion => 'Verzia aplikácie';
 
   @override
-  String get footer => 'Sudoku JANG';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Ľahká';
@@ -471,4 +468,168 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get save => 'Uložiť';
+
+  @override
+  String get worldTitle => 'Svetová výzva';
+
+  @override
+  String get worldCardSub => 'Vyberte mesto a bojujte o 1. miesto mesiaca';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '1. miesto v $count mestách',
+      many: '1. miesto v $count mesta',
+      few: '1. miesto v $count mestách',
+      one: '1. miesto v $count meste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'Výzva: $month';
+  }
+
+  @override
+  String get worldSearchHint => 'Hľadať mestá alebo krajiny';
+
+  @override
+  String get worldSearchEmpty => 'Žiadne zodpovedajúce mesto';
+
+  @override
+  String get worldMapHint => 'Posuňte mapu a ťuknite na mesto';
+
+  @override
+  String get worldLegendOpen => 'Otvorené';
+
+  @override
+  String get worldLegendPlayed => 'Hrané';
+
+  @override
+  String get worldLegendChamp => 'Moje 1. miesto';
+
+  @override
+  String get worldLoadFailed => 'Mapu sa nepodarilo načítať';
+
+  @override
+  String get cityRule =>
+      'V každom meste a obťažnosti je prvý pokus v mesiaci zadarmo. Ďalší pokus vyžaduje lístok.';
+
+  @override
+  String get cityLoadFailed => 'Rekordy sa nepodarilo načítať';
+
+  @override
+  String get cityChallenge => 'Do toho!';
+
+  @override
+  String get cityRetry => 'Znova';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Znova $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Použiť lístok';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lístkov',
+      many: '$count lístka',
+      few: '$count lístky',
+      one: '$count lístok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Pokračovať';
+
+  @override
+  String cityMyTime(String time) {
+    return 'Môj čas $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Výzva nesplnená';
+
+  @override
+  String get cityMyEnded => 'Skončené bez času';
+
+  @override
+  String get cityOnlineRequired =>
+      'Na výzvu je potrebné pripojenie na internet';
+
+  @override
+  String get cityStartFailed => 'Výzvu sa nepodarilo spustiť. Skúste to neskôr';
+
+  @override
+  String get cityWarnTitle => 'Spustiť výzvu?';
+
+  @override
+  String get cityWarnNoPause =>
+      'Po spustení hru nemožno pozastaviť. Čas plynie, aj keď aplikáciu opustíte.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Bez nápovedí. Výzva sa končí po $max chybách.',
+      many: 'Bez nápovedí. Výzva sa končí po $max chyby.',
+      few: 'Bez nápovedí. Výzva sa končí po $max chybách.',
+      one: 'Bez nápovedí. Výzva sa končí po $max chybe.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => 'Začnite, keď to zvládnete doriešiť naraz';
+
+  @override
+  String cityChip(String city) {
+    return 'Výzva: $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Opustiť výzvu?';
+
+  @override
+  String get cityLeaveBody =>
+      'Čas plynie ďalej. Pokračovať môžete z rozohranej hry na úvodnej obrazovke.';
+
+  @override
+  String get cityLeave => 'Odísť';
+
+  @override
+  String cityResultChampion(String city) {
+    return '1. miesto v meste $city tento mesiac!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return '1. miesto: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Overujeme čas…';
+
+  @override
+  String get cityRejected =>
+      'Čas sa nepodarilo overiť, preto nebol zaznamenaný';
+
+  @override
+  String get citySendFailed => 'Spojenie sa prerušilo, čas nebol odoslaný';
+
+  @override
+  String get cityBackToMap => 'Iné mesto';
+
+  @override
+  String get worldRandomCity => 'Náhodné mesto';
 }

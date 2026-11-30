@@ -9,10 +9,7 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
-  String get appTitle => 'Sudoku';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline =>
@@ -315,7 +312,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appVersion => 'Versione app';
 
   @override
-  String get footer => 'Sudoku JANG';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Facile';
@@ -470,4 +467,164 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get save => 'Salva';
+
+  @override
+  String get worldTitle => 'Sfida mondiale';
+
+  @override
+  String get worldCardSub => 'Scegli una città e punta al 1° posto del mese';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '1° posto in $count città',
+      one: '1° posto in $count città',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'Sfida di $month';
+  }
+
+  @override
+  String get worldSearchHint => 'Cerca città o paesi';
+
+  @override
+  String get worldSearchEmpty => 'Nessuna città trovata';
+
+  @override
+  String get worldMapHint => 'Sposta la mappa e tocca una città';
+
+  @override
+  String get worldLegendOpen => 'Aperta';
+
+  @override
+  String get worldLegendPlayed => 'Giocata';
+
+  @override
+  String get worldLegendChamp => 'Mio 1° posto';
+
+  @override
+  String get worldLoadFailed => 'Impossibile caricare la mappa';
+
+  @override
+  String get cityRule =>
+      'Per ogni città e difficoltà il primo tentativo del mese è gratuito. Per riprovare serve un biglietto.';
+
+  @override
+  String get cityLoadFailed => 'Impossibile caricare i record';
+
+  @override
+  String get cityChallenge => 'Sfida!';
+
+  @override
+  String get cityRetry => 'Riprova';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Riprova $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Usa un biglietto';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count biglietti',
+      one: '$count biglietto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Riprendi';
+
+  @override
+  String cityMyTime(String time) {
+    return 'Il mio tempo $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Sfida fallita';
+
+  @override
+  String get cityMyEnded => 'Finita senza tempo';
+
+  @override
+  String get cityOnlineRequired =>
+      'Serve una connessione a Internet per affrontare una sfida';
+
+  @override
+  String get cityStartFailed =>
+      'Impossibile avviare la sfida. Riprova più tardi';
+
+  @override
+  String get cityWarnTitle => 'Iniziare la sfida?';
+
+  @override
+  String get cityWarnNoPause =>
+      'Una volta iniziata, non puoi mettere in pausa. Il tempo scorre anche se esci dall\'app.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Niente suggerimenti. La sfida finisce dopo $max errori.',
+      one: 'Niente suggerimenti. La sfida finisce dopo $max errore.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => 'Inizia quando puoi finire tutto d\'un fiato';
+
+  @override
+  String cityChip(String city) {
+    return 'Sfida $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Uscire dalla sfida?';
+
+  @override
+  String get cityLeaveBody =>
+      'Il tempo continua a scorrere. Puoi riprendere dalla partita in corso nella schermata iniziale.';
+
+  @override
+  String get cityLeave => 'Esci';
+
+  @override
+  String cityResultChampion(String city) {
+    return '1° posto a $city questo mese!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return '1° posto: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Verifica del tempo…';
+
+  @override
+  String get cityRejected =>
+      'Non è stato possibile verificare il tempo, quindi non è stato registrato';
+
+  @override
+  String get citySendFailed =>
+      'Connessione persa: il tempo non è stato inviato';
+
+  @override
+  String get cityBackToMap => 'Sfida un\'altra città';
+
+  @override
+  String get worldRandomCity => 'Città a caso';
 }

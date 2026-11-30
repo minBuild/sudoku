@@ -1,11 +1,9 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
-import '../../firebase_options.dart';
+import '../firebase_bootstrap.dart';
 import 'iso_week.dart';
 import 'leaderboard_gateway.dart';
 import 'weekly_board.dart';
@@ -13,43 +11,16 @@ import 'weekly_board.dart';
 /// Firestore `weekly/{board}/entries/{uid}`. 주간 기능에 처음 들어갈 때 lazy 초기화한다 (W5).
 ///
 /// 생성자에서 `FirebaseFirestore.instance`·`FirebaseAuth.instance` 를 만지지 않는다.
+/// 초기화·익명 로그인은 도시 도전과 같은 [FirebaseBootstrap] 을 쓴다.
 class FirestoreLeaderboard implements LeaderboardGateway {
-  FirestoreLeaderboard();
+  FirestoreLeaderboard(this._firebase);
+
+  final FirebaseBootstrap _firebase;
 
   static const _t = LeaderboardGateway.timeout;
 
   /// 기록 보존: 주 종료 후 8주 (TTL 필드).
   static const retention = Duration(days: 56);
-
-  Future<bool>? _init;
-
-  Future<bool> _ensureInit() {
-    if (!firebaseConfigured) return Future.value(false);
-    return _init ??= _initialize().then((ok) {
-      if (!ok) _init = null; // 다음에 다시 시도한다.
-      return ok;
-    });
-  }
-
-  Future<bool> _initialize() async {
-    try {
-      try {
-        await Firebase.initializeApp(
-          options: currentFirebaseOptions,
-        ).timeout(_t);
-      } on FirebaseException catch (e) {
-        if (e.code != 'duplicate-app') rethrow;
-      }
-      // 미전송 기록은 우리 큐 하나에만 둔다 (W8).
-      FirebaseFirestore.instance.settings = const Settings(
-        persistenceEnabled: false,
-      );
-      return true;
-    } catch (e) {
-      debugPrint('FirestoreLeaderboard 초기화 실패: $e');
-      return false;
-    }
-  }
 
   CollectionReference<Map<String, dynamic>> _entries(String board) =>
       FirebaseFirestore.instance
@@ -59,7 +30,7 @@ class FirestoreLeaderboard implements LeaderboardGateway {
 
   Future<LbResult<T>> _guard<T>(String what, Future<T> Function() body) async {
     try {
-      if (!await _ensureInit()) return LbFail<T>();
+      if (!await _firebase.ensureInit()) return LbFail<T>();
       return LbOk<T>(await body().timeout(_t));
     } catch (e) {
       debugPrint('FirestoreLeaderboard.$what 실패: $e');
@@ -68,14 +39,7 @@ class FirestoreLeaderboard implements LeaderboardGateway {
   }
 
   @override
-  Future<LbResult<String>> ensureUser() => _guard('ensureUser', () async {
-    final auth = FirebaseAuth.instance;
-    // 콜드스타트 직후 currentUser 가 null 일 수 있어 복원을 먼저 기다린다 (W7).
-    final restored = await auth.authStateChanges().first.timeout(_t);
-    final user = restored ?? (await auth.signInAnonymously().timeout(_t)).user;
-    if (user == null) throw StateError('익명 로그인 결과 없음');
-    return user.uid;
-  });
+  Future<LbResult<String>> ensureUser() => _firebase.ensureUser();
 
   @override
   Future<LbResult<LeaderEntry?>> mine(String board, String uid) =>

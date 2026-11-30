@@ -9,10 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => '数独';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => '沉静专注，给大脑每日的休憩';
@@ -301,7 +298,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appVersion => '应用版本';
 
   @override
-  String get footer => '数独 (Sudoku JANG)';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => '简单';
@@ -448,6 +445,156 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get save => '保存';
+
+  @override
+  String get worldTitle => '世界挑战';
+
+  @override
+  String get worldCardSub => '选择城市，冲击本月第一';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '在$count座城市排名第一',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return '$month挑战';
+  }
+
+  @override
+  String get worldSearchHint => '搜索城市或国家';
+
+  @override
+  String get worldSearchEmpty => '没有匹配的城市';
+
+  @override
+  String get worldMapHint => '移动地图并点按城市';
+
+  @override
+  String get worldLegendOpen => '可挑战';
+
+  @override
+  String get worldLegendPlayed => '已挑战';
+
+  @override
+  String get worldLegendChamp => '我是第一';
+
+  @override
+  String get worldLoadFailed => '无法加载地图';
+
+  @override
+  String get cityRule => '每个城市和难度本月首次挑战免费，再次挑战需要重试券';
+
+  @override
+  String get cityLoadFailed => '无法加载第一名记录';
+
+  @override
+  String get cityChallenge => '挑战！';
+
+  @override
+  String get cityRetry => '再次挑战';
+
+  @override
+  String cityRetryPrice(String price) {
+    return '再次挑战 $price';
+  }
+
+  @override
+  String get cityUseTicket => '使用重试券';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '重试券 $count 张',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => '继续';
+
+  @override
+  String cityMyTime(String time) {
+    return '我的成绩 $time';
+  }
+
+  @override
+  String get cityMyFailed => '挑战失败';
+
+  @override
+  String get cityMyEnded => '未留下成绩';
+
+  @override
+  String get cityOnlineRequired => '挑战需要联网';
+
+  @override
+  String get cityStartFailed => '无法开始挑战，请稍后再试';
+
+  @override
+  String get cityWarnTitle => '开始挑战？';
+
+  @override
+  String get cityWarnNoPause => '开始后无法暂停。即使离开应用，时间也会继续计算。';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '不能使用提示，出错 $max 次挑战即结束。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => '请在能一口气完成时开始';
+
+  @override
+  String cityChip(String city) {
+    return '$city挑战';
+  }
+
+  @override
+  String get cityLeaveTitle => '要离开挑战吗？';
+
+  @override
+  String get cityLeaveBody => '时间会继续计算。可从主页的进行中游戏继续。';
+
+  @override
+  String get cityLeave => '离开';
+
+  @override
+  String cityResultChampion(String city) {
+    return '本月$city第一！';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return '第一名 $nick · $time';
+  }
+
+  @override
+  String get citySending => '正在确认成绩…';
+
+  @override
+  String get cityRejected => '成绩无法验证，未被记录';
+
+  @override
+  String get citySendFailed => '连接中断，成绩未能发送';
+
+  @override
+  String get cityBackToMap => '挑战其他城市';
+
+  @override
+  String get worldRandomCity => '随机城市';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -455,10 +602,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
 
   @override
-  String get appTitle => '數獨';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => '沉靜專注，給大腦每天的休憩';
@@ -747,7 +891,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get appVersion => '應用程式版本';
 
   @override
-  String get footer => '數獨 (Sudoku JANG)';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => '簡單';
@@ -894,4 +1038,154 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get save => '儲存';
+
+  @override
+  String get worldTitle => '世界挑戰';
+
+  @override
+  String get worldCardSub => '選擇城市，衝刺本月第一';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '在 $count 座城市奪冠',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return '$month挑戰';
+  }
+
+  @override
+  String get worldSearchHint => '搜尋城市或國家';
+
+  @override
+  String get worldSearchEmpty => '找不到相符的城市';
+
+  @override
+  String get worldMapHint => '移動地圖並點選城市';
+
+  @override
+  String get worldLegendOpen => '可挑戰';
+
+  @override
+  String get worldLegendPlayed => '已挑戰';
+
+  @override
+  String get worldLegendChamp => '我奪冠';
+
+  @override
+  String get worldLoadFailed => '無法載入地圖';
+
+  @override
+  String get cityRule => '每個城市與難度本月首次挑戰免費，再次挑戰需要重試券';
+
+  @override
+  String get cityLoadFailed => '無法載入第一名紀錄';
+
+  @override
+  String get cityChallenge => '挑戰！';
+
+  @override
+  String get cityRetry => '再次挑戰';
+
+  @override
+  String cityRetryPrice(String price) {
+    return '再次挑戰 $price';
+  }
+
+  @override
+  String get cityUseTicket => '使用重試券';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '重試券 $count 張',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => '繼續';
+
+  @override
+  String cityMyTime(String time) {
+    return '我的紀錄 $time';
+  }
+
+  @override
+  String get cityMyFailed => '挑戰失敗';
+
+  @override
+  String get cityMyEnded => '未留下紀錄';
+
+  @override
+  String get cityOnlineRequired => '挑戰需要連上網路';
+
+  @override
+  String get cityStartFailed => '無法開始挑戰，請稍後再試';
+
+  @override
+  String get cityWarnTitle => '開始挑戰？';
+
+  @override
+  String get cityWarnNoPause => '開始後無法暫停。即使離開應用程式，時間仍會繼續計算。';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '不能使用提示，錯誤 $max 次挑戰即結束。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => '請在能一次完成時開始';
+
+  @override
+  String cityChip(String city) {
+    return '$city挑戰';
+  }
+
+  @override
+  String get cityLeaveTitle => '要離開挑戰嗎？';
+
+  @override
+  String get cityLeaveBody => '時間會繼續計算。可從首頁的進行中遊戲繼續。';
+
+  @override
+  String get cityLeave => '離開';
+
+  @override
+  String cityResultChampion(String city) {
+    return '本月$city第一名！';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return '冠軍 $nick · $time';
+  }
+
+  @override
+  String get citySending => '正在確認紀錄…';
+
+  @override
+  String get cityRejected => '無法驗證紀錄，未予登錄';
+
+  @override
+  String get citySendFailed => '連線中斷，無法傳送紀錄';
+
+  @override
+  String get cityBackToMap => '挑戰其他城市';
+
+  @override
+  String get worldRandomCity => '隨機城市';
 }

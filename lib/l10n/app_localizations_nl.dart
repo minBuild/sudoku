@@ -9,10 +9,7 @@ class AppLocalizationsNl extends AppLocalizations {
   AppLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
-  String get appTitle => 'Sudoku';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => 'Rustige focus, een dagelijkse pauze voor je hoofd';
@@ -312,7 +309,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get appVersion => 'App-versie';
 
   @override
-  String get footer => 'Sudoku JANG';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Makkelijk';
@@ -464,4 +461,165 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get save => 'Opslaan';
+
+  @override
+  String get worldTitle => 'Wereldchallenge';
+
+  @override
+  String get worldCardSub =>
+      'Kies een stad en ga voor de nummer 1 van de maand';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nr. 1 in $count steden',
+      one: 'Nr. 1 in $count stad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'Challenge van $month';
+  }
+
+  @override
+  String get worldSearchHint => 'Zoek steden of landen';
+
+  @override
+  String get worldSearchEmpty => 'Geen stad gevonden';
+
+  @override
+  String get worldMapHint => 'Verschuif de kaart en tik op een stad';
+
+  @override
+  String get worldLegendOpen => 'Open';
+
+  @override
+  String get worldLegendPlayed => 'Gespeeld';
+
+  @override
+  String get worldLegendChamp => 'Mijn nr. 1';
+
+  @override
+  String get worldLoadFailed => 'Kan de kaart niet laden';
+
+  @override
+  String get cityRule =>
+      'Per stad en moeilijkheid is je eerste poging van de maand gratis. Voor een nieuwe poging heb je een ticket nodig.';
+
+  @override
+  String get cityLoadFailed => 'Kan de toptijden niet laden';
+
+  @override
+  String get cityChallenge => 'Uitdagen!';
+
+  @override
+  String get cityRetry => 'Opnieuw';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Opnieuw $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Ticket gebruiken';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tickets',
+      one: '$count ticket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Hervatten';
+
+  @override
+  String cityMyTime(String time) {
+    return 'Mijn tijd $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Challenge mislukt';
+
+  @override
+  String get cityMyEnded => 'Geëindigd zonder tijd';
+
+  @override
+  String get cityOnlineRequired =>
+      'Voor een challenge heb je een internetverbinding nodig';
+
+  @override
+  String get cityStartFailed =>
+      'Kan de challenge niet starten. Probeer het later opnieuw';
+
+  @override
+  String get cityWarnTitle => 'Challenge starten?';
+
+  @override
+  String get cityWarnNoPause =>
+      'Na de start kun je niet pauzeren. De tijd loopt door, ook als je de app verlaat.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Geen hints. De challenge stopt na $max fouten.',
+      one: 'Geen hints. De challenge stopt na $max fout.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => 'Begin als je het in één keer kunt afmaken';
+
+  @override
+  String cityChip(String city) {
+    return 'Challenge $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Challenge verlaten?';
+
+  @override
+  String get cityLeaveBody =>
+      'De tijd loopt door. Je kunt verdergaan via het spel in uitvoering op het startscherm.';
+
+  @override
+  String get cityLeave => 'Verlaten';
+
+  @override
+  String cityResultChampion(String city) {
+    return 'Nr. 1 in $city deze maand!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return 'Nr. 1: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Tijd wordt gecontroleerd…';
+
+  @override
+  String get cityRejected =>
+      'Je tijd kon niet worden bevestigd en is niet geregistreerd';
+
+  @override
+  String get citySendFailed =>
+      'Verbinding verbroken, je tijd is niet verzonden';
+
+  @override
+  String get cityBackToMap => 'Andere stad uitdagen';
+
+  @override
+  String get worldRandomCity => 'Willekeurige stad';
 }

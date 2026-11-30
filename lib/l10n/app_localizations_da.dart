@@ -9,10 +9,7 @@ class AppLocalizationsDa extends AppLocalizations {
   AppLocalizationsDa([String locale = 'da']) : super(locale);
 
   @override
-  String get appTitle => 'Sudoku';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => 'Rolig fordybelse, en daglig pause for hovedet';
@@ -310,7 +307,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get appVersion => 'Appversion';
 
   @override
-  String get footer => 'Sudoku JANG';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Let';
@@ -461,4 +458,164 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get save => 'Gem';
+
+  @override
+  String get worldTitle => 'Verdensudfordring';
+
+  @override
+  String get worldCardSub => 'Vælg en by og gå efter månedens førsteplads';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nr. 1 i $count byer',
+      one: 'Nr. 1 i $count by',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'Udfordring: $month';
+  }
+
+  @override
+  String get worldSearchHint => 'Søg efter byer eller lande';
+
+  @override
+  String get worldSearchEmpty => 'Ingen matchende byer';
+
+  @override
+  String get worldMapHint => 'Flyt kortet, og tryk på en by';
+
+  @override
+  String get worldLegendOpen => 'Åben';
+
+  @override
+  String get worldLegendPlayed => 'Spillet';
+
+  @override
+  String get worldLegendChamp => 'Min nr. 1';
+
+  @override
+  String get worldLoadFailed => 'Kortet kunne ikke indlæses';
+
+  @override
+  String get cityRule =>
+      'For hver by og sværhedsgrad er månedens første forsøg gratis. Nye forsøg kræver en billet.';
+
+  @override
+  String get cityLoadFailed => 'Rekorderne kunne ikke indlæses';
+
+  @override
+  String get cityChallenge => 'Kom så!';
+
+  @override
+  String get cityRetry => 'Prøv igen';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Prøv igen $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Brug en billet';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count billetter',
+      one: '$count billet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Fortsæt';
+
+  @override
+  String cityMyTime(String time) {
+    return 'Min tid $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Udfordring mislykket';
+
+  @override
+  String get cityMyEnded => 'Afsluttet uden tid';
+
+  @override
+  String get cityOnlineRequired =>
+      'Du skal have internetforbindelse for at tage en udfordring';
+
+  @override
+  String get cityStartFailed =>
+      'Udfordringen kunne ikke startes. Prøv igen senere';
+
+  @override
+  String get cityWarnTitle => 'Start udfordringen?';
+
+  @override
+  String get cityWarnNoPause =>
+      'Når du er startet, kan du ikke holde pause. Tiden løber, selv hvis du forlader appen.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Ingen tip. Udfordringen slutter efter $max fejl.',
+      one: 'Ingen tip. Udfordringen slutter efter $max fejl.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => 'Start, når du kan gøre den færdig i ét stræk';
+
+  @override
+  String cityChip(String city) {
+    return 'Udfordring: $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Forlad udfordringen?';
+
+  @override
+  String get cityLeaveBody =>
+      'Tiden løber videre. Du kan fortsætte fra det igangværende spil på startskærmen.';
+
+  @override
+  String get cityLeave => 'Forlad';
+
+  @override
+  String cityResultChampion(String city) {
+    return 'Nr. 1 i $city denne måned!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return 'Nr. 1: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Tjekker din tid…';
+
+  @override
+  String get cityRejected =>
+      'Din tid kunne ikke bekræftes og blev ikke registreret';
+
+  @override
+  String get citySendFailed =>
+      'Forbindelsen blev afbrudt, så din tid blev ikke sendt';
+
+  @override
+  String get cityBackToMap => 'Prøv en anden by';
+
+  @override
+  String get worldRandomCity => 'Tilfældig by';
 }

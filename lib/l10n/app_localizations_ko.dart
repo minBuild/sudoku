@@ -9,10 +9,7 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get appTitle => '스도쿠';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => '정돈된 몰입, 두뇌를 위한 일상의 휴식';
@@ -301,7 +298,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appVersion => '앱 버전';
 
   @override
-  String get footer => '스도쿠 장 (Sudoku JANG)';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => '쉬움';
@@ -449,4 +446,154 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get save => '저장';
+
+  @override
+  String get worldTitle => '세계 도전';
+
+  @override
+  String get worldCardSub => '도시를 골라 이번 달 1등에 도전하세요';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 도시에서 1등',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return '$month 도전';
+  }
+
+  @override
+  String get worldSearchHint => '도시·나라 검색';
+
+  @override
+  String get worldSearchEmpty => '찾는 도시가 없어요';
+
+  @override
+  String get worldMapHint => '지도를 움직여 도시를 눌러 보세요';
+
+  @override
+  String get worldLegendOpen => '도전 가능';
+
+  @override
+  String get worldLegendPlayed => '도전함';
+
+  @override
+  String get worldLegendChamp => '내가 1등';
+
+  @override
+  String get worldLoadFailed => '지도를 불러오지 못했어요';
+
+  @override
+  String get cityRule => '도시·난이도마다 이번 달 첫 도전은 무료예요. 다시 도전하려면 재도전권이 필요해요';
+
+  @override
+  String get cityLoadFailed => '1등 기록을 불러오지 못했어요';
+
+  @override
+  String get cityChallenge => '도전!';
+
+  @override
+  String get cityRetry => '재도전';
+
+  @override
+  String cityRetryPrice(String price) {
+    return '재도전 $price';
+  }
+
+  @override
+  String get cityUseTicket => '재도전권 사용';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '재도전권 $count장',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => '이어서 풀기';
+
+  @override
+  String cityMyTime(String time) {
+    return '내 기록 $time';
+  }
+
+  @override
+  String get cityMyFailed => '도전 실패';
+
+  @override
+  String get cityMyEnded => '기록 없이 끝났어요';
+
+  @override
+  String get cityOnlineRequired => '도전하려면 인터넷 연결이 필요해요';
+
+  @override
+  String get cityStartFailed => '도전을 시작하지 못했어요. 잠시 후 다시 시도해 주세요';
+
+  @override
+  String get cityWarnTitle => '도전을 시작할까요?';
+
+  @override
+  String get cityWarnNoPause => '시작하면 멈출 수 없어요. 앱을 나가도 시간이 계속 흘러요.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '힌트는 쓸 수 없고, 실수 $max번이면 도전이 끝나요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => '끝까지 풀 수 있을 때 시작하세요';
+
+  @override
+  String cityChip(String city) {
+    return '$city 도전';
+  }
+
+  @override
+  String get cityLeaveTitle => '도전을 나갈까요?';
+
+  @override
+  String get cityLeaveBody => '시간은 계속 흘러요. 홈의 진행 중인 게임에서 이어서 풀 수 있어요.';
+
+  @override
+  String get cityLeave => '나가기';
+
+  @override
+  String cityResultChampion(String city) {
+    return '$city 이번 달 1등!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return '1등 $nick · $time';
+  }
+
+  @override
+  String get citySending => '기록을 확인하고 있어요…';
+
+  @override
+  String get cityRejected => '기록을 확인하지 못해 등록되지 않았어요';
+
+  @override
+  String get citySendFailed => '연결이 끊겨 기록을 보내지 못했어요';
+
+  @override
+  String get cityBackToMap => '다른 도시 도전';
+
+  @override
+  String get worldRandomCity => '랜덤 도시';
 }

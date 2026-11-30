@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/difficulty.dart';
 import '../models/saved_game.dart';
+import 'city/city_board.dart';
 
 /// 이어하기 카드에 필요한 요약 정보.
 @immutable
@@ -14,6 +15,8 @@ class SavedGameMeta {
     required this.filledRatio,
     required this.elapsedMs,
     this.weeklyBoard,
+    this.cityBoard,
+    this.cityStartedAt,
   });
 
   factory SavedGameMeta.of(SavedGame s) => SavedGameMeta(
@@ -21,6 +24,8 @@ class SavedGameMeta {
     filledRatio: s.filledRatio,
     elapsedMs: s.elapsedMs,
     weeklyBoard: s.weeklyBoard,
+    cityBoard: s.challenge?.board,
+    cityStartedAt: s.challenge?.startedAt,
   );
 
   final Difficulty difficulty;
@@ -29,6 +34,10 @@ class SavedGameMeta {
 
   /// 주간 판이면 보드 ID.
   final String? weeklyBoard;
+
+  /// 도시 도전이면 보드. 시간은 [cityStartedAt] 부터 계속 흐른다.
+  final CityBoard? cityBoard;
+  final DateTime? cityStartedAt;
 }
 
 sealed class LoadResult {

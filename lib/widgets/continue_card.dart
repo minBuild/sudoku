@@ -8,14 +8,26 @@ import '../util/format.dart';
 
 /// 홈의 이어하기 카드.
 class ContinueCard extends StatelessWidget {
-  const ContinueCard({super.key, required this.meta, required this.onTap});
+  const ContinueCard({
+    super.key,
+    required this.meta,
+    required this.onTap,
+    this.cityName,
+  });
 
   final SavedGameMeta meta;
   final VoidCallback onTap;
 
+  /// 도시 도전이면 도시 이름. 시간은 시작부터 계속 흐른 값을 보여 준다.
+  final String? cityName;
+
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final started = meta.cityStartedAt;
+    final elapsedMs = started == null
+        ? meta.elapsedMs
+        : DateTime.now().difference(started).inMilliseconds;
     return Material(
       color: Colors.transparent,
       child: Ink(
@@ -34,8 +46,10 @@ class ContinueCard extends StatelessWidget {
                     color: AppTheme.primaryTint,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(
-                    Icons.grid_view_rounded,
+                  child: Icon(
+                    cityName == null
+                        ? Icons.grid_view_rounded
+                        : Icons.public_rounded,
                     color: AppTheme.primary,
                   ),
                 ),
@@ -52,6 +66,7 @@ class ContinueCard extends StatelessWidget {
                             context.l10n.continueTitle,
                             style: text.titleMedium,
                           ),
+                          if (cityName case final c?) _Badge(c),
                           _Badge(meta.difficulty.label(context.l10n)),
                         ],
                       ),
@@ -59,7 +74,7 @@ class ContinueCard extends StatelessWidget {
                       Text(
                         context.l10n.continueDetail(
                           meta.filledRatio,
-                          formatClock(meta.elapsedMs ~/ 1000),
+                          formatClock(elapsedMs ~/ 1000),
                         ),
                         style: text.bodySmall?.copyWith(
                           fontFeatures: AppTheme.tabular,

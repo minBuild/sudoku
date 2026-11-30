@@ -9,10 +9,7 @@ class AppLocalizationsFi extends AppLocalizations {
   AppLocalizationsFi([String locale = 'fi']) : super(locale);
 
   @override
-  String get appTitle => 'Sudoku';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline =>
@@ -313,7 +310,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get appVersion => 'Sovelluksen versio';
 
   @override
-  String get footer => 'Sudoku JANG';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Helppo';
@@ -464,4 +461,164 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get save => 'Tallenna';
+
+  @override
+  String get worldTitle => 'Maailmanhaaste';
+
+  @override
+  String get worldCardSub =>
+      'Valitse kaupunki ja tavoittele kuukauden ykkössijaa';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ykkönen $count kaupungissa',
+      one: 'Ykkönen $count kaupungissa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'Haaste: $month';
+  }
+
+  @override
+  String get worldSearchHint => 'Hae kaupunkeja tai maita';
+
+  @override
+  String get worldSearchEmpty => 'Ei osuvia kaupunkeja';
+
+  @override
+  String get worldMapHint => 'Siirrä karttaa ja napauta kaupunkia';
+
+  @override
+  String get worldLegendOpen => 'Avoin';
+
+  @override
+  String get worldLegendPlayed => 'Pelattu';
+
+  @override
+  String get worldLegendChamp => 'Oma ykkönen';
+
+  @override
+  String get worldLoadFailed => 'Karttaa ei voitu ladata';
+
+  @override
+  String get cityRule =>
+      'Jokaisessa kaupungissa ja vaikeustasolla kuukauden ensimmäinen yritys on ilmainen. Uusi yritys vaatii lipun.';
+
+  @override
+  String get cityLoadFailed => 'Ennätyksiä ei voitu ladata';
+
+  @override
+  String get cityChallenge => 'Haasta!';
+
+  @override
+  String get cityRetry => 'Uudestaan';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Uudestaan $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Käytä lippu';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lippua',
+      one: '$count lippu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Jatka';
+
+  @override
+  String cityMyTime(String time) {
+    return 'Oma aika $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Haaste epäonnistui';
+
+  @override
+  String get cityMyEnded => 'Päättyi ilman aikaa';
+
+  @override
+  String get cityOnlineRequired => 'Haasteeseen tarvitaan internetyhteys';
+
+  @override
+  String get cityStartFailed =>
+      'Haastetta ei voitu aloittaa. Yritä myöhemmin uudelleen';
+
+  @override
+  String get cityWarnTitle => 'Aloitetaanko haaste?';
+
+  @override
+  String get cityWarnNoPause =>
+      'Aloituksen jälkeen et voi pitää taukoa. Aika kuluu, vaikka poistuisit sovelluksesta.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Ei vihjeitä. Haaste päättyy $max virheeseen.',
+      one: 'Ei vihjeitä. Haaste päättyy $max virheeseen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady =>
+      'Aloita, kun ehdit ratkaista loppuun yhdellä kertaa';
+
+  @override
+  String cityChip(String city) {
+    return 'Haaste: $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Poistutaanko haasteesta?';
+
+  @override
+  String get cityLeaveBody =>
+      'Aika kuluu edelleen. Voit jatkaa aloitusnäytön keskeneräisestä pelistä.';
+
+  @override
+  String get cityLeave => 'Poistu';
+
+  @override
+  String cityResultChampion(String city) {
+    return 'Kuukauden ykkönen: $city!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return 'Ykkönen: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Tarkistetaan aikaa…';
+
+  @override
+  String get cityRejected =>
+      'Aikaasi ei voitu vahvistaa, joten sitä ei tallennettu';
+
+  @override
+  String get citySendFailed => 'Yhteys katkesi, joten aikaasi ei lähetetty';
+
+  @override
+  String get cityBackToMap => 'Haasta toinen kaupunki';
+
+  @override
+  String get worldRandomCity => 'Satunnainen kaupunki';
 }

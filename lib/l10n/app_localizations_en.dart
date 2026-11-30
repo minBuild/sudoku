@@ -9,10 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Sudoku';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => 'Calm focus, a daily break for your mind';
@@ -311,7 +308,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appVersion => 'App Version';
 
   @override
-  String get footer => 'Sudoku JANG';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Easy';
@@ -461,4 +458,163 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get save => 'Save';
+
+  @override
+  String get worldTitle => 'World Challenge';
+
+  @override
+  String get worldCardSub => 'Pick a city and go for this month\'s #1';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '#1 in $count cities',
+      one: '#1 in $count city',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return '$month challenge';
+  }
+
+  @override
+  String get worldSearchHint => 'Search cities or countries';
+
+  @override
+  String get worldSearchEmpty => 'No matching cities';
+
+  @override
+  String get worldMapHint => 'Move the map and tap a city';
+
+  @override
+  String get worldLegendOpen => 'Open';
+
+  @override
+  String get worldLegendPlayed => 'Played';
+
+  @override
+  String get worldLegendChamp => 'My #1';
+
+  @override
+  String get worldLoadFailed => 'Couldn\'t load the map';
+
+  @override
+  String get cityRule =>
+      'Your first try per city and difficulty each month is free. Retries need a retry ticket.';
+
+  @override
+  String get cityLoadFailed => 'Couldn\'t load the #1 times';
+
+  @override
+  String get cityChallenge => 'Challenge!';
+
+  @override
+  String get cityRetry => 'Retry';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Retry $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Use retry ticket';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count retry tickets',
+      one: '$count retry ticket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Resume';
+
+  @override
+  String cityMyTime(String time) {
+    return 'My time $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Challenge failed';
+
+  @override
+  String get cityMyEnded => 'Ended without a time';
+
+  @override
+  String get cityOnlineRequired =>
+      'You need an internet connection to take a challenge';
+
+  @override
+  String get cityStartFailed =>
+      'Couldn\'t start the challenge. Please try again later';
+
+  @override
+  String get cityWarnTitle => 'Start the challenge?';
+
+  @override
+  String get cityWarnNoPause =>
+      'Once you start, you can\'t pause. The clock keeps running even if you leave the app.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'No hints. The challenge ends after $max mistakes.',
+      one: 'No hints. The challenge ends after $max mistake.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => 'Start when you can finish in one go';
+
+  @override
+  String cityChip(String city) {
+    return '$city challenge';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Leave the challenge?';
+
+  @override
+  String get cityLeaveBody =>
+      'The clock keeps running. You can resume from the game in progress on the home screen.';
+
+  @override
+  String get cityLeave => 'Leave';
+
+  @override
+  String cityResultChampion(String city) {
+    return '#1 in $city this month!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return '#1 $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Checking your time…';
+
+  @override
+  String get cityRejected =>
+      'Your time couldn\'t be verified, so it wasn\'t recorded';
+
+  @override
+  String get citySendFailed => 'Connection lost, so your time wasn\'t sent';
+
+  @override
+  String get cityBackToMap => 'Try another city';
+
+  @override
+  String get worldRandomCity => 'Random city';
 }

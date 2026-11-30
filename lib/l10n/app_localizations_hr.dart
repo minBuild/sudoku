@@ -9,10 +9,7 @@ class AppLocalizationsHr extends AppLocalizations {
   AppLocalizationsHr([String locale = 'hr']) : super(locale);
 
   @override
-  String get appTitle => 'Sudoku';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => 'Mirna usredotočenost, svakodnevni odmor za um';
@@ -322,7 +319,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get appVersion => 'Verzija aplikacije';
 
   @override
-  String get footer => 'Sudoku JANG';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Lako';
@@ -474,4 +471,166 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get save => 'Spremi';
+
+  @override
+  String get worldTitle => 'Svjetski izazov';
+
+  @override
+  String get worldCardSub =>
+      'Odaberite grad i borite se za 1. mjesto ovog mjeseca';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '1. mjesto u $count gradova',
+      few: '1. mjesto u $count grada',
+      one: '1. mjesto u $count gradu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'Izazov: $month';
+  }
+
+  @override
+  String get worldSearchHint => 'Traži gradove ili zemlje';
+
+  @override
+  String get worldSearchEmpty => 'Nema odgovarajućeg grada';
+
+  @override
+  String get worldMapHint => 'Pomaknite kartu i dodirnite grad';
+
+  @override
+  String get worldLegendOpen => 'Otvoreno';
+
+  @override
+  String get worldLegendPlayed => 'Odigrano';
+
+  @override
+  String get worldLegendChamp => 'Moje 1. mjesto';
+
+  @override
+  String get worldLoadFailed => 'Karta se nije mogla učitati';
+
+  @override
+  String get cityRule =>
+      'Za svaki grad i težinu prvi pokušaj u mjesecu je besplatan. Za novi pokušaj treba ulaznica.';
+
+  @override
+  String get cityLoadFailed => 'Rekordi se nisu mogli učitati';
+
+  @override
+  String get cityChallenge => 'Kreni!';
+
+  @override
+  String get cityRetry => 'Ponovno';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Ponovno $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Iskoristi ulaznicu';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ulaznica',
+      few: '$count ulaznice',
+      one: '$count ulaznica',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Nastavi';
+
+  @override
+  String cityMyTime(String time) {
+    return 'Moje vrijeme $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Izazov nije uspio';
+
+  @override
+  String get cityMyEnded => 'Završeno bez vremena';
+
+  @override
+  String get cityOnlineRequired => 'Za izazov je potrebna internetska veza';
+
+  @override
+  String get cityStartFailed =>
+      'Izazov se nije mogao pokrenuti. Pokušajte ponovno kasnije';
+
+  @override
+  String get cityWarnTitle => 'Pokrenuti izazov?';
+
+  @override
+  String get cityWarnNoPause =>
+      'Nakon početka nema pauze. Vrijeme teče čak i ako napustite aplikaciju.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Bez savjeta. Izazov završava nakon $max pogrešaka.',
+      few: 'Bez savjeta. Izazov završava nakon $max pogreške.',
+      one: 'Bez savjeta. Izazov završava nakon $max pogreške.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady =>
+      'Počnite kad možete riješiti do kraja u jednom dahu';
+
+  @override
+  String cityChip(String city) {
+    return 'Izazov: $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Napustiti izazov?';
+
+  @override
+  String get cityLeaveBody =>
+      'Vrijeme i dalje teče. Možete nastaviti iz igre u tijeku na početnom zaslonu.';
+
+  @override
+  String get cityLeave => 'Napusti';
+
+  @override
+  String cityResultChampion(String city) {
+    return '1. mjesto u gradu $city ovog mjeseca!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return '1. mjesto: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Provjeravamo vrijeme…';
+
+  @override
+  String get cityRejected => 'Vrijeme nije potvrđeno pa nije zabilježeno';
+
+  @override
+  String get citySendFailed => 'Veza je prekinuta, vrijeme nije poslano';
+
+  @override
+  String get cityBackToMap => 'Drugi grad';
+
+  @override
+  String get worldRandomCity => 'Nasumični grad';
 }

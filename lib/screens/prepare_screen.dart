@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -5,6 +7,8 @@ import '../app_deps.dart';
 import '../flows/game_launcher.dart';
 import '../l10n/l10n.dart';
 import '../models/difficulty.dart';
+import '../services/city/city_board.dart';
+import '../services/puzzle_transform.dart';
 import '../services/purchase/purchase_service.dart';
 import '../services/weekly/weekly_board.dart';
 import '../theme/app_theme.dart';
@@ -13,12 +17,21 @@ import '../widgets/app_logo.dart';
 /// 광고 게이트. 생성 ∥ 광고가 끝나면 GameScreen 으로 교체한다.
 /// 닫기(X)로 나가면 화면 전환은 하지 않고, 주간 퍼즐 캐시 저장만 끝까지 진행된다 (W25).
 class PrepareScreen extends StatefulWidget {
-  const PrepareScreen({super.key, required this.difficulty, this.weekly});
+  const PrepareScreen({
+    super.key,
+    required this.difficulty,
+    this.weekly,
+    this.city,
+  });
 
   final Difficulty difficulty;
 
   /// 주간 판이면 그 보드의 시드 퍼즐을 만든다.
   final WeeklyBoard? weekly;
+
+  /// 도시 도전이면 그 보드의 기본 퍼즐을 이번 시도용으로 변환하고,
+  /// 서버에 시작을 기록한 뒤에만 판을 연다.
+  final CityBoard? city;
 
   @override
   State<PrepareScreen> createState() => _PrepareScreenState();
@@ -26,6 +39,17 @@ class PrepareScreen extends StatefulWidget {
 
 class _PrepareScreenState extends State<PrepareScreen> {
   late final AppDeps _deps = context.read<AppDeps>();
+
+  /// 서버에 시작을 기록하는 중에는 나가지 못하게 한다 (시도가 기록되면 시간이 흐른다).
+  bool _beginning = false;
+
+  void _fail(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
+    Navigator.pop(context);
+  }
 
   @override
   void initState() {
@@ -41,17 +65,42 @@ class _PrepareScreenState extends State<PrepareScreen> {
       adsRemoved: _deps.entitlement.adsRemoved,
       schedule: _deps.adSchedule,
     );
+    final cityBoard = widget.city;
+    final city = _deps.city;
+    // 광고·생성 전에 연결부터 본다. 도시 도전은 온라인에서만 시작한다.
+    if (cityBoard != null && (city == null || !await city.preflight())) {
+      if (mounted) _fail(context.l10n.cityOnlineRequired);
+      return;
+    }
     try {
-      final r = await launcher.prepare(d, weekly: widget.weekly);
+      final r = await launcher.prepare(
+        d,
+        weekly: widget.weekly,
+        request: cityBoard?.request,
+      );
       if (!mounted) return;
+      var puzzle = r.puzzle;
+      CityChallenge? challenge;
+      if (cityBoard != null) {
+        // 시도마다 모양이 다른 같은 난이도의 퍼즐. 캡처해 풀어 온 답은 맞지 않는다.
+        puzzle = transformPuzzle(puzzle, Random.secure());
+        setState(() => _beginning = true);
+        challenge = await city!.begin(cityBoard);
+        if (!mounted) return;
+        if (challenge == null) {
+          _fail(context.l10n.cityStartFailed);
+          return;
+        }
+      }
       Navigator.pushReplacement(
         context,
         gameRoute(
           GameSeed.fresh(
-            r.puzzle,
+            puzzle,
             d,
-            _deps.settings.instantCheckDefault,
+            challenge != null || _deps.settings.instantCheckDefault,
             weeklyBoard: widget.weekly?.id,
+            challenge: challenge,
           ),
         ),
       );
@@ -81,7 +130,7 @@ class _PrepareScreenState extends State<PrepareScreen> {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return PopScope(
-      canPop: true,
+      canPop: !_beginning,
       child: Scaffold(
         body: SafeArea(
           child: Stack(
@@ -133,7 +182,9 @@ class _PrepareScreenState extends State<PrepareScreen> {
                 start: 4,
                 child: IconButton(
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  onPressed: () => Navigator.maybePop(context),
+                  onPressed: _beginning
+                      ? null
+                      : () => Navigator.maybePop(context),
                   icon: const Icon(Icons.close_rounded),
                   color: AppTheme.textSecondary,
                 ),

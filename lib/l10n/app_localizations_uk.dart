@@ -9,10 +9,7 @@ class AppLocalizationsUk extends AppLocalizations {
   AppLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
-  String get appTitle => 'Судоку';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline =>
@@ -325,7 +322,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get appVersion => 'Версія застосунку';
 
   @override
-  String get footer => 'Судоку (Sudoku JANG)';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Легкий';
@@ -479,4 +476,168 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get save => 'Зберегти';
+
+  @override
+  String get worldTitle => 'Світовий виклик';
+
+  @override
+  String get worldCardSub => 'Оберіть місто і станьте першим цього місяця';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '1-ше місце в $count міста',
+      many: '1-ше місце в $count містах',
+      few: '1-ше місце в $count містах',
+      one: '1-ше місце в $count місті',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'Виклик: $month';
+  }
+
+  @override
+  String get worldSearchHint => 'Пошук міст і країн';
+
+  @override
+  String get worldSearchEmpty => 'Немає відповідних міст';
+
+  @override
+  String get worldMapHint => 'Рухайте мапу й торкніться міста';
+
+  @override
+  String get worldLegendOpen => 'Доступне';
+
+  @override
+  String get worldLegendPlayed => 'Зігране';
+
+  @override
+  String get worldLegendChamp => 'Я перший';
+
+  @override
+  String get worldLoadFailed => 'Не вдалося завантажити мапу';
+
+  @override
+  String get cityRule =>
+      'У кожному місті й на кожному рівні перша спроба за місяць безкоштовна. Для повторної потрібен квиток.';
+
+  @override
+  String get cityLoadFailed => 'Не вдалося завантажити рекорди';
+
+  @override
+  String get cityChallenge => 'Уперед!';
+
+  @override
+  String get cityRetry => 'Ще раз';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Ще раз $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Використати квиток';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count квитка',
+      many: '$count квитків',
+      few: '$count квитки',
+      one: '$count квиток',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Продовжити';
+
+  @override
+  String cityMyTime(String time) {
+    return 'Мій результат $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Виклик не пройдено';
+
+  @override
+  String get cityMyEnded => 'Завершено без результату';
+
+  @override
+  String get cityOnlineRequired =>
+      'Для виклику потрібне підключення до інтернету';
+
+  @override
+  String get cityStartFailed => 'Не вдалося почати виклик. Спробуйте пізніше';
+
+  @override
+  String get cityWarnTitle => 'Почати виклик?';
+
+  @override
+  String get cityWarnNoPause =>
+      'Після старту паузи не буде. Час іде, навіть якщо ви вийдете з застосунку.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Без підказок. Виклик закінчується після $max помилки.',
+      many: 'Без підказок. Виклик закінчується після $max помилок.',
+      few: 'Без підказок. Виклик закінчується після $max помилок.',
+      one: 'Без підказок. Виклик закінчується після $max помилки.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => 'Починайте, коли зможете розв\'язати до кінця';
+
+  @override
+  String cityChip(String city) {
+    return 'Виклик: $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Вийти з виклику?';
+
+  @override
+  String get cityLeaveBody =>
+      'Час продовжує йти. Продовжити можна з поточної гри на головному екрані.';
+
+  @override
+  String get cityLeave => 'Вийти';
+
+  @override
+  String cityResultChampion(String city) {
+    return 'Перше місце в місті $city цього місяця!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return '1-ше місце: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Перевіряємо результат…';
+
+  @override
+  String get cityRejected =>
+      'Не вдалося підтвердити результат, його не зараховано';
+
+  @override
+  String get citySendFailed => 'Зв\'язок перервався, результат не надіслано';
+
+  @override
+  String get cityBackToMap => 'Інше місто';
+
+  @override
+  String get worldRandomCity => 'Випадкове місто';
 }

@@ -159,17 +159,11 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
-  /// 앱 제목(홈 로고)
+  /// 앱 이름(홈 로고). 브랜드라 번역하지 않음
   ///
   /// In ko, this message translates to:
-  /// **'스도쿠'**
+  /// **'World Sudoku'**
   String get appTitle;
-
-  /// 브랜드 배지. 번역하지 않음
-  ///
-  /// In ko, this message translates to:
-  /// **'JANG'**
-  String get appBadge;
 
   /// 홈 화면 소개 문구
   ///
@@ -627,10 +621,10 @@ abstract class AppLocalizations {
   /// **'앱 버전'**
   String get appVersion;
 
-  /// 설정 하단 앱 이름, 앱 창 제목
+  /// 설정 맨 아래 브랜드 표기. 번역하지 않음
   ///
   /// In ko, this message translates to:
-  /// **'스도쿠 장 (Sudoku JANG)'**
+  /// **'World Sudoku'**
   String get footer;
 
   /// 난이도: 쉬움
@@ -908,6 +902,240 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'저장'**
   String get save;
+
+  /// 세계 도전 기능 이름 (홈 카드·화면 제목)
+  ///
+  /// In ko, this message translates to:
+  /// **'세계 도전'**
+  String get worldTitle;
+
+  /// 홈 세계 도전 카드 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'도시를 골라 이번 달 1등에 도전하세요'**
+  String get worldCardSub;
+
+  /// 홈 카드: 이번 달 내가 1등인 도시 수
+  ///
+  /// In ko, this message translates to:
+  /// **'{count, plural, other{{count}개 도시에서 1등}}'**
+  String worldChampCount(int count);
+
+  /// 도시 도전 달 제목. month 는 기기 언어의 달 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'{month} 도전'**
+  String worldMonth(String month);
+
+  /// 도시 검색 입력란·버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'도시·나라 검색'**
+  String get worldSearchHint;
+
+  /// 도시 검색 결과 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'찾는 도시가 없어요'**
+  String get worldSearchEmpty;
+
+  /// 세계 지도 사용 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'지도를 움직여 도시를 눌러 보세요'**
+  String get worldMapHint;
+
+  /// 지도 범례: 아직 도전하지 않은 도시
+  ///
+  /// In ko, this message translates to:
+  /// **'도전 가능'**
+  String get worldLegendOpen;
+
+  /// 지도 범례: 이번 달 도전한 도시
+  ///
+  /// In ko, this message translates to:
+  /// **'도전함'**
+  String get worldLegendPlayed;
+
+  /// 지도 범례: 내가 1등인 도시
+  ///
+  /// In ko, this message translates to:
+  /// **'내가 1등'**
+  String get worldLegendChamp;
+
+  /// 지도 데이터를 읽지 못함
+  ///
+  /// In ko, this message translates to:
+  /// **'지도를 불러오지 못했어요'**
+  String get worldLoadFailed;
+
+  /// 도시 도전 규칙: 첫 도전 무료, 재도전은 재도전권
+  ///
+  /// In ko, this message translates to:
+  /// **'도시·난이도마다 이번 달 첫 도전은 무료예요. 다시 도전하려면 재도전권이 필요해요'**
+  String get cityRule;
+
+  /// 도시 1등 기록을 불러오지 못함
+  ///
+  /// In ko, this message translates to:
+  /// **'1등 기록을 불러오지 못했어요'**
+  String get cityLoadFailed;
+
+  /// 도시 도전 시작 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'도전!'**
+  String get cityChallenge;
+
+  /// 재도전 버튼 (스토어를 쓸 수 없을 때)
+  ///
+  /// In ko, this message translates to:
+  /// **'재도전'**
+  String get cityRetry;
+
+  /// 가격이 붙은 재도전 버튼. price 는 스토어가 포맷한 값
+  ///
+  /// In ko, this message translates to:
+  /// **'재도전 {price}'**
+  String cityRetryPrice(String price);
+
+  /// 가진 재도전권으로 다시 도전하는 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'재도전권 사용'**
+  String get cityUseTicket;
+
+  /// 남은 재도전권 수
+  ///
+  /// In ko, this message translates to:
+  /// **'{count, plural, other{재도전권 {count}장}}'**
+  String cityTickets(int count);
+
+  /// 진행 중인 도시 도전을 이어서 푸는 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'이어서 풀기'**
+  String get cityResume;
+
+  /// 도시·난이도 내 기록. time 은 mm:ss.s
+  ///
+  /// In ko, this message translates to:
+  /// **'내 기록 {time}'**
+  String cityMyTime(String time);
+
+  /// 내 상태: 실수 초과로 실패
+  ///
+  /// In ko, this message translates to:
+  /// **'도전 실패'**
+  String get cityMyFailed;
+
+  /// 내 상태: 판을 마치지 않고 끝남(다른 게임으로 덮어씀)
+  ///
+  /// In ko, this message translates to:
+  /// **'기록 없이 끝났어요'**
+  String get cityMyEnded;
+
+  /// 오프라인에서 도전을 누름
+  ///
+  /// In ko, this message translates to:
+  /// **'도전하려면 인터넷 연결이 필요해요'**
+  String get cityOnlineRequired;
+
+  /// 서버가 도전 시작을 받지 않음
+  ///
+  /// In ko, this message translates to:
+  /// **'도전을 시작하지 못했어요. 잠시 후 다시 시도해 주세요'**
+  String get cityStartFailed;
+
+  /// 도전 시작 확인 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'도전을 시작할까요?'**
+  String get cityWarnTitle;
+
+  /// 도전 안내: 일시정지 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'시작하면 멈출 수 없어요. 앱을 나가도 시간이 계속 흘러요.'**
+  String get cityWarnNoPause;
+
+  /// 도전 안내: 힌트 없음·실수 한도
+  ///
+  /// In ko, this message translates to:
+  /// **'{max, plural, other{힌트는 쓸 수 없고, 실수 {max}번이면 도전이 끝나요.}}'**
+  String cityWarnRules(int max);
+
+  /// 도전 안내 마지막 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'끝까지 풀 수 있을 때 시작하세요'**
+  String get cityWarnReady;
+
+  /// 게임 화면 도시 칩. city 는 도시 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'{city} 도전'**
+  String cityChip(String city);
+
+  /// 도전 중 나가기 확인 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'도전을 나갈까요?'**
+  String get cityLeaveTitle;
+
+  /// 도전 중 나가기 확인 본문
+  ///
+  /// In ko, this message translates to:
+  /// **'시간은 계속 흘러요. 홈의 진행 중인 게임에서 이어서 풀 수 있어요.'**
+  String get cityLeaveBody;
+
+  /// 도전 중 나가기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'나가기'**
+  String get cityLeave;
+
+  /// 결과: 이번 달 1등이 됨
+  ///
+  /// In ko, this message translates to:
+  /// **'{city} 이번 달 1등!'**
+  String cityResultChampion(String city);
+
+  /// 결과: 현재 1등의 닉네임과 기록
+  ///
+  /// In ko, this message translates to:
+  /// **'1등 {nick} · {time}'**
+  String cityResultNotChampion(String nick, String time);
+
+  /// 결과: 서버에 기록 보내는 중
+  ///
+  /// In ko, this message translates to:
+  /// **'기록을 확인하고 있어요…'**
+  String get citySending;
+
+  /// 결과: 서버가 기록을 받지 않음
+  ///
+  /// In ko, this message translates to:
+  /// **'기록을 확인하지 못해 등록되지 않았어요'**
+  String get cityRejected;
+
+  /// 결과: 연결이 끊겨 보내지 못함
+  ///
+  /// In ko, this message translates to:
+  /// **'연결이 끊겨 기록을 보내지 못했어요'**
+  String get citySendFailed;
+
+  /// 결과 시트: 지도로 돌아가 다른 도시 고르기
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 도시 도전'**
+  String get cityBackToMap;
+
+  /// 세계 지도: 아직 도전하지 않은 도시 하나로 이동하는 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'랜덤 도시'**
+  String get worldRandomCity;
 }
 
 class _AppLocalizationsDelegate

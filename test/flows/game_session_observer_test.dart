@@ -6,6 +6,7 @@ import 'package:sudoku/flows/game_session_observer.dart';
 import 'package:sudoku/models/difficulty.dart';
 import 'package:sudoku/models/game_status.dart';
 import 'package:sudoku/models/saved_game.dart';
+import 'package:sudoku/services/city/city_board.dart';
 import 'package:sudoku/services/game_save_store.dart';
 import 'package:sudoku/services/record_store.dart';
 import 'package:sudoku/services/settings_store.dart';
@@ -250,6 +251,38 @@ void main() {
       obs.handleHide();
       obs.handleShow();
       expect(c.status, GameStatus.solved);
+    });
+  });
+
+  test('도시 도전: inactive·hide 에도 멈추지 않고, hide 때 저장한다', () {
+    fakeAsync((fa) {
+      c = SudokuController.fresh(
+        puzzleWithHoles([0, 1]),
+        Difficulty.hard,
+        instantCheck: true,
+        challenge: CityChallenge(
+          board: const CityBoard('2026-12', 'seoul-kr', Difficulty.hard),
+          attempt: 0,
+          startedAt: DateTime.now(),
+        ),
+      );
+      obs = GameSessionObserver(
+        c,
+        records,
+        SettingsStore(prefs),
+        saves,
+        onFinished: (s, best) => finished.add((s, best)),
+      );
+      obs.startWhenVisible();
+      final writes = saves.writes;
+      obs.handleInactive();
+      expect(c.status, GameStatus.playing);
+      obs.handleHide();
+      expect(c.status, GameStatus.playing);
+      expect(saves.writes, writes + 1);
+      obs.handleShow();
+      expect(c.status, GameStatus.playing);
+      fa.flushMicrotasks();
     });
   });
 }

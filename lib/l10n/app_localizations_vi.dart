@@ -9,10 +9,7 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get appTitle => 'Sudoku';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => 'Tập trung nhẹ nhàng, phút nghỉ mỗi ngày cho trí óc';
@@ -307,7 +304,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appVersion => 'Phiên bản ứng dụng';
 
   @override
-  String get footer => 'Sudoku JANG';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Dễ';
@@ -457,4 +454,160 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get save => 'Lưu';
+
+  @override
+  String get worldTitle => 'Thử thách thế giới';
+
+  @override
+  String get worldCardSub => 'Chọn một thành phố và giành hạng nhất tháng này';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hạng nhất ở $count thành phố',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'Thử thách $month';
+  }
+
+  @override
+  String get worldSearchHint => 'Tìm thành phố hoặc quốc gia';
+
+  @override
+  String get worldSearchEmpty => 'Không có thành phố phù hợp';
+
+  @override
+  String get worldMapHint => 'Di chuyển bản đồ và chạm vào một thành phố';
+
+  @override
+  String get worldLegendOpen => 'Đang mở';
+
+  @override
+  String get worldLegendPlayed => 'Đã chơi';
+
+  @override
+  String get worldLegendChamp => 'Tôi hạng nhất';
+
+  @override
+  String get worldLoadFailed => 'Không tải được bản đồ';
+
+  @override
+  String get cityRule =>
+      'Mỗi thành phố và độ khó, lượt đầu tiên trong tháng là miễn phí. Thử lại cần vé.';
+
+  @override
+  String get cityLoadFailed => 'Không tải được kỷ lục';
+
+  @override
+  String get cityChallenge => 'Thử thách!';
+
+  @override
+  String get cityRetry => 'Thử lại';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Thử lại $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Dùng vé';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vé thử lại',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Tiếp tục';
+
+  @override
+  String cityMyTime(String time) {
+    return 'Thời gian của tôi $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Thử thách thất bại';
+
+  @override
+  String get cityMyEnded => 'Kết thúc không có thời gian';
+
+  @override
+  String get cityOnlineRequired => 'Cần kết nối internet để tham gia thử thách';
+
+  @override
+  String get cityStartFailed =>
+      'Không thể bắt đầu thử thách. Vui lòng thử lại sau';
+
+  @override
+  String get cityWarnTitle => 'Bắt đầu thử thách?';
+
+  @override
+  String get cityWarnNoPause =>
+      'Đã bắt đầu thì không thể tạm dừng. Thời gian vẫn chạy kể cả khi bạn rời ứng dụng.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Không có gợi ý. Thử thách kết thúc sau $max lỗi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady =>
+      'Hãy bắt đầu khi bạn có thể giải một mạch đến cuối';
+
+  @override
+  String cityChip(String city) {
+    return 'Thử thách $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Rời thử thách?';
+
+  @override
+  String get cityLeaveBody =>
+      'Thời gian vẫn tiếp tục chạy. Bạn có thể tiếp tục từ ván đang chơi ở màn hình chính.';
+
+  @override
+  String get cityLeave => 'Rời đi';
+
+  @override
+  String cityResultChampion(String city) {
+    return 'Hạng nhất ở $city tháng này!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return 'Hạng nhất: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Đang kiểm tra thời gian…';
+
+  @override
+  String get cityRejected =>
+      'Không xác minh được thời gian của bạn nên không được ghi nhận';
+
+  @override
+  String get citySendFailed => 'Mất kết nối nên không gửi được thời gian';
+
+  @override
+  String get cityBackToMap => 'Thử thách thành phố khác';
+
+  @override
+  String get worldRandomCity => 'Thành phố ngẫu nhiên';
 }

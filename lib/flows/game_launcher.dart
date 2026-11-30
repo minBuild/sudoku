@@ -9,6 +9,7 @@ import '../models/saved_game.dart';
 import '../models/sudoku_puzzle.dart';
 import '../screens/game_screen.dart';
 import '../services/ads/ad_schedule.dart';
+import '../services/city/city_board.dart';
 import '../services/ads/ad_service.dart';
 import '../services/sudoku_generator.dart';
 import '../services/weekly/weekly_board.dart';
@@ -41,12 +42,16 @@ class GameLauncher {
 
   /// 생성 ∥ 광고. 둘 다 끝나야 반환한다 (D5).
   /// 생성이 실패하면 광고가 끝난 뒤 [ParallelWaitError] (D6).
-  /// [weekly] 면 그 보드의 시드 퍼즐을 만든다.
-  Future<PrepareResult> prepare(Difficulty d, {WeeklyBoard? weekly}) async {
+  /// [weekly] 면 그 보드의 시드 퍼즐을, [request] 가 있으면 그 요청을 만든다.
+  Future<PrepareResult> prepare(
+    Difficulty d, {
+    WeeklyBoard? weekly,
+    PuzzleRequest? request,
+  }) async {
     final sw = Stopwatch()..start();
     final ad = _gatedAd();
     final (puzzle, outcome) = await (
-      _generate(weekly?.request ?? PuzzleRequest(d)),
+      _generate(request ?? weekly?.request ?? PuzzleRequest(d)),
       ad,
     ).wait;
     if (outcome != AdOutcome.shown) {
@@ -85,6 +90,7 @@ sealed class GameSeed {
     Difficulty difficulty,
     bool instantCheck, {
     String? weeklyBoard,
+    CityChallenge? challenge,
   }) = FreshSeed;
 
   const factory GameSeed.saved(SavedGame game) = SavedSeed;
@@ -98,11 +104,13 @@ final class FreshSeed extends GameSeed {
     this.difficulty,
     this.instantCheck, {
     this.weeklyBoard,
+    this.challenge,
   });
   final SudokuPuzzle puzzle;
   final Difficulty difficulty;
   final bool instantCheck;
   final String? weeklyBoard;
+  final CityChallenge? challenge;
 
   @override
   SudokuController build() => SudokuController.fresh(
@@ -110,6 +118,7 @@ final class FreshSeed extends GameSeed {
     difficulty,
     instantCheck: instantCheck,
     weeklyBoard: weeklyBoard,
+    challenge: challenge,
   );
 }
 

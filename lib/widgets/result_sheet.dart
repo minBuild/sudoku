@@ -6,13 +6,14 @@ import '../l10n/l10n.dart';
 import '../l10n/difficulty_label.dart';
 import '../controllers/sudoku_controller.dart';
 import '../models/difficulty.dart';
+import '../services/city/city_service.dart';
 import '../services/purchase/entitlement_store.dart';
 import '../services/purchase/purchase_service.dart';
 import '../services/weekly/weekly_service.dart';
 import '../theme/app_theme.dart';
 import '../util/format.dart';
 
-enum ResultAction { newGame, retry, home, continueGame }
+enum ResultAction { newGame, retry, home, continueGame, worldMap }
 
 /// 결과 바텀시트. 화면 이동은 하지 않고 `pop(ctx, ResultAction)` 만 한다 (D19).
 /// 이어 도전은 시트 안에서 처리하고 성공했을 때만 닫는다 (W18).
@@ -30,6 +31,8 @@ class ResultSheet extends StatefulWidget {
     this.onContinue,
     this.continueNeedsAd = true,
     this.onSetNickname,
+    this.cityName,
+    this.cityState,
   });
 
   final bool solved;
@@ -50,6 +53,12 @@ class ResultSheet extends StatefulWidget {
   /// 1등인데 닉네임이 없을 때. 1회 자동으로 부르고 시트 안 버튼에도 쓴다 (W22).
   final Future<void> Function(BuildContext)? onSetNickname;
 
+  /// 도시 도전이면 도시 이름. 버튼이 "다른 도시 도전 · 홈" 으로 바뀌고 이어 도전이 없다.
+  final String? cityName;
+  final ValueListenable<CitySubmitState>? cityState;
+
+  bool get challenge => cityName != null;
+
   static Future<ResultAction?> show(
     BuildContext context, {
     required bool solved,
@@ -63,6 +72,8 @@ class ResultSheet extends StatefulWidget {
     Future<bool> Function()? onContinue,
     bool continueNeedsAd = true,
     Future<void> Function(BuildContext)? onSetNickname,
+    String? cityName,
+    ValueListenable<CitySubmitState>? cityState,
   }) => showModalBottomSheet<ResultAction>(
     context: context,
     isDismissible: false,
@@ -82,6 +93,8 @@ class ResultSheet extends StatefulWidget {
         onContinue: onContinue,
         continueNeedsAd: continueNeedsAd,
         onSetNickname: onSetNickname,
+        cityName: cityName,
+        cityState: cityState,
       ),
     ),
   );
@@ -98,21 +111,24 @@ class _ResultSheetState extends State<ResultSheet> {
   void initState() {
     super.initState();
     widget.weeklyState?.addListener(_onWeekly);
+    widget.cityState?.addListener(_onWeekly);
     WidgetsBinding.instance.addPostFrameCallback((_) => _onWeekly());
   }
 
   @override
   void dispose() {
     widget.weeklyState?.removeListener(_onWeekly);
+    widget.cityState?.removeListener(_onWeekly);
     super.dispose();
   }
 
-  /// `Rank1(needsNick)` 가 되면 닉네임 입력을 1회만 자동으로 띄운다.
+  /// 주간 `Rank1(needsNick)`·도시 `CityChampion(needsNick)` 가 되면 닉네임 입력을 1회만 자동으로 띄운다.
   void _onWeekly() {
     final s = widget.weeklyState?.value;
+    final cs = widget.cityState?.value;
     final ask = widget.onSetNickname;
     if (!mounted || _nickAsked || ask == null) return;
-    if (s is Rank1 && s.needsNick) {
+    if ((s is Rank1 && s.needsNick) || (cs is CityChampion && cs.needsNick)) {
       _nickAsked = true;
       ask(context);
     }
@@ -140,7 +156,7 @@ class _ResultSheetState extends State<ResultSheet> {
     final w = widget;
     final solved = w.solved;
     final ms = w.elapsedMs;
-    final timeText = w.weekly && ms != null
+    final timeText = (w.weekly || w.challenge) && ms != null
         ? formatClockTenths(ms)
         : formatClock(w.elapsedSeconds);
     return SafeArea(
@@ -233,6 +249,19 @@ class _ResultSheetState extends State<ResultSheet> {
                 ),
               ),
             ),
+            if (w.cityState case final cs?) ...[
+              const SizedBox(height: 12),
+              ValueListenableBuilder<CitySubmitState>(
+                valueListenable: cs,
+                builder: (context, s, _) => _CityLine(
+                  state: s,
+                  cityName: w.cityName ?? '',
+                  onSetNickname: w.onSetNickname == null
+                      ? null
+                      : () => w.onSetNickname!(context),
+                ),
+              ),
+            ],
             if (w.weeklyState case final ws?) ...[
               const SizedBox(height: 12),
               ValueListenableBuilder<WeeklySubmitState>(
@@ -295,6 +324,17 @@ class _ResultSheetState extends State<ResultSheet> {
       ],
     );
 
+    if (w.challenge) {
+      return [
+        primary(
+          Icons.public_rounded,
+          l10n.cityBackToMap,
+          () => _pop(ResultAction.worldMap),
+        ),
+        const SizedBox(height: 4),
+        plain(Icons.grid_view_rounded, l10n.home, ResultAction.home),
+      ];
+    }
     if (!w.solved && w.onContinue != null) {
       final cont = primary(
         w.continueNeedsAd
@@ -366,6 +406,83 @@ class _ResultSheetState extends State<ResultSheet> {
       const SizedBox(height: 4),
       plain(Icons.grid_view_rounded, l10n.home, ResultAction.home),
     ];
+  }
+}
+
+/// 통계 박스 아래 도시 도전 1줄.
+class _CityLine extends StatelessWidget {
+  const _CityLine({
+    required this.state,
+    required this.cityName,
+    this.onSetNickname,
+  });
+
+  final CitySubmitState state;
+  final String cityName;
+  final VoidCallback? onSetNickname;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final s = state;
+    final (IconData icon, Color color, String label) = switch (s) {
+      CitySending() => (
+        Icons.cloud_upload_outlined,
+        AppTheme.textSecondary,
+        l10n.citySending,
+      ),
+      CityChampion() => (
+        Icons.emoji_events,
+        AppTheme.warning,
+        l10n.cityResultChampion(cityName),
+      ),
+      CityNotChampion(:final champion) => (
+        Icons.emoji_events_outlined,
+        AppTheme.textSecondary,
+        l10n.cityResultNotChampion(
+          champion.nick.isEmpty ? l10n.anonymous : champion.nick,
+          formatClockTenths(champion.ms),
+        ),
+      ),
+      CityRejected() => (
+        Icons.gpp_maybe_outlined,
+        AppTheme.error,
+        l10n.cityRejected,
+      ),
+      CitySendFailed() => (
+        Icons.wifi_off_rounded,
+        AppTheme.error,
+        l10n.citySendFailed,
+      ),
+    };
+    final champ = s is CityChampion;
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 6,
+      runSpacing: 4,
+      children: [
+        Icon(icon, size: 18, color: color),
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: champ || s is CityNotChampion ? AppTheme.text : color,
+            fontWeight: champ ? FontWeight.w600 : null,
+            fontFeatures: AppTheme.tabular,
+          ),
+        ),
+        if (s is CityChampion && s.needsNick && onSetNickname != null)
+          TextButton(
+            style: TextButton.styleFrom(
+              visualDensity: VisualDensity.compact,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+            ),
+            onPressed: onSetNickname,
+            child: Text(l10n.nicknameSet),
+          ),
+      ],
+    );
   }
 }
 

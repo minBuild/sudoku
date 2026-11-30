@@ -9,10 +9,7 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get appTitle => 'Sudoku';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => 'Sakin bir odak, zihniniz için günlük bir mola';
@@ -312,7 +309,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appVersion => 'Uygulama Sürümü';
 
   @override
-  String get footer => 'Sudoku JANG';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Kolay';
@@ -462,4 +459,162 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get save => 'Kaydet';
+
+  @override
+  String get worldTitle => 'Dünya Meydan Okuması';
+
+  @override
+  String get worldCardSub => 'Bir şehir seç ve ayın 1 numarası olmaya çalış';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count şehirde 1 numara',
+      one: '$count şehirde 1 numara',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return '$month meydan okuması';
+  }
+
+  @override
+  String get worldSearchHint => 'Şehir veya ülke ara';
+
+  @override
+  String get worldSearchEmpty => 'Eşleşen şehir yok';
+
+  @override
+  String get worldMapHint => 'Haritayı kaydır ve bir şehre dokun';
+
+  @override
+  String get worldLegendOpen => 'Açık';
+
+  @override
+  String get worldLegendPlayed => 'Oynandı';
+
+  @override
+  String get worldLegendChamp => '1 numarayım';
+
+  @override
+  String get worldLoadFailed => 'Harita yüklenemedi';
+
+  @override
+  String get cityRule =>
+      'Her şehir ve zorlukta ayın ilk denemesi ücretsizdir. Yeniden denemek için bilet gerekir.';
+
+  @override
+  String get cityLoadFailed => 'Rekorlar yüklenemedi';
+
+  @override
+  String get cityChallenge => 'Başla!';
+
+  @override
+  String get cityRetry => 'Yeniden dene';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Yeniden dene $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Bilet kullan';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bilet',
+      one: '$count bilet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Devam et';
+
+  @override
+  String cityMyTime(String time) {
+    return 'Sürem $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Meydan okuma başarısız';
+
+  @override
+  String get cityMyEnded => 'Süre olmadan bitti';
+
+  @override
+  String get cityOnlineRequired =>
+      'Meydan okuma için internet bağlantısı gerekir';
+
+  @override
+  String get cityStartFailed =>
+      'Meydan okuma başlatılamadı. Lütfen daha sonra tekrar dene';
+
+  @override
+  String get cityWarnTitle => 'Meydan okuma başlasın mı?';
+
+  @override
+  String get cityWarnNoPause =>
+      'Başladıktan sonra duraklatamazsın. Uygulamadan çıksan bile süre işlemeye devam eder.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'İpucu yok. $max hatada meydan okuma biter.',
+      one: 'İpucu yok. $max hatada meydan okuma biter.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => 'Bir seferde bitirebileceğin zaman başla';
+
+  @override
+  String cityChip(String city) {
+    return '$city meydan okuması';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Meydan okumadan çıkılsın mı?';
+
+  @override
+  String get cityLeaveBody =>
+      'Süre işlemeye devam eder. Ana ekrandaki devam eden oyundan sürdürebilirsin.';
+
+  @override
+  String get cityLeave => 'Çık';
+
+  @override
+  String cityResultChampion(String city) {
+    return 'Bu ay $city şehrinde 1 numara!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return '1 numara: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Süren kontrol ediliyor…';
+
+  @override
+  String get cityRejected => 'Süren doğrulanamadığı için kaydedilmedi';
+
+  @override
+  String get citySendFailed => 'Bağlantı koptu, süren gönderilemedi';
+
+  @override
+  String get cityBackToMap => 'Başka şehre meydan oku';
+
+  @override
+  String get worldRandomCity => 'Rastgele şehir';
 }

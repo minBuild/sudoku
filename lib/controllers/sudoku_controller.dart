@@ -7,6 +7,7 @@ import '../models/difficulty.dart';
 import '../models/game_status.dart';
 import '../models/saved_game.dart';
 import '../models/sudoku_puzzle.dart';
+import '../services/city/city_board.dart';
 
 class _Snapshot {
   _Snapshot(this.values, this.notes);
@@ -33,25 +34,33 @@ class SudokuController extends ChangeNotifier {
     return List.unmodifiable(set);
   });
 
+  /// [challenge] 가 있으면 도시 도전: 일시정지 없이 시작 시각부터 시간이 흐르고,
+  /// 힌트·재시작·이어 도전·즉시 체크 끄기를 쓸 수 없다.
   SudokuController.fresh(
     SudokuPuzzle p,
     this.difficulty, {
     required bool instantCheck,
     this.weeklyBoard,
+    this.challenge,
+    DateTime Function()? now,
   }) : _sol = _flatten(p.solution),
        _init = _flatten(p.initial),
        _values = _flatten(p.initial),
        _notes = Uint16List(81),
-       _instantCheck = instantCheck,
-       _icEverOff = !instantCheck,
+       _instantCheck = instantCheck || challenge != null,
+       _icEverOff = !(instantCheck || challenge != null),
        _offsetMs = 0,
+       _now = now ?? DateTime.now,
        elapsedSeconds = ValueNotifier(0) {
     _recomputeConflicts();
+    _tick();
   }
 
   /// 저장된 판에서 복원. undo 스택은 비어 있다.
-  SudokuController.fromSave(SavedGame s)
+  SudokuController.fromSave(SavedGame s, {DateTime Function()? now})
     : difficulty = s.difficulty,
+      challenge = s.challenge,
+      _now = now ?? DateTime.now,
       _sol = Uint8List.fromList(s.solution),
       _init = Uint8List.fromList(s.initial),
       _values = Uint8List.fromList(s.current),
@@ -64,12 +73,21 @@ class SudokuController extends ChangeNotifier {
       _hintsUsed = s.hintsUsed,
       elapsedSeconds = ValueNotifier(s.elapsedMs ~/ 1000) {
     _recomputeConflicts();
+    _tick();
   }
 
   final Difficulty difficulty;
 
   /// 주간 판이면 보드 ID (`WeeklyBoard.id`).
   final String? weeklyBoard;
+
+  /// 도시 도전이면 보드·시도·시작 시각.
+  final CityChallenge? challenge;
+
+  final DateTime Function() _now;
+
+  /// 도시 도전이 끝난 순간의 기록. 그 뒤로는 시간이 멈춘다.
+  int? _finalMs;
   final Uint8List _sol;
   final Uint8List _init;
   final Uint8List _values;
@@ -102,7 +120,14 @@ class SudokuController extends ChangeNotifier {
   bool get icEverOff => _icEverOff;
   bool get noteMode => _noteMode;
   bool get canUndo => _history.isNotEmpty;
-  int get elapsedMs => _offsetMs + _stopwatch.elapsedMilliseconds;
+  int get elapsedMs {
+    final ch = challenge;
+    if (ch == null) return _offsetMs + _stopwatch.elapsedMilliseconds;
+    // 도시 도전은 앱을 나가 있던 시간도 센다 (서버도 시작 기록부터 잰다).
+    return _finalMs ??
+        _now().difference(ch.startedAt).inMilliseconds.clamp(0, 1 << 40);
+  }
+
   int get hintsUsed => _hintsUsed;
 
   int valueAt(int i) => _values[i];
@@ -128,20 +153,23 @@ class SudokuController extends ChangeNotifier {
   void resume() {
     if (_status != GameStatus.paused) return;
     _status = GameStatus.playing;
-    _stopwatch.start();
+    if (challenge == null) _stopwatch.start();
     _ticker?.cancel();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+    _tick();
     notifyListeners();
   }
 
+  /// 도시 도전은 멈추지 않는다.
   void pause() {
-    if (_status != GameStatus.playing) return;
+    if (_status != GameStatus.playing || challenge != null) return;
     _stopTime();
     _status = GameStatus.paused;
     notifyListeners();
   }
 
   void _stopTime() {
+    if (challenge != null) _finalMs ??= elapsedMs;
     _stopwatch.stop();
     _ticker?.cancel();
     _ticker = null;
@@ -258,6 +286,7 @@ class SudokuController extends ChangeNotifier {
   /// [hintTarget] 에 정답을 채운다. [allowPaused] 면 광고 직후 paused 에서도 적용한다.
   /// 타이머는 시작하지 않는다. undo 해도 [hintsUsed] 는 줄지 않는다.
   bool hint({bool allowPaused = false}) {
+    if (challenge != null) return false;
     final okStatus =
         _status == GameStatus.playing ||
         (allowPaused && _status == GameStatus.paused);
@@ -290,7 +319,7 @@ class SudokuController extends ChangeNotifier {
   /// 5회 실패 뒤 이어 풀기. 오답 칸 값만 지우고(메모 유지) 실수 0, paused 로 돌아간다.
   /// 시간과 [hintsUsed] 는 유지한다. undo 로 오답을 되살리지 못하게 히스토리를 비운다.
   bool continueAfterFail() {
-    if (_status != GameStatus.failed) return false;
+    if (_status != GameStatus.failed || challenge != null) return false;
     for (var i = 0; i < 81; i++) {
       if (isWrongAt(i)) _values[i] = 0;
     }
@@ -303,14 +332,15 @@ class SudokuController extends ChangeNotifier {
   }
 
   void setInstantCheck(bool v) {
-    if (_instantCheck == v) return;
+    if (_instantCheck == v || challenge != null) return;
     _instantCheck = v;
     if (!v) _icEverOff = true;
     _changed();
   }
 
-  /// 같은 퍼즐을 처음부터. 상태는 paused 로 돌아간다.
+  /// 같은 퍼즐을 처음부터. 상태는 paused 로 돌아간다. 도시 도전에서는 하지 않는다.
   void reset() {
+    if (challenge != null) return;
     _stopwatch
       ..stop()
       ..reset();
@@ -344,6 +374,7 @@ class SudokuController extends ChangeNotifier {
     savedAt: DateTime.now(),
     weeklyBoard: weeklyBoard,
     hintsUsed: _hintsUsed,
+    challenge: challenge,
   );
 
   // -------------------- 내부 --------------------

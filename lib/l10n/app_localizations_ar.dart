@@ -9,10 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'سودوكو';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => 'تركيز هادئ واستراحة يومية لعقلك';
@@ -330,7 +327,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appVersion => 'إصدار التطبيق';
 
   @override
-  String get footer => 'سودوكو (Sudoku JANG)';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'سهل';
@@ -480,4 +477,172 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get save => 'حفظ';
+
+  @override
+  String get worldTitle => 'تحدي العالم';
+
+  @override
+  String get worldCardSub => 'اختر مدينة وانطلق نحو المركز الأول هذا الشهر';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'الأول في $count مدينة',
+      many: 'الأول في $count مدينة',
+      few: 'الأول في $count مدن',
+      two: 'الأول في مدينتين',
+      one: 'الأول في مدينة واحدة',
+      zero: 'الأول في $count مدينة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'تحدي $month';
+  }
+
+  @override
+  String get worldSearchHint => 'ابحث عن مدن أو دول';
+
+  @override
+  String get worldSearchEmpty => 'لا توجد مدن مطابقة';
+
+  @override
+  String get worldMapHint => 'حرّك الخريطة واضغط على مدينة';
+
+  @override
+  String get worldLegendOpen => 'متاحة';
+
+  @override
+  String get worldLegendPlayed => 'لعبتها';
+
+  @override
+  String get worldLegendChamp => 'أنا الأول';
+
+  @override
+  String get worldLoadFailed => 'تعذّر تحميل الخريطة';
+
+  @override
+  String get cityRule =>
+      'في كل مدينة ومستوى صعوبة، المحاولة الأولى هذا الشهر مجانية. تحتاج إلى تذكرة لإعادة المحاولة.';
+
+  @override
+  String get cityLoadFailed => 'تعذّر تحميل أرقام المركز الأول';
+
+  @override
+  String get cityChallenge => 'تحدَّ!';
+
+  @override
+  String get cityRetry => 'أعد المحاولة';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'أعد المحاولة $price';
+  }
+
+  @override
+  String get cityUseTicket => 'استخدم تذكرة';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تذكرة',
+      many: '$count تذكرة',
+      few: '$count تذاكر',
+      two: 'تذكرتان',
+      one: 'تذكرة واحدة',
+      zero: 'لا تذاكر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'تابِع';
+
+  @override
+  String cityMyTime(String time) {
+    return 'وقتي $time';
+  }
+
+  @override
+  String get cityMyFailed => 'فشل التحدي';
+
+  @override
+  String get cityMyEnded => 'انتهى دون وقت';
+
+  @override
+  String get cityOnlineRequired => 'يلزم الاتصال بالإنترنت لخوض التحدي';
+
+  @override
+  String get cityStartFailed => 'تعذّر بدء التحدي. يُرجى المحاولة لاحقًا';
+
+  @override
+  String get cityWarnTitle => 'هل تبدأ التحدي؟';
+
+  @override
+  String get cityWarnNoPause =>
+      'بعد البدء لا يمكنك الإيقاف المؤقت. يستمر الوقت حتى إذا غادرت التطبيق.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'بلا تلميحات. ينتهي التحدي بعد $max خطأ.',
+      many: 'بلا تلميحات. ينتهي التحدي بعد $max خطأً.',
+      few: 'بلا تلميحات. ينتهي التحدي بعد $max أخطاء.',
+      two: 'بلا تلميحات. ينتهي التحدي بعد خطأين.',
+      one: 'بلا تلميحات. ينتهي التحدي بعد خطأ واحد.',
+      zero: 'بلا تلميحات. ينتهي التحدي بعد $max أخطاء.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => 'ابدأ عندما تستطيع الإكمال دفعة واحدة';
+
+  @override
+  String cityChip(String city) {
+    return 'تحدي $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'هل تغادر التحدي؟';
+
+  @override
+  String get cityLeaveBody =>
+      'يستمر الوقت في الجريان. يمكنك المتابعة من اللعبة الجارية في الشاشة الرئيسية.';
+
+  @override
+  String get cityLeave => 'مغادرة';
+
+  @override
+  String cityResultChampion(String city) {
+    return 'الأول في $city هذا الشهر!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return 'الأول: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'جارٍ التحقق من وقتك…';
+
+  @override
+  String get cityRejected => 'تعذّر التحقق من وقتك، لذا لم يُسجَّل';
+
+  @override
+  String get citySendFailed => 'انقطع الاتصال فلم يُرسَل وقتك';
+
+  @override
+  String get cityBackToMap => 'تحدَّ مدينة أخرى';
+
+  @override
+  String get worldRandomCity => 'مدينة عشوائية';
 }

@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sudoku/controllers/sudoku_controller.dart';
 import 'package:sudoku/models/difficulty.dart';
 import 'package:sudoku/models/game_status.dart';
+import 'package:sudoku/services/city/city_board.dart';
 
 import '../fakes.dart';
 
@@ -568,6 +569,80 @@ void main() {
     expect(r.valueAt(0), solAt(0));
     c.dispose();
     r.dispose();
+  });
+
+  group('도시 도전', () {
+    final start = DateTime.utc(2026, 12, 10, 3);
+    final ch = CityChallenge(
+      board: const CityBoard('2026-12', 'seoul-kr', Difficulty.hard),
+      attempt: 2,
+      startedAt: start,
+    );
+    late DateTime now;
+    setUp(() => now = start);
+
+    SudokuController challenge(List<int> holes) => SudokuController.fresh(
+      puzzleWithHoles(holes),
+      Difficulty.hard,
+      instantCheck: false,
+      challenge: ch,
+      now: () => now,
+    )..resume();
+
+    test('시간은 시작 시각부터 흐르고 pause 해도 멈추지 않는다', () {
+      final c = challenge([0, 1]);
+      expect(c.instantCheck, isTrue, reason: '즉시 체크는 켠다');
+      now = start.add(const Duration(seconds: 90));
+      c.pause();
+      expect(c.status, GameStatus.playing);
+      expect(c.elapsedMs, 90000);
+      c.dispose();
+    });
+
+    test('힌트·재시작·이어 도전·즉시 체크 끄기를 막는다', () {
+      final c = challenge([0, 1, 2, 3, 4, 5, 6]);
+      expect(c.hint(), isFalse);
+      c.setInstantCheck(false);
+      expect(c.instantCheck, isTrue);
+      c.select(6);
+      c.input(solAt(6));
+      c.reset();
+      expect(c.valueAt(6), solAt(6), reason: 'reset 은 아무것도 하지 않는다');
+      c.select(0);
+      for (var k = 0; k < SudokuController.maxWrong; k++) {
+        c.input(k.isEven ? solAt(1) : solAt(2)); // 빈칸 1·2 의 숫자라 오답으로 들어간다
+      }
+      expect(c.status, GameStatus.failed);
+      expect(c.continueAfterFail(), isFalse);
+      expect(c.status, GameStatus.failed);
+      c.dispose();
+    });
+
+    test('끝나면 그 순간의 기록으로 멈춘다', () {
+      final c = challenge([0]);
+      now = start.add(const Duration(minutes: 2, milliseconds: 345));
+      c.select(0);
+      c.input(solAt(0));
+      expect(c.status, GameStatus.solved);
+      now = start.add(const Duration(hours: 1));
+      expect(c.elapsedMs, 120345);
+      c.dispose();
+    });
+
+    test('저장·복원해도 시작 시각 기준이다 (앱을 끈 시간도 센다)', () {
+      final c = challenge([0, 1]);
+      now = start.add(const Duration(seconds: 30));
+      final snap = c.snapshot();
+      c.dispose();
+      expect(snap.challenge?.board, ch.board);
+      expect(snap.challenge?.attempt, 2);
+      now = start.add(const Duration(minutes: 7));
+      final r = SudokuController.fromSave(snap, now: () => now);
+      expect(r.challenge?.startedAt, start);
+      expect(r.elapsedMs, 7 * 60000);
+      expect(r.elapsedSeconds.value, 7 * 60);
+      r.dispose();
+    });
   });
 }
 

@@ -4,7 +4,7 @@ import '../l10n/l10n.dart';
 import '../theme/app_theme.dart';
 import 'brand/brand_mark_painter.dart';
 
-/// 3×3 타일 마크 + "스도쿠 [JANG]" 워드마크.
+/// 지구본 마크 + "World Sudoku" 워드마크.
 class AppLogo extends StatelessWidget {
   const AppLogo({super.key, this.showTagline = false});
 
@@ -33,30 +33,10 @@ class AppLogo extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        Wrap(
-          alignment: WrapAlignment.center,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 8,
-          children: [
-            Text(context.l10n.appTitle, style: text.displaySmall),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(
-                color: AppTheme.primaryTint,
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: AppTheme.primaryTintPressed),
-              ),
-              child: Text(
-                context.l10n.appBadge,
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.5,
-                  color: AppTheme.primary,
-                ),
-              ),
-            ),
-          ],
+        Text(
+          context.l10n.appTitle,
+          textAlign: TextAlign.center,
+          style: text.displaySmall,
         ),
         if (showTagline) ...[
           const SizedBox(height: 6),

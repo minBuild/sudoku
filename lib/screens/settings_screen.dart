@@ -109,10 +109,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               _deps.settings.setSoundEnabled(v);
                             },
                           ),
-                          if (_deps.weekly case final w?) ...[
+                          if (_deps.hasOnline) ...[
                             const Divider(indent: 20, endIndent: 20),
                             ValueListenableBuilder<int>(
-                              valueListenable: w.store.changes,
+                              valueListenable: _deps.nickStore.changes,
                               builder: (context, _, _) => ListTile(
                                 contentPadding: const EdgeInsets.symmetric(
                                   horizontal: 20,
@@ -122,19 +122,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   style: text.titleMedium,
                                 ),
                                 subtitle: Text(
-                                  w.store.nick ?? context.l10n.anonymous,
+                                  _deps.nickStore.nick ??
+                                      context.l10n.anonymous,
                                   style: text.bodySmall,
                                 ),
                                 trailing: Text(
-                                  w.store.nick == null
+                                  _deps.nickStore.nick == null
                                       ? context.l10n.nicknameSet
                                       : context.l10n.nicknameChange,
                                   style: text.labelLarge?.copyWith(
                                     color: AppTheme.primary,
                                   ),
                                 ),
-                                onTap: () =>
-                                    NicknameDialog.showAndSave(context, w),
+                                onTap: () => NicknameDialog.edit(context),
                               ),
                             ),
                           ],

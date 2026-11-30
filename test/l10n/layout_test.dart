@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -11,6 +14,19 @@ import 'package:sudoku/models/game_record.dart';
 import 'package:sudoku/screens/home_screen.dart';
 import 'package:sudoku/screens/prepare_screen.dart';
 import 'package:sudoku/screens/weekly_screen.dart';
+import 'package:sudoku/screens/world_screen.dart';
+import 'package:sudoku/flows/city_challenge_flow.dart';
+import 'package:sudoku/flows/game_launcher.dart';
+import 'package:sudoku/services/city/city_board.dart';
+import 'package:sudoku/services/city/city_gateway.dart';
+import 'package:sudoku/services/city/city_service.dart';
+import 'package:sudoku/services/city/city_store.dart';
+import 'package:sudoku/services/purchase/purchase_service.dart';
+import 'package:sudoku/services/purchase/retry_ticket_store.dart';
+import 'package:sudoku/services/world/world_data.dart';
+import 'package:sudoku/widgets/world/city_sheet.dart';
+import 'package:sudoku/widgets/world/world_map.dart';
+import 'package:sudoku/widgets/world_card.dart';
 import 'package:sudoku/services/game_save_store.dart';
 import 'package:sudoku/services/record_store.dart';
 import 'package:sudoku/services/weekly/weekly_board.dart';
@@ -222,6 +238,158 @@ Future<void> _checkWeeklyUi(
   await tester.pumpWidget(const SizedBox());
 }
 
+final _world = WorldData.parse(
+  File('assets/world/cities.json').readAsStringSync(),
+  File('assets/world/map.bin').readAsBytesSync(),
+);
+
+/// 세계 도전 화면들의 overflow: 홈 카드·지도·도시 시트·안내·도전 중 게임·결과 시트.
+Future<void> _checkCityUi(
+  WidgetTester tester,
+  Locale locale,
+  String tag,
+  double scale,
+) async {
+  tester.view
+    ..physicalSize = const Size(360, 640)
+    ..devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+  tester.platformDispatcher
+    ..localesTestValue = [locale]
+    ..textScaleFactorTestValue = scale;
+  addTearDown(tester.platformDispatcher.clearAllTestValues);
+
+  SharedPreferences.setMockInitialValues({});
+  final prefs = await SharedPreferences.getInstance();
+  final tickets = RetryTicketStore(prefs);
+  await tickets.grant('a');
+  await tickets.grant('b');
+  final gw = LocalCityGateway(uid: 'me');
+  final svc = CityService(CityStore(prefs), gw, tickets, nick: () => null);
+  // 긴 이름: 도시·나라 이름이 긴 편이고 1등 닉네임은 12자.
+  final city = _world.city('rio-de-janeiro-br')!;
+  CityBoard b(Difficulty d) => svc.board(city.id, d);
+  gw.seed(
+    b(Difficulty.easy).champDoc,
+    Difficulty.easy,
+    const ChampEntry(uid: 'other', ms: 3599999, nick: 'Mmmmmmmmmmmm'),
+  );
+  gw.seed(
+    b(Difficulty.easy).champDoc,
+    Difficulty.hard,
+    const ChampEntry(uid: 'me', ms: 61234, nick: ''),
+  );
+  await svc.store.markStarted(b(Difficulty.normal).id);
+  await svc.store.markSolved(b(Difficulty.normal).id, 754321);
+  await svc.store.markStarted(b(Difficulty.hell).id);
+  await svc.store.markFailed(b(Difficulty.hell).id);
+
+  await tester.pumpWidget(
+    SudokuApp(
+      deps: fakeDeps(
+        prefs,
+        city: svc,
+        world: WorldRepository.fixed(_world),
+        purchase: FakePurchase(
+          const PurchaseLoading(),
+          const PurchaseReady('US\$0.29', 'USD'),
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  final l = lookupAppLocalizations(locale);
+  final name = city.name(worldLang(l.localeName));
+  expect(find.byType(WorldCard), findsOneWidget);
+  _expectNoOverflow(tester, '$tag 홈 세계 카드 $scale');
+
+  Navigator.of(_home(tester)).push(WorldScreen.route(svc));
+  await tester.pumpAndSettle();
+  expect(find.text(l.worldMapHint), findsOneWidget);
+  _expectNoOverflow(tester, '$tag 세계 지도 $scale');
+
+  BuildContext worldCtx() => tester.element(find.byType(WorldScreen));
+  unawaited(CitySheet.show(worldCtx(), city: city, service: svc));
+  await tester.pumpAndSettle();
+  expect(find.text(l.cityMyFailed), findsOneWidget);
+  _expectNoOverflow(tester, '$tag 도시 시트 $scale');
+  Navigator.of(tester.element(find.byType(CitySheet))).pop();
+  await tester.pumpAndSettle();
+
+  unawaited(confirmCityChallenge(worldCtx()));
+  await tester.pumpAndSettle();
+  expect(find.text(l.cityWarnTitle), findsOneWidget);
+  _expectNoOverflow(tester, '$tag 도전 안내 $scale');
+  await tester.tap(find.text(l.cancel));
+  await tester.pumpAndSettle();
+
+  unawaited(
+    ResultSheet.show(
+      worldCtx(),
+      solved: true,
+      elapsedSeconds: 3599,
+      wrongCount: 4,
+      difficulty: Difficulty.hell,
+      isNewBest: false,
+      elapsedMs: 3599999,
+      cityName: name,
+      cityState: ValueNotifier(
+        const CityNotChampion(
+          ChampEntry(uid: 'x', ms: 3599999, nick: 'Mmmmmmmmmmmm'),
+        ),
+      ),
+      onSetNickname: (_) async {},
+    ),
+  );
+  await tester.pumpAndSettle();
+  expect(find.text(l.cityBackToMap), findsOneWidget);
+  _expectNoOverflow(tester, '$tag 도시 결과 시트 $scale');
+  Navigator.of(tester.element(find.byType(ResultSheet))).pop();
+  await tester.pumpAndSettle();
+
+  unawaited(
+    ResultSheet.show(
+      worldCtx(),
+      solved: true,
+      elapsedSeconds: 3599,
+      wrongCount: 4,
+      difficulty: Difficulty.hell,
+      isNewBest: true,
+      elapsedMs: 3599999,
+      cityName: name,
+      cityState: ValueNotifier(const CityChampion(3599999, needsNick: true)),
+      onSetNickname: (_) async {},
+    ),
+  );
+  await tester.pumpAndSettle();
+  expect(find.text(l.cityResultChampion(name)), findsOneWidget);
+  _expectNoOverflow(tester, '$tag 도시 1등 결과 시트 $scale');
+  Navigator.of(tester.element(find.byType(ResultSheet))).pop();
+  await tester.pumpAndSettle();
+
+  // 도전 중 게임 화면 (도시 칩, 힌트 없음)
+  unawaited(
+    Navigator.of(worldCtx()).push(
+      gameRoute(
+        GameSeed.fresh(
+          puzzleWithHoles([0, 1, 2, 10]),
+          Difficulty.hell,
+          true,
+          challenge: CityChallenge(
+            board: b(Difficulty.hell),
+            attempt: 1,
+            startedAt: DateTime.now(),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  expect(find.text(l.cityChip(name)), findsOneWidget);
+  _expectNoOverflow(tester, '$tag 도전 중 게임 $scale');
+  await tester.pumpWidget(const SizedBox()); // 게임 타이머 정리
+}
+
 Future<void> _openSettings(WidgetTester tester, AppLocalizations l) async {
   await tester.tap(find.text(l.settings));
   await tester.pumpAndSettle();
@@ -248,6 +416,7 @@ Future<void> _checkGameMenu(
 }
 
 void main() {
+  WorldMap.animate = false; // 구름·핀 애니메이션이 있으면 pumpAndSettle 이 끝나지 않는다.
   for (final locale in AppLocalizations.supportedLocales) {
     final tag = locale.toLanguageTag();
     group(tag, () {
@@ -305,6 +474,14 @@ void main() {
 
       testWidgets('글자 1.3배: 주간·힌트·이어 도전 화면', (tester) async {
         await _checkWeeklyUi(tester, locale, tag, 1.3);
+      });
+
+      testWidgets('세계 도전 화면', (tester) async {
+        await _checkCityUi(tester, locale, tag, 1.0);
+      });
+
+      testWidgets('글자 1.3배: 세계 도전 화면', (tester) async {
+        await _checkCityUi(tester, locale, tag, 1.3);
       });
 
       testWidgets('글자 1.3배: 홈', (tester) async {

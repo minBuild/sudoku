@@ -9,10 +9,7 @@ class AppLocalizationsId extends AppLocalizations {
   AppLocalizationsId([String locale = 'id']) : super(locale);
 
   @override
-  String get appTitle => 'Sudoku';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => 'Fokus yang tenang, rehat harian untuk pikiran';
@@ -308,7 +305,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get appVersion => 'Versi Aplikasi';
 
   @override
-  String get footer => 'Sudoku JANG';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Mudah';
@@ -461,4 +458,160 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get save => 'Simpan';
+
+  @override
+  String get worldTitle => 'Tantangan Dunia';
+
+  @override
+  String get worldCardSub => 'Pilih kota dan rebut peringkat 1 bulan ini';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Peringkat 1 di $count kota',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'Tantangan $month';
+  }
+
+  @override
+  String get worldSearchHint => 'Cari kota atau negara';
+
+  @override
+  String get worldSearchEmpty => 'Tidak ada kota yang cocok';
+
+  @override
+  String get worldMapHint => 'Geser peta lalu ketuk sebuah kota';
+
+  @override
+  String get worldLegendOpen => 'Terbuka';
+
+  @override
+  String get worldLegendPlayed => 'Dimainkan';
+
+  @override
+  String get worldLegendChamp => 'Saya peringkat 1';
+
+  @override
+  String get worldLoadFailed => 'Peta tidak dapat dimuat';
+
+  @override
+  String get cityRule =>
+      'Di tiap kota dan tingkat kesulitan, percobaan pertama bulan ini gratis. Percobaan ulang perlu tiket.';
+
+  @override
+  String get cityLoadFailed => 'Rekor tidak dapat dimuat';
+
+  @override
+  String get cityChallenge => 'Tantang!';
+
+  @override
+  String get cityRetry => 'Coba lagi';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Coba lagi $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Pakai tiket';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tiket',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Lanjutkan';
+
+  @override
+  String cityMyTime(String time) {
+    return 'Waktu saya $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Tantangan gagal';
+
+  @override
+  String get cityMyEnded => 'Berakhir tanpa waktu';
+
+  @override
+  String get cityOnlineRequired => 'Tantangan memerlukan koneksi internet';
+
+  @override
+  String get cityStartFailed =>
+      'Tantangan tidak dapat dimulai. Coba lagi nanti';
+
+  @override
+  String get cityWarnTitle => 'Mulai tantangan?';
+
+  @override
+  String get cityWarnNoPause =>
+      'Setelah dimulai, tidak bisa dijeda. Waktu tetap berjalan meski kamu keluar dari aplikasi.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Tanpa petunjuk. Tantangan berakhir setelah $max kesalahan.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady =>
+      'Mulailah saat kamu bisa menyelesaikannya sekaligus';
+
+  @override
+  String cityChip(String city) {
+    return 'Tantangan $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Keluar dari tantangan?';
+
+  @override
+  String get cityLeaveBody =>
+      'Waktu terus berjalan. Kamu bisa melanjutkan dari permainan yang sedang berlangsung di layar utama.';
+
+  @override
+  String get cityLeave => 'Keluar';
+
+  @override
+  String cityResultChampion(String city) {
+    return 'Peringkat 1 di $city bulan ini!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return 'Peringkat 1: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Memeriksa waktumu…';
+
+  @override
+  String get cityRejected =>
+      'Waktumu tidak dapat diverifikasi sehingga tidak dicatat';
+
+  @override
+  String get citySendFailed => 'Koneksi terputus, waktumu tidak terkirim';
+
+  @override
+  String get cityBackToMap => 'Tantang kota lain';
+
+  @override
+  String get worldRandomCity => 'Kota acak';
 }

@@ -28,5 +28,7 @@ Future<void> main() async {
     if (!deps.entitlement.adsRemoved.value) unawaited(deps.ads.warmUp());
     // 설정과 무관하게 항상 준비한다. 켜고 끄기는 재생 직전에 확인한다 (D7).
     unawaited(deps.sound.warmUp());
+    // 세계 지도·도시 이름. 실패하면 지도 화면이 다시 읽는다.
+    if (deps.city != null) deps.world.load().ignore();
   });
 }

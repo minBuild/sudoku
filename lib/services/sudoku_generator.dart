@@ -13,9 +13,10 @@ const kGeneratorVersion = 1;
 const kUniqueCheckNodeCap = 20000;
 
 /// 생성 요청. enum·int·String 만 담아 isolate 로 넘길 수 있다.
+/// [weekKey] 가 있으면 주간 캐시에 넣는다(시드 필수). 도시 도전은 시드만 준다.
 class PuzzleRequest {
   const PuzzleRequest(this.difficulty, {this.seed, this.weekKey})
-    : assert((seed == null) == (weekKey == null));
+    : assert(weekKey == null || seed != null);
 
   final Difficulty difficulty;
   final int? seed;

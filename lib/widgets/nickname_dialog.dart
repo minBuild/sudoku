@@ -1,22 +1,60 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
 
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../app_deps.dart';
 import '../l10n/l10n.dart';
 import '../services/weekly/nickname.dart';
 import '../services/weekly/weekly_service.dart';
 
+/// 닉네임 저장. 통과하면 null.
+typedef NicknameSaver = Future<NicknameError?> Function(String raw);
+
 /// 공개 닉네임 입력. 수정할 때는 기존 값을 미리 채운다.
 class NicknameDialog extends StatefulWidget {
-  const NicknameDialog({super.key, required this.service});
+  const NicknameDialog({super.key, required this.initial, required this.save});
 
-  final WeeklyService service;
+  final String? initial;
+  final NicknameSaver save;
 
   /// 저장에 성공하면 닫힌다. 에러가 나면 닫지 않고 문구를 보여 준다.
+  /// 주간 대결 기록에 반영한 뒤 도시 도전 1등 기록에도 반영한다.
   static Future<void> showAndSave(
     BuildContext context,
     WeeklyService service,
+  ) => _show(context, service.store.nick, (raw) async {
+    final err = await service.setNickname(raw);
+    if (err == null && context.mounted) _syncCity(context, raw);
+    return err;
+  });
+
+  /// 주간 대결이 없어도(도시 도전만 있을 때) 쓸 수 있는 닉네임 편집.
+  static Future<void> edit(BuildContext context) {
+    final deps = context.read<AppDeps>();
+    final weekly = deps.weekly;
+    if (weekly != null) return showAndSave(context, weekly);
+    return _show(context, deps.nickStore.nick, (raw) async {
+      final err = Nickname.validate(raw);
+      if (err != null) return err;
+      await deps.nickStore.setNick(Nickname.normalize(raw));
+      if (context.mounted) _syncCity(context, raw);
+      return null;
+    });
+  }
+
+  static void _syncCity(BuildContext context, String raw) {
+    final city = context.read<AppDeps>().city;
+    if (city != null) unawaited(city.syncNick(Nickname.normalize(raw)));
+  }
+
+  static Future<void> _show(
+    BuildContext context,
+    String? initial,
+    NicknameSaver save,
   ) => showDialog<void>(
     context: context,
-    builder: (_) => NicknameDialog(service: service),
+    builder: (_) => NicknameDialog(initial: initial, save: save),
   );
 
   @override
@@ -24,7 +62,7 @@ class NicknameDialog extends StatefulWidget {
 }
 
 class _NicknameDialogState extends State<NicknameDialog> {
-  late final _text = TextEditingController(text: widget.service.store.nick);
+  late final _text = TextEditingController(text: widget.initial);
   NicknameError? _error;
   bool _saving = false;
 
@@ -37,7 +75,7 @@ class _NicknameDialogState extends State<NicknameDialog> {
   Future<void> _save() async {
     if (_saving) return;
     setState(() => _saving = true);
-    final err = await widget.service.setNickname(_text.text);
+    final err = await widget.save(_text.text);
     if (!mounted) return;
     if (err == null) {
       Navigator.pop(context);

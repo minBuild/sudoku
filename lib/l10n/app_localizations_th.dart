@@ -9,10 +9,7 @@ class AppLocalizationsTh extends AppLocalizations {
   AppLocalizationsTh([String locale = 'th']) : super(locale);
 
   @override
-  String get appTitle => 'ซูโดกุ';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => 'จดจ่ออย่างสงบ พักสมองในทุกวัน';
@@ -305,7 +302,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get appVersion => 'เวอร์ชันแอป';
 
   @override
-  String get footer => 'ซูโดกุ (Sudoku JANG)';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'ง่าย';
@@ -455,4 +452,157 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get save => 'บันทึก';
+
+  @override
+  String get worldTitle => 'ท้าทายทั่วโลก';
+
+  @override
+  String get worldCardSub => 'เลือกเมืองแล้วชิงอันดับ 1 ประจำเดือน';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'อันดับ 1 ใน $count เมือง',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'ท้าทายเดือน$month';
+  }
+
+  @override
+  String get worldSearchHint => 'ค้นหาเมืองหรือประเทศ';
+
+  @override
+  String get worldSearchEmpty => 'ไม่พบเมืองที่ตรงกัน';
+
+  @override
+  String get worldMapHint => 'เลื่อนแผนที่แล้วแตะเมือง';
+
+  @override
+  String get worldLegendOpen => 'เปิดอยู่';
+
+  @override
+  String get worldLegendPlayed => 'เล่นแล้ว';
+
+  @override
+  String get worldLegendChamp => 'ฉันอันดับ 1';
+
+  @override
+  String get worldLoadFailed => 'โหลดแผนที่ไม่ได้';
+
+  @override
+  String get cityRule =>
+      'แต่ละเมืองและระดับความยาก ครั้งแรกของเดือนเล่นฟรี เล่นซ้ำต้องใช้ตั๋ว';
+
+  @override
+  String get cityLoadFailed => 'โหลดสถิติอันดับ 1 ไม่ได้';
+
+  @override
+  String get cityChallenge => 'ท้าทาย!';
+
+  @override
+  String get cityRetry => 'เล่นอีกครั้ง';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'เล่นอีกครั้ง $price';
+  }
+
+  @override
+  String get cityUseTicket => 'ใช้ตั๋ว';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ตั๋วเล่นซ้ำ $count ใบ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'เล่นต่อ';
+
+  @override
+  String cityMyTime(String time) {
+    return 'เวลาของฉัน $time';
+  }
+
+  @override
+  String get cityMyFailed => 'ท้าทายไม่สำเร็จ';
+
+  @override
+  String get cityMyEnded => 'จบโดยไม่มีเวลา';
+
+  @override
+  String get cityOnlineRequired => 'ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อท้าทาย';
+
+  @override
+  String get cityStartFailed => 'เริ่มการท้าทายไม่ได้ โปรดลองอีกครั้งภายหลัง';
+
+  @override
+  String get cityWarnTitle => 'เริ่มการท้าทาย?';
+
+  @override
+  String get cityWarnNoPause =>
+      'เมื่อเริ่มแล้วหยุดพักไม่ได้ เวลาจะเดินต่อแม้ออกจากแอป';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'ใช้คำใบ้ไม่ได้ ผิด $max ครั้งการท้าทายจะจบลง',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => 'เริ่มเมื่อพร้อมเล่นจนจบในรวดเดียว';
+
+  @override
+  String cityChip(String city) {
+    return 'ท้าทาย $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'ออกจากการท้าทาย?';
+
+  @override
+  String get cityLeaveBody =>
+      'เวลายังเดินต่อ เล่นต่อได้จากเกมที่กำลังเล่นในหน้าหลัก';
+
+  @override
+  String get cityLeave => 'ออก';
+
+  @override
+  String cityResultChampion(String city) {
+    return 'อันดับ 1 ของ $city เดือนนี้!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return 'อันดับ 1: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'กำลังตรวจสอบเวลา…';
+
+  @override
+  String get cityRejected => 'ตรวจสอบเวลาไม่ได้ จึงไม่ได้บันทึก';
+
+  @override
+  String get citySendFailed => 'การเชื่อมต่อขาด จึงส่งเวลาไม่ได้';
+
+  @override
+  String get cityBackToMap => 'ท้าทายเมืองอื่น';
+
+  @override
+  String get worldRandomCity => 'สุ่มเมือง';
 }

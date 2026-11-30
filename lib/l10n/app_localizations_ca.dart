@@ -9,10 +9,7 @@ class AppLocalizationsCa extends AppLocalizations {
   AppLocalizationsCa([String locale = 'ca']) : super(locale);
 
   @override
-  String get appTitle => 'Sudoku';
-
-  @override
-  String get appBadge => 'JANG';
+  String get appTitle => 'World Sudoku';
 
   @override
   String get tagline => 'Concentració serena, una pausa diària per a la ment';
@@ -315,7 +312,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get appVersion => 'Versió de l\'app';
 
   @override
-  String get footer => 'Sudoku JANG';
+  String get footer => 'World Sudoku';
 
   @override
   String get difficultyEasy => 'Fàcil';
@@ -468,4 +465,163 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get save => 'Desa';
+
+  @override
+  String get worldTitle => 'Repte mundial';
+
+  @override
+  String get worldCardSub => 'Tria una ciutat i lluita pel número 1 del mes';
+
+  @override
+  String worldChampCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Número 1 a $count ciutats',
+      one: 'Número 1 a $count ciutat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldMonth(String month) {
+    return 'Repte · $month';
+  }
+
+  @override
+  String get worldSearchHint => 'Cerca ciutats o països';
+
+  @override
+  String get worldSearchEmpty => 'Cap ciutat coincident';
+
+  @override
+  String get worldMapHint => 'Mou el mapa i toca una ciutat';
+
+  @override
+  String get worldLegendOpen => 'Oberta';
+
+  @override
+  String get worldLegendPlayed => 'Jugada';
+
+  @override
+  String get worldLegendChamp => 'El meu número 1';
+
+  @override
+  String get worldLoadFailed => 'No s\'ha pogut carregar el mapa';
+
+  @override
+  String get cityRule =>
+      'A cada ciutat i dificultat, el primer intent del mes és gratuït. Per tornar-hi cal un tiquet.';
+
+  @override
+  String get cityLoadFailed => 'No s\'han pogut carregar els rècords';
+
+  @override
+  String get cityChallenge => 'Som-hi!';
+
+  @override
+  String get cityRetry => 'Torna-hi';
+
+  @override
+  String cityRetryPrice(String price) {
+    return 'Torna-hi $price';
+  }
+
+  @override
+  String get cityUseTicket => 'Fes servir un tiquet';
+
+  @override
+  String cityTickets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tiquets',
+      one: '$count tiquet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityResume => 'Continua';
+
+  @override
+  String cityMyTime(String time) {
+    return 'El meu temps $time';
+  }
+
+  @override
+  String get cityMyFailed => 'Repte fallit';
+
+  @override
+  String get cityMyEnded => 'Acabat sense temps';
+
+  @override
+  String get cityOnlineRequired => 'Cal connexió a internet per fer un repte';
+
+  @override
+  String get cityStartFailed =>
+      'No s\'ha pogut començar el repte. Torna-ho a provar més tard';
+
+  @override
+  String get cityWarnTitle => 'Vols començar el repte?';
+
+  @override
+  String get cityWarnNoPause =>
+      'Un cop comences, no pots fer pausa. El temps corre encara que surtis de l\'app.';
+
+  @override
+  String cityWarnRules(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Sense pistes. El repte s\'acaba després de $max errors.',
+      one: 'Sense pistes. El repte s\'acaba després de $max error.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cityWarnReady => 'Comença quan el puguis acabar d\'una tirada';
+
+  @override
+  String cityChip(String city) {
+    return 'Repte $city';
+  }
+
+  @override
+  String get cityLeaveTitle => 'Vols sortir del repte?';
+
+  @override
+  String get cityLeaveBody =>
+      'El temps continua corrent. Pots reprendre\'l des de la partida en curs a la pantalla d\'inici.';
+
+  @override
+  String get cityLeave => 'Surt';
+
+  @override
+  String cityResultChampion(String city) {
+    return 'Número 1 a $city aquest mes!';
+  }
+
+  @override
+  String cityResultNotChampion(String nick, String time) {
+    return 'Número 1: $nick · $time';
+  }
+
+  @override
+  String get citySending => 'Comprovant el temps…';
+
+  @override
+  String get cityRejected =>
+      'No s\'ha pogut verificar el temps i no s\'ha registrat';
+
+  @override
+  String get citySendFailed =>
+      'S\'ha perdut la connexió i no s\'ha enviat el temps';
+
+  @override
+  String get cityBackToMap => 'Repta una altra ciutat';
+
+  @override
+  String get worldRandomCity => 'Ciutat a l’atzar';
 }

@@ -2,8 +2,10 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sudoku/models/difficulty.dart';
+import 'package:sudoku/services/city/city_board.dart';
 import 'package:sudoku/services/weekly/ranking_policy.dart';
 import 'package:sudoku/services/weekly/weekly_board.dart';
+import 'package:sudoku/services/world/world_data.dart';
 
 /// firebase/firestore.rules 원본에 핵심 조건이 있는지, Dart 미러와 맞는지.
 void main() {
@@ -42,5 +44,69 @@ void main() {
     for (final s in samples) {
       expect(ruleRe.hasMatch(s), WeeklyBoard.idRe.hasMatch(s), reason: s);
     }
+  });
+
+  group('도시 도전', () {
+    RegExp ruleRe(String name) => RegExp(
+      RegExp('$name\\.matches\\(\'([^\']+)\'\\)').firstMatch(rules)!.group(1)!,
+    );
+
+    test('하한·허용 오차·상한·닉네임 길이가 CityPolicy 와 같다', () {
+      for (final MapEntry(key: d, value: ms) in CityPolicy.floorMs.entries) {
+        expect(rules, contains("'${d.name}': $ms"), reason: d.name);
+      }
+      expect(rules, contains('e.ms + ${CityPolicy.toleranceMs}'));
+      expect(rules, contains('e.ms <= ${CityPolicy.maxMs}'));
+      expect(rules, contains('e.nick.size() <= ${CityPolicy.maxNick}'));
+    });
+
+    test('시작 기록은 본인만 만들고, 읽기·수정·삭제 금지. 1등은 삭제 금지', () {
+      expect(rules, contains('match /cityStarts/{uid}/a/{attemptId}'));
+      expect(rules, contains('allow read, update, delete: if false;'));
+      expect(
+        rules,
+        contains("attemptId.split('_')[0] == monthOf(request.time)"),
+      );
+      expect(rules, contains('request.resource.data.at == request.time'));
+      expect(rules, contains('match /cityChamps/{doc}'));
+      expect(rules, contains('e.uid == request.auth.uid'));
+      expect(
+        rules,
+        contains('request.resource.data[d].ms < resource.data[d].ms'),
+      );
+      expect(RegExp(r'allow delete: if false;').allMatches(rules).length, 2);
+    });
+
+    test('규칙의 문서 ID 정규식이 앱이 만드는 ID 를 받는다', () {
+      final champ = ruleRe('doc');
+      final attempt = ruleRe('attemptId');
+      const b = CityBoard('2026-12', 'seoul-kr', Difficulty.hard);
+      expect(champ.hasMatch(b.champDoc), isTrue);
+      expect(attempt.hasMatch(b.attemptId(0)), isTrue);
+      expect(attempt.hasMatch(b.attemptId(999)), isTrue);
+      for (final bad in [
+        '2026-13_seoul-kr_g1',
+        '2026-12_Seoul_g1',
+        '2026-12_seoul-kr',
+        '2026-12_seoul-kr_g1/x',
+      ]) {
+        expect(champ.hasMatch(bad), isFalse, reason: bad);
+      }
+      expect(attempt.hasMatch('${b.champDoc}_expert_0'), isFalse);
+      expect(attempt.hasMatch('${b.champDoc}_hard_1000'), isFalse);
+
+      final world = WorldData.parse(
+        File('assets/world/cities.json').readAsStringSync(),
+        File('assets/world/map.bin').readAsBytesSync(),
+      );
+      for (final c in world.cities) {
+        for (final d in cityDifficulties) {
+          final cb = CityBoard('2026-12', c.id, d);
+          expect(champ.hasMatch(cb.champDoc), isTrue, reason: cb.champDoc);
+          expect(attempt.hasMatch(cb.attemptId(0)), isTrue, reason: c.id);
+          expect(CityBoard.parse(cb.id), cb, reason: cb.id);
+        }
+      }
+    });
   });
 }
