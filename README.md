@@ -25,7 +25,7 @@ Android는 **지금 출시하지 않습니다**(2026-10-26, 사용자). AdMob An
 | 맥북 작업 | `pod install`·서명 Team 선택 완료(2026-10-26). 빌드 2.0.0 (3) 업로드·TestFlight 내부 그룹 배포 완료, 2026-10-31 (5)·(6) 업로드. 2026-11-30 `firebase_app_check` 포함 `pod install` 후 빌드 2.0.0 (7) 업로드(Firebase 미설정이라 세계 도전·주간 대결 숨김). 같은 날 Firebase 설정·세계 도전 주간 초기화 후 **빌드 2.0.0 (8) 업로드**(세계 도전·주간 대결 표시). 남은 것: D4(테스트 기기 등록) |
 | 보상형 광고 단위(힌트·이어 도전) | **미생성 (콘솔 작업 필요)**. `ad_ids.dart` `androidRewardedProd`/`iosRewardedProd`가 `''`라 릴리스에서 보상형은 항상 사용 불가(무료 힌트·광고 제거 경로는 정상). 체크리스트 E5 |
 | Firebase(세계 도전·주간 대결) | **설정 완료(2026-11-30)**: 프로젝트 `world-sudoku-51fc7`(Spark), iOS·Android 앱, 익명 로그인, Firestore 서울(`asia-northeast3`), 규칙 게시. `lib/firebase_options.dart`에 값을 넣어 **릴리스 빌드에서도 세계 도전·주간 대결이 보임**(빌드 2.0.0 (8)부터). 남은 것: App Check 등록·적용(H13), API 키 제한(H8), 실기기 확인(H9·H15). §[Firebase](#firebase) |
-| 재도전권 IAP `city_retry` | **미등록 (콘솔 작업 필요)**. 소모성, App Store $0.29(F3b), Play 같은 기준가(C3b). 등록 전에는 도시 시트의 재도전 버튼이 비활성 |
+| 재도전권 IAP `city_retry` | **App Store Connect 등록 완료(2026-11-30)**: 소모품, Apple ID 6840993924, 식별 정보 Retry Ticket, 기준가 USD $0.29(175개 국가, KRW ₩500 자동 환산), 표시 이름 en "Retry Ticket"·ko "재도전권", 심사용 스크린샷·메모, 2.0.0 제출 초안에 추가("심사 준비됨"). 남은 것: TestFlight 샌드박스 구매 확인(F3b). Play는 출시 때(C3b) |
 | App Check | 코드 반영(`lib/services/firebase_bootstrap.dart`, Play Integrity·DeviceCheck, 디버그는 디버그 공급자). 콘솔 등록·적용은 체크리스트 H13 |
 | 신고 이메일 | `lib/services/legal_links.dart` `supportEmail` = hayaeseong@gmail.com (2026-10-31 반영) → 주간 대결 화면의 "부적절한 닉네임 신고" 행 표시 |
 
@@ -82,7 +82,7 @@ Flutter 스도쿠 앱. Android 먼저 출시하고, iOS는 코드와 설정을 �
 | 스토어 | 상품 ID | 설정 가격 | 확인일 | 앱 표시값(`ProductDetails.price`) |
 |---|---|---|---|---|
 | App Store | `remove_ads` | USD $0.49 (KRW는 Apple 자동 환산) | | |
-| App Store | `city_retry` (소모성) | USD $0.29 (Apple 최저 가격 등급) | | |
+| App Store | `city_retry` (소모성) | USD $0.29 (Apple 최저 가격 등급), KRW ₩500·JPY ¥50·GBP £0.29 (App Store Connect 자동 환산) | 2026-11-30 콘솔 등록 | |
 | Play (출시 보류) | `remove_ads` | USD $0.49 기준 | | |
 | Play (출시 보류) | `city_retry` (소모성) | USD $0.29 기준. Play 국가별 최저가는 https://play.google.com/supported-locations 표로 확인(자바스크립트 페이지라 자동 확인 못 함) | | |
 

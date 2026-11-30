@@ -5,6 +5,9 @@
 //     --target=integration_test/screenshots_test.dart -d <simulator-udid>
 //
 // 광고·결제는 가짜(test/fakes.dart)를 주입해 광고/동의 창이 뜨지 않는다.
+// 세계 도전은 메모리 서버(LocalCityGateway)로 그린다. city_<lang>.png 는 재도전권 IAP 심사용
+// 스크린샷("Retry $0.29" 버튼)으로도 쓴다.
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -20,12 +23,22 @@ import 'package:sudoku/models/difficulty.dart';
 import 'package:sudoku/models/game_record.dart';
 import 'package:sudoku/models/saved_game.dart';
 import 'package:sudoku/models/sudoku_puzzle.dart';
+import 'package:sudoku/screens/world_screen.dart';
+import 'package:sudoku/services/city/city_board.dart';
+import 'package:sudoku/services/city/city_gateway.dart';
+import 'package:sudoku/services/city/city_service.dart';
+import 'package:sudoku/services/city/city_store.dart';
 import 'package:sudoku/services/game_save_store.dart';
 import 'package:sudoku/services/purchase/purchase_service.dart';
+import 'package:sudoku/services/purchase/retry_ticket_store.dart';
 import 'package:sudoku/services/record_store.dart';
 import 'package:sudoku/services/sudoku_generator.dart';
+import 'package:sudoku/services/world/world_data.dart';
 import 'package:sudoku/widgets/board/sudoku_board.dart';
 import 'package:sudoku/widgets/continue_card.dart';
+import 'package:sudoku/widgets/world/city_sheet.dart';
+import 'package:sudoku/widgets/world/world_map.dart';
+import 'package:sudoku/widgets/world_card.dart';
 
 import '../test/fakes.dart';
 
@@ -36,6 +49,47 @@ const _locales = String.fromEnvironment('SHOT_LOCALES', defaultValue: 'en,ko');
 
 /// 로케일별 스토어 표시 가격 (스토어가 돌려주는 문자열을 흉내낸다).
 const _price = {'en': r'$0.49', 'ko': '₩900'};
+
+/// 재도전권(city_retry) 표시 가격. App Store Connect 의 USD $0.29 / KRW 환산값.
+const _retryPrice = {'en': r'$0.29', 'ko': '₩500'};
+
+/// 도시 시트 장면: 이번 주 1등 2개, 지난 1등 1개, 무료 도전을 쓴 보통(재도전 버튼).
+Future<CityService> _cityService(SharedPreferences prefs) async {
+  final gw = LocalCityGateway(uid: 'me');
+  final svc = CityService(
+    CityStore(prefs),
+    gw,
+    RetryTicketStore(prefs),
+    nick: () => 'Alpha',
+  );
+  final doc = CityBoard.champDocOf('paris-fr');
+  final wk = svc.week;
+  gw
+    ..seed(
+      doc,
+      Difficulty.easy,
+      ChampEntry(
+        uid: 'a',
+        ms: 158400,
+        nick: 'Lee',
+        week: previousCityWeekKey(wk),
+      ),
+    )
+    ..seed(
+      doc,
+      Difficulty.normal,
+      ChampEntry(uid: 'b', ms: 391200, nick: 'Marie', week: wk),
+    )
+    ..seed(
+      doc,
+      Difficulty.hard,
+      ChampEntry(uid: 'c', ms: 801234, nick: 'Kenji', week: wk),
+    );
+  final normal = svc.board('paris-fr', Difficulty.normal).id;
+  await svc.store.markStarted(normal);
+  await svc.store.markSolved(normal, 435000);
+  return svc;
+}
 
 /// 같은 퍼즐을 두 로케일에 쓴다 (결정적 생성을 위해 1회만 만든다).
 final SudokuPuzzle _puzzle = generatePuzzle(Difficulty.normal);
@@ -48,13 +102,19 @@ SavedGame _savedGame() {
     init[i] = _puzzle.initial[i ~/ 9][i % 9];
     cur[i] = init[i];
   }
-  final holes = [for (var i = 0; i < 81; i++) if (init[i] == 0) i];
+  final holes = [
+    for (var i = 0; i < 81; i++)
+      if (init[i] == 0) i,
+  ];
   // 고정 패턴으로 골라 두 로케일에서 같은 모양이 나오게 한다.
   for (var k = 0; k < holes.length; k++) {
     if ((k * 7) % 11 < 5) cur[holes[k]] = sol[holes[k]];
   }
   final notes = Uint16List(81);
-  final empty = [for (final h in holes) if (cur[h] == 0) h];
+  final empty = [
+    for (final h in holes)
+      if (cur[h] == 0) h,
+  ];
   if (empty.length > 2) {
     notes[empty[0]] = (1 << (sol[empty[0]] - 1)) | (1 << (sol[empty[1]] - 1));
     notes[empty[2]] = (1 << (sol[empty[2]] - 1)) | (1 << 4);
@@ -100,6 +160,8 @@ Future<void> _seedRecords(SharedPreferences prefs) async {
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  // 구름·핀 애니메이션이 있으면 pumpAndSettle 이 끝나지 않는다.
+  WorldMap.animate = false;
 
   /// pageBack 은 'Back' 툴팁(영문)만 찾으므로 로케일 무관하게 직접 pop 한다.
   Future<void> back(WidgetTester tester) async {
@@ -122,13 +184,21 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     await _seedRecords(prefs);
     await GameSaveStore(prefs).write(_savedGame());
+    final world = WorldRepository();
+    await world.load();
+    final city = await _cityService(prefs);
 
     final deps = fakeDeps(
       prefs,
-      purchase: FakePurchase(PurchaseReady(_price[lang]!, 'USD')),
+      purchase: FakePurchase(
+        PurchaseReady(_price[lang]!, 'USD'),
+        PurchaseReady(_retryPrice[lang]!, 'USD'),
+      ),
       withSaves: true,
       generate: (r) async => generateFor(r),
       privacyPolicyUri: Uri.parse(_privacy),
+      city: city,
+      world: world,
     );
     await tester.pumpWidget(SudokuApp(key: ValueKey(lang), deps: deps));
     await tester.pumpAndSettle();
@@ -176,6 +246,24 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(l10n.restorePurchases), findsOneWidget);
     await shot(tester, 'settings_$lang');
+    await back(tester);
+
+    // 5. 세계 도전 도시 시트 (파리: 지난 1등·이번 주 1등·재도전 버튼)
+    await tester.tap(find.byType(WorldCard));
+    await tester.pumpAndSettle();
+    expect(find.byType(WorldScreen), findsOneWidget);
+    unawaited(
+      CitySheet.show(
+        tester.element(find.byType(WorldScreen)),
+        city: world.data.value!.city('paris-fr')!,
+        service: city,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.cityRetryPrice(_retryPrice[lang]!)), findsOneWidget);
+    expect(find.text(l10n.cityPrevChamp), findsOneWidget);
+    await shot(tester, 'city_$lang');
+    await back(tester);
     await back(tester);
   }
 
