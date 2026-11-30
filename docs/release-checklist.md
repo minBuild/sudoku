@@ -31,7 +31,7 @@
 
 1. [ ] App Store Connect 앱 이름 `Sudoku JANG` → `World Sudoku` (F1b). 이름은 스토어 전체에서 유일해야 함. 막히면 `World Sudoku: City Rank` 같은 변형
 2. [ ] 소모성 IAP `city_retry`(재도전권 1장) 등록: App Store **USD $0.29**(F3b), Play는 같은 기준가(C3b, Android 출시 때). 버전 페이지 "앱 내 구입"에 첨부(F7)
-3. [ ] 맥에서 `pod install` 다시 실행(firebase_app_check pod 추가), Podfile.lock 커밋 (F5)
+3. [x] 맥에서 `pod install` 다시 실행(firebase_app_check pod 추가), Podfile.lock 커밋 (F5, 2026-11-30, 빌드 2.0.0 (7) 업로드)
 4. [ ] Firebase App Check 등록·강제 (H13). 규칙 게시(H5)는 도시 도전 규칙 포함본으로
 5. [ ] 호스팅한 개인정보처리방침(ko·en) 갱신: 앱 이름 World Sudoku, 도시 도전 데이터·App Check (D5)
 6. [ ] 새 아이콘(지구본) 승인 (A10)
@@ -53,7 +53,7 @@
 |---|---|---|---|---|
 | [x] | A1-iOS iOS App ID(`Release.xcconfig`, Profile 은 샘플 줄)와 단위 ID(`ad_ids.dart` `iosProd`) 반영 | AI | E1-iOS | `test/services/ad_ids_test.dart` 통과(skip 0건) |
 | [x] | A1-Android Android App ID(`build.gradle.kts` `prodAdmobAppId`)와 단위 ID(`ad_ids.dart` `androidProd`) 반영 | AI | E1-Android | `ad_ids_test` Android 짝 불변식, `flutter build appbundle --release` 경고에 `prodAdmobAppId 비어 있음` 없음 |
-| [ ] | A2 업로드할 때마다 `pubspec.yaml` 버전의 `+N`을 1씩 올림 (현재 `2.0.0+3`). C0의 최고 versionCode보다 커야 함 | AI | C0 | `aapt2 dump badging`의 `versionCode` |
+| [ ] | A2 업로드할 때마다 `pubspec.yaml` 버전의 `+N`을 1씩 올림 (현재 `2.0.0+7` = App Store Connect 최고 빌드, 2026-11-30). C0의 최고 versionCode보다 커야 함 | AI | C0 | `aapt2 dump badging`의 `versionCode` |
 | [x] | A3 Manifest 점검: `APPLICATION_ID`, `AD_ID`, `BILLING`, targetSdk 36, minSdk 24 | AI | - | `aapt2 dump badging` / `dump xmltree` |
 | [x] | A4 Billing 8 이상 요건: `in_app_purchase_android 0.5.5`가 billing 9.1.0 사용 → 충족 | AI | - | `pubspec.lock` |
 | [x] | A5 문서 초안 (이 문서, 개인정보처리방침, 스토어 등록정보) | AI | - | `docs/` 파일 3개 |
@@ -125,7 +125,7 @@
 | [ ] | F3b `city_retry` **소모성**(재도전권 1장), 기준가 **USD $0.29**(Apple 최저 가격 등급). 심사용 스크린샷 = 도시 시트의 "재도전 $0.29" 버튼 | 사용자 | F1 · F2 | Sandbox 구매 후 "재도전권 1장"·"재도전권 사용" 표시 |
 | [ ] | F4 App Privacy 라벨(기기 ID, 광고 데이터, 추적 = 예)과 방침 URL(영어 https://minbuild.github.io/sudoku/en/privacy.html, 한국어 `/sudoku/privacy.html`) | 사용자 | D2 | App Privacy 페이지, **TestFlight 실기기에서 ATT 창이 뜨는지 확인(필수)** |
 | [ ] | F4b 마케팅 URL https://minbuild.github.io/sudoku/ · 지원 URL https://minbuild.github.io/sudoku/support.html (도메인 루트에 app-ads.txt가 있어 AdMob 확인 가능) | 사용자 | D2 · F1 | App Store Connect 앱 정보·버전 페이지 URL |
-| [ ] | F5 [README "맥북에서 할 순서"](../README.md#맥북에서-할-순서): `pod install`, 시뮬레이터 확인, `flutter build ipa`, `-showBuildSettings`로 `GAD_APPLICATION_ID`가 Release=실제·Profile=샘플인지 확인, Organizer 업로드. 샘플 단위 빌드 게이트: 심사용 빌드는 `DART_DEFINES`에 `ADMOB_INTERSTITIAL_IOS`가 없어야 하고, `+N`이 TestFlight 빌드보다 커야 하며(같은 번호 재업로드 금지), 실제 단위 빌드는 D4 이후. 실제 단위 빌드는 첫 판부터 광고가 나오므로 D4 이후 실행, 테스트 중 광고 클릭 금지. 아카이브 `.lproj` 34개(Base 포함)와 `{zh-Hans,zh-Hant,ar,ko}.lproj/InfoPlist.strings` 확인(README). **Mac 게이트(Firebase)**: Firebase pod(`firebase_core`·`firebase_auth`·`cloud_firestore`)를 포함한 첫 `pod install` 소요 시간과 첫 `flutter build ipa` 시간을 이 행에 기록(Firestore pod는 첫 빌드가 오래 걸림). `GoogleService-Info.plist`는 추가하지 않음(Dart 초기화) | 사용자 | F0 · A1-iOS | Organizer 업로드 완료, TestFlight 빌드 표시, pod install·빌드 시간 기록 |
+| [ ] | F5 [README "맥북에서 할 순서"](../README.md#맥북에서-할-순서): `pod install`, 시뮬레이터 확인, `flutter build ipa`, `-showBuildSettings`로 `GAD_APPLICATION_ID`가 Release=실제·Profile=샘플인지 확인, Organizer 업로드. 샘플 단위 빌드 게이트: 심사용 빌드는 `DART_DEFINES`에 `ADMOB_INTERSTITIAL_IOS`가 없어야 하고, `+N`이 TestFlight 빌드보다 커야 하며(같은 번호 재업로드 금지), 실제 단위 빌드는 D4 이후. 실제 단위 빌드는 첫 판부터 광고가 나오므로 D4 이후 실행, 테스트 중 광고 클릭 금지. 아카이브 `.lproj` 34개(Base 포함)와 `{zh-Hans,zh-Hant,ar,ko}.lproj/InfoPlist.strings` 확인(README). **Mac 게이트(Firebase)**: Firebase pod(`firebase_core`·`firebase_auth`·`cloud_firestore`)를 포함한 첫 `pod install` 소요 시간과 첫 `flutter build ipa` 시간을 이 행에 기록(Firestore pod는 첫 빌드가 오래 걸림). `GoogleService-Info.plist`는 추가하지 않음(Dart 초기화). 기록(2026-11-30, firebase_app_check 추가분, Flutter 3.44.7): `pod install` 1분 59초, `flutter build ipa` 3분 45초(아카이브 156초 + IPA 63초), 업로드 2분 33초 → 2.0.0 (7) | 사용자 | F0 · A1-iOS | Organizer 업로드 완료, TestFlight 빌드 표시, pod install·빌드 시간 기록 |
 | [ ] | F6 Sandbox 구매·복원, 구매 없는 계정에서 "복원할 구매가 없어요" 표시 | 사용자 | F3 · F5 | 구매 후 광고 사라짐, 재설치 후 자동 복원 |
 | [ ] | F6b 실기기 QA(아래 표). 결과를 표에 기록 | 사용자 | F5 · F6 · D4 · E5 · H | 40개 상황 모두 기대 결과 |
 | [ ] | F7 버전 페이지 "앱 내 구입"에 `remove_ads`·`city_retry` 첨부(심사용 스크린샷 포함, 빠지면 반려) | 사용자 | F3 · F3b | 버전 페이지 앱 내 구입 목록 |

@@ -22,7 +22,7 @@ Android는 **지금 출시하지 않습니다**(2026-10-26, 사용자). AdMob An
 | IAP `remove_ads` | 가격 **$0.49** 확정(2026-10-26). 콘솔 등록은 아직(F3). App Store는 IAP를 첨부하지 않으면 반려(F7) |
 | 개인정보처리방침 | 호스팅 완료(2026-10-26): https://minbuild.github.io/sudoku/privacy.html, 영어 `/sudoku/en/privacy.html`. `privacyPolicyUrl` 반영, `legal_links_test` skip 0 |
 | app-ads.txt | 완료: https://minbuild.github.io/app-ads.txt (다른 앱과 같은 퍼블리셔라 이미 올라가 있음) |
-| 맥북 작업 | `pod install`·서명 Team 선택 완료(2026-10-26). 빌드 2.0.0 (3) 업로드·TestFlight 내부 그룹 배포 완료. Firebase pod가 추가됐으니 다음 빌드 전 `pod install` 다시 실행. 남은 것: D4(테스트 기기 등록) |
+| 맥북 작업 | `pod install`·서명 Team 선택 완료(2026-10-26). 빌드 2.0.0 (3) 업로드·TestFlight 내부 그룹 배포 완료, 2026-10-31 (5)·(6) 업로드. 2026-11-30 `firebase_app_check` 포함 `pod install` 후 **빌드 2.0.0 (7) 업로드**(World Sudoku·세계 도전 코드 포함, Firebase 미설정이라 릴리스에서 세계 도전·주간 대결은 숨김). 남은 것: D4(테스트 기기 등록) |
 | 보상형 광고 단위(힌트·이어 도전) | **미생성 (콘솔 작업 필요)**. `ad_ids.dart` `androidRewardedProd`/`iosRewardedProd`가 `''`라 릴리스에서 보상형은 항상 사용 불가(무료 힌트·광고 제거 경로는 정상). 체크리스트 E5 |
 | Firebase(세계 도전·주간 대결) | **미설정 (콘솔 작업 필요)**. `lib/firebase_options.dart`가 `TODO`라 릴리스 빌드에서 세계 도전·주간 대결(홈 카드·설정 닉네임 행)이 숨겨짐. 디버그 빌드는 세계 도전을 메모리 서버로 미리 볼 수 있음. §[Firebase](#firebase), 체크리스트 H |
 | 재도전권 IAP `city_retry` | **미등록 (콘솔 작업 필요)**. 소모성, App Store $0.29(F3b), Play 같은 기준가(C3b). 등록 전에는 도시 시트의 재도전 버튼이 비활성 |
@@ -35,9 +35,9 @@ Android는 **지금 출시하지 않습니다**(2026-10-26, 사용자). AdMob An
 
 Flutter 스도쿠 앱. Android 먼저 출시하고, iOS는 코드와 설정을 반영했습니다(빌드 검증은 맥북: [맥북에서 할 순서](#맥북에서-할-순서)).
 
-- 앱 이름 **World Sudoku**(2026-11-30, `Sudoku JANG`에서 변경). 패키지명 `sudoku`, 번들·Android 앱 ID `io.minbuild.sudoku`(2026-10-26, `com.jang.sudoku`에서 변경), 버전 `2.0.0+4`
+- 앱 이름 **World Sudoku**(2026-11-30, `Sudoku JANG`에서 변경). 패키지명 `sudoku`, 번들·Android 앱 ID `io.minbuild.sudoku`(2026-10-26, `com.jang.sudoku`에서 변경), 버전 `2.0.0+7`
 - 확인한 Flutter 버전: 3.47.7 (Dart 3.13.5). 맥북에는 3.44.7이 설치돼 있어 `flutter pub get`이 `pubspec.lock`을 내려 쓰므로, lock 변경은 커밋 전에 `git diff pubspec.lock`으로 확인한다.
-- App Store Connect: Apple ID 6827115588, IAP `remove_ads`(6827120483, $0.49), 빌드 2.0.0 (3) 업로드 완료(2026-10-26). 제출 전 남은 사용자 작업은 [체크리스트](docs/release-checklist.md) iOS 트랙 5번.
+- App Store Connect: Apple ID 6827115588, IAP `remove_ads`(6827120483, $0.49), 빌드 2.0.0 (3) 업로드 완료(2026-10-26), 최신 업로드 2.0.0 (7)(2026-11-30). 제출 전 남은 사용자 작업은 [체크리스트](docs/release-checklist.md) iOS 트랙 5번.
 
 ## 사용자 요구 대비 동작
 
@@ -282,8 +282,9 @@ open build/ios/archive/Runner.xcarchive   # Organizer > Distribute App > App Sto
   1. **새 게임을 시작하지 않습니다**(광고 노출 없음).
   2. Xcode 콘솔에 찍힌 `testDeviceIdentifiers` 해시를 `config/ads.release.json`의 `ADMOB_TEST_DEVICES`에 넣습니다.
   3. 다시 빌드한 뒤 광고에 "테스트 광고" 표시가 나오는지 확인하고 나서 진행합니다(체크리스트 D4).
-- 버전은 `pubspec.yaml` 한 곳에서만 관리합니다(현재 `2.0.0+3`). 업로드할 때마다 `+N`을 올리고 `--build-number`는 쓰지 않습니다.
-- 업로드는 Xcode Organizer의 "Distribute App"으로 합니다(altool 미사용).
+- 버전은 `pubspec.yaml` 한 곳에서만 관리합니다(현재 `2.0.0+7`). 업로드할 때마다 `+N`을 올리고 `--build-number`는 쓰지 않습니다.
+- 업로드는 Xcode Organizer의 "Distribute App"으로 합니다(altool 미사용). Organizer의 "Manage Version and Build Number"가 켜져 있으면 Apple이 빌드 번호를 바꿔 올립니다(2026-10-31 `2.0.0+4` 아카이브 2개가 App Store Connect에 (5)·(6)으로 올라감). 끄고 올리거나, 올라간 번호보다 큰 값으로 `pubspec.yaml`을 맞춥니다.
+- 터미널 업로드(같은 Xcode 배포 경로, Xcode에 로그인한 계정 사용, API 키 불필요, 2026-11-30 빌드 7): `xcodebuild -exportArchive -archivePath build/ios/archive/Runner.xcarchive -exportOptionsPlist <plist> -allowProvisioningUpdates`. plist 값은 `method`=`app-store-connect`, `destination`=`upload`, `teamID`=`8G8DXAJZWK`, `signingStyle`=`automatic`, `manageAppVersionAndBuildNumber`=false.
 - (선택) 시뮬레이터에서 결제를 확인하려면 Xcode에서 `File > New > StoreKit Configuration File`로 `remove_ads`(Non-Consumable)를 만들고 Scheme > Run > StoreKit Configuration에 지정한 뒤 **Xcode ▶로 실행**합니다. `flutter run`에는 적용되지 않습니다. TestFlight는 이 설정을 무시합니다.
 - iOS 시뮬레이터는 실제 광고를 받지 않습니다. 실기기 릴리스 테스트는 테스트 기기를 등록(체크리스트 D4)한 뒤에만 하고, 광고는 클릭하지 않습니다.
 - **ATT 채널(`ios/Runner/AppDelegate.swift`, C4 커밋)은 Windows에서 컴파일하지 못했습니다.** 맥에서 빌드가 실패하면 AppDelegate의 ATT 채널 블록(`if let r = … registrar(forPlugin: "SudokuAtt")` 18~23행)만 삭제하고, 창 옵저버(10~13행)와 implicit engine 등록은 유지합니다. UMP 동의 폼과 개인정보 옵션 폼이 창 옵저버가 연결한 `delegate.window`에 의존하므로 `git revert <C4>`로 통째로 되돌리면 EEA 동의 폼이 뜨지 않습니다. 이 경우 UMP IDFA 메시지 게시(체크리스트 D3)가 필수입니다.
