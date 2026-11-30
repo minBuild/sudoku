@@ -26,29 +26,33 @@ service cloud.firestore {
     }
 
     // ---------------- 도시 도전 (World Sudoku) ----------------
-    // 앱 미러: lib/services/city/city_board.dart CityPolicy. 바꾸면 같이 바꾼다.
+    // 앱 미러: lib/services/city/city_board.dart CityPolicy·cityWeekKey. 바꾸면 같이 바꾼다.
 
-    // 'YYYY-MM' (UTC).
-    function monthOf(t) {
-      return string(t.year()) + '-' + (t.month() < 10 ? '0' : '') + string(t.month());
+    // 주 번호: 1970-01-05(월) 00:00 UTC 부터 센 주. 매주 월요일 00:00 UTC (= 한국 시간 09:00)에 바뀐다.
+    // 1970-01-01 이 목요일이라 3일(259200000 ms)을 더하고 7일(604800000 ms)로 나눈다.
+    function weekOf(t) {
+      // math.floor 는 float(2970.0)를 돌려주므로 int 로 바꿔야 문서 ID 의 '2970' 과 같다 (Playground 확인).
+      return string(int(math.floor((t.toMillis() + 259200000) / 604800000)));
     }
 
     // 시작 기록: 도전을 시작할 때 서버 시각을 남긴다. 만들기만 할 수 있고 읽을 수 없다.
-    // 문서 ID: <달>_<도시>_g<버전>_<난이도>_<시도 번호>. 달은 지금(UTC)이어야 한다.
+    // 문서 ID: <주>_<도시>_g<버전>_<난이도>_<시도 번호>. 주는 지금(UTC)이어야 한다.
     match /cityStarts/{uid}/a/{attemptId} {
       allow create: if request.auth != null && request.auth.uid == uid
-        && attemptId.matches('^[0-9]{4}-(0[1-9]|1[0-2])_[a-z0-9-]{2,40}_g[0-9]+_(easy|normal|hard|hell)_[0-9]{1,3}$')
-        && attemptId.split('_')[0] == monthOf(request.time)
+        && attemptId.matches('^[0-9]{4,6}_[a-z0-9-]{2,40}_g[0-9]+_(easy|normal|hard|hell)_[0-9]{1,3}$')
+        && attemptId.split('_')[0] == weekOf(request.time)
         && request.resource.data.keys().hasOnly(['at', 'exp'])
         && request.resource.data.at == request.time
         && request.resource.data.exp is timestamp;
       allow read, update, delete: if false;
     }
 
-    // 1등: 문서 1개에 난이도 4개. 각 필드는 {ms, nick, uid, att, at}.
+    // 1등: 도시마다 문서 1개(<도시>_g<버전>)에 난이도 4개 필드. 각 필드는 가장 최근 1등 {ms, nick, uid, att, at, wk}.
+    // 매주 초기화: 저장된 1등의 wk 가 이번 주가 아니면 이번 주 첫 기록이 시간과 상관없이 1등이 된다.
+    // 새 기록이 나오기 전까지 문서에 남아 있는 지난 1등은 앱이 "지난 1등"으로 보여 준다.
     match /cityChamps/{doc} {
       function docOk() {
-        return doc.matches('^[0-9]{4}-(0[1-9]|1[0-2])_[a-z0-9-]{2,40}_g[0-9]+$');
+        return doc.matches('^[a-z0-9-]{2,40}_g[0-9]+$');
       }
       // 사람이 낼 수 없는 기록을 막는 하한 (ms).
       function floorMs(d) {
@@ -56,18 +60,19 @@ service cloud.firestore {
       }
       function entryOk(d, e) {
         return e is map
-          && e.keys().hasOnly(['ms', 'nick', 'uid', 'att', 'at'])
-          && e.keys().hasAll(['ms', 'nick', 'uid', 'att', 'at'])
+          && e.keys().hasOnly(['ms', 'nick', 'uid', 'att', 'at', 'wk'])
+          && e.keys().hasAll(['ms', 'nick', 'uid', 'att', 'at', 'wk'])
           && e.ms is int && e.ms >= floorMs(d) && e.ms <= 86400000
           && e.nick is string && e.nick.size() <= 48
           && e.uid == request.auth.uid
           && e.att is int && e.att >= 0 && e.att <= 999
-          && e.at == request.time;
+          && e.at == request.time
+          && e.wk == weekOf(request.time);
       }
-      // 시작 기록부터 지금까지 서버가 잰 시간이 기록 + 30초를 넘으면 거부한다.
+      // 이번 주 시작 기록부터 지금까지 서버가 잰 시간이 기록 + 30초를 넘으면 거부한다.
       // (일시정지·시계 조작·캡처 후 따로 풀기로 줄인 기록을 막는다.)
       function timely(d, e) {
-        let start = get(/databases/$(database)/documents/cityStarts/$(request.auth.uid)/a/$(doc + '_' + d + '_' + string(e.att))).data.at;
+        let start = get(/databases/$(database)/documents/cityStarts/$(request.auth.uid)/a/$(e.wk + '_' + doc + '_' + d + '_' + string(e.att))).data.at;
         return request.time <= start + duration.value(e.ms + 30000, 'ms');
       }
       function claim(d) {
@@ -76,11 +81,13 @@ service cloud.firestore {
       function changedOnly(d) {
         return request.resource.data.diff(resource.data).affectedKeys().hasOnly([d]);
       }
-      // 1등이 없거나 더 빠를 때만 바꾼다.
-      function faster(d) {
-        return !(d in resource.data) || request.resource.data[d].ms < resource.data[d].ms;
+      // 1등이 없거나, 지난주 이전 1등이거나, 이번 주 1등보다 빠를 때만 바꾼다.
+      function replaces(d) {
+        return !(d in resource.data)
+          || resource.data[d].get('wk', '') != weekOf(request.time)
+          || request.resource.data[d].ms < resource.data[d].ms;
       }
-      // 내가 1등인 기록의 닉네임만 바꾼다.
+      // 내가 1등인 기록의 닉네임만 바꾼다 (지난 1등 포함, wk 는 그대로).
       function nickOnly(d) {
         return d in resource.data
           && resource.data[d].uid == request.auth.uid
@@ -93,7 +100,7 @@ service cloud.firestore {
         return request.resource.data.keys().hasOnly([d]) && claim(d);
       }
       function updateFor(d) {
-        return changedOnly(d) && ((faster(d) && claim(d)) || nickOnly(d));
+        return changedOnly(d) && ((replaces(d) && claim(d)) || nickOnly(d));
       }
 
       allow read: if request.auth != null;

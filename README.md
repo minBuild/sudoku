@@ -1,6 +1,6 @@
 # World Sudoku 2.0
 
-> 2026-11-30: 앱 이름을 **World Sudoku**로 바꾸고(사용자 요청), 핵심 기능 **세계 도전**(세계 지도에서 도시를 골라 도시·난이도별 이번 달 1등에 도전)을 추가했습니다. §[세계 도전](#세계-도전) · 체크리스트 "World Sudoku 트랙".
+> 2026-11-30: 앱 이름을 **World Sudoku**로 바꾸고(사용자 요청), 핵심 기능 **세계 도전**(세계 지도에서 도시를 골라 도시·난이도별 이번 주 1등에 도전)을 추가했습니다. 같은 날 사용자 요청으로 1등을 **매주 초기화**(월간 → 주간)하고, 이번 주 기록이 나오기 전까지는 지난 1등을 보여 주도록 바꿨습니다. §[세계 도전](#세계-도전) · 체크리스트 "World Sudoku 트랙".
 
 ## 맥북 출시까지 남은 일
 
@@ -22,9 +22,9 @@ Android는 **지금 출시하지 않습니다**(2026-10-26, 사용자). AdMob An
 | IAP `remove_ads` | 가격 **$0.49** 확정(2026-10-26). 콘솔 등록은 아직(F3). App Store는 IAP를 첨부하지 않으면 반려(F7) |
 | 개인정보처리방침 | 호스팅 완료(2026-10-26): https://minbuild.github.io/sudoku/privacy.html, 영어 `/sudoku/en/privacy.html`. `privacyPolicyUrl` 반영, `legal_links_test` skip 0 |
 | app-ads.txt | 완료: https://minbuild.github.io/app-ads.txt (다른 앱과 같은 퍼블리셔라 이미 올라가 있음) |
-| 맥북 작업 | `pod install`·서명 Team 선택 완료(2026-10-26). 빌드 2.0.0 (3) 업로드·TestFlight 내부 그룹 배포 완료, 2026-10-31 (5)·(6) 업로드. 2026-11-30 `firebase_app_check` 포함 `pod install` 후 **빌드 2.0.0 (7) 업로드**(World Sudoku·세계 도전 코드 포함, Firebase 미설정이라 릴리스에서 세계 도전·주간 대결은 숨김). 남은 것: D4(테스트 기기 등록) |
+| 맥북 작업 | `pod install`·서명 Team 선택 완료(2026-10-26). 빌드 2.0.0 (3) 업로드·TestFlight 내부 그룹 배포 완료, 2026-10-31 (5)·(6) 업로드. 2026-11-30 `firebase_app_check` 포함 `pod install` 후 빌드 2.0.0 (7) 업로드(Firebase 미설정이라 세계 도전·주간 대결 숨김). 같은 날 Firebase 설정·세계 도전 주간 초기화 후 **빌드 2.0.0 (8) 업로드**(세계 도전·주간 대결 표시). 남은 것: D4(테스트 기기 등록) |
 | 보상형 광고 단위(힌트·이어 도전) | **미생성 (콘솔 작업 필요)**. `ad_ids.dart` `androidRewardedProd`/`iosRewardedProd`가 `''`라 릴리스에서 보상형은 항상 사용 불가(무료 힌트·광고 제거 경로는 정상). 체크리스트 E5 |
-| Firebase(세계 도전·주간 대결) | **미설정 (콘솔 작업 필요)**. `lib/firebase_options.dart`가 `TODO`라 릴리스 빌드에서 세계 도전·주간 대결(홈 카드·설정 닉네임 행)이 숨겨짐. 디버그 빌드는 세계 도전을 메모리 서버로 미리 볼 수 있음. §[Firebase](#firebase), 체크리스트 H |
+| Firebase(세계 도전·주간 대결) | **설정 완료(2026-11-30)**: 프로젝트 `world-sudoku-51fc7`(Spark), iOS·Android 앱, 익명 로그인, Firestore 서울(`asia-northeast3`), 규칙 게시. `lib/firebase_options.dart`에 값을 넣어 **릴리스 빌드에서도 세계 도전·주간 대결이 보임**(빌드 2.0.0 (8)부터). 남은 것: App Check 등록·적용(H13), API 키 제한(H8), 실기기 확인(H9·H15). §[Firebase](#firebase) |
 | 재도전권 IAP `city_retry` | **미등록 (콘솔 작업 필요)**. 소모성, App Store $0.29(F3b), Play 같은 기준가(C3b). 등록 전에는 도시 시트의 재도전 버튼이 비활성 |
 | App Check | 코드 반영(`lib/services/firebase_bootstrap.dart`, Play Integrity·DeviceCheck, 디버그는 디버그 공급자). 콘솔 등록·적용은 체크리스트 H13 |
 | 신고 이메일 | `lib/services/legal_links.dart` `supportEmail` = hayaeseong@gmail.com (2026-10-31 반영) → 주간 대결 화면의 "부적절한 닉네임 신고" 행 표시 |
@@ -35,9 +35,9 @@ Android는 **지금 출시하지 않습니다**(2026-10-26, 사용자). AdMob An
 
 Flutter 스도쿠 앱. Android 먼저 출시하고, iOS는 코드와 설정을 반영했습니다(빌드 검증은 맥북: [맥북에서 할 순서](#맥북에서-할-순서)).
 
-- 앱 이름 **World Sudoku**(2026-11-30, `Sudoku JANG`에서 변경). 패키지명 `sudoku`, 번들·Android 앱 ID `io.minbuild.sudoku`(2026-10-26, `com.jang.sudoku`에서 변경), 버전 `2.0.0+7`
+- 앱 이름 **World Sudoku**(2026-11-30, `Sudoku JANG`에서 변경). 패키지명 `sudoku`, 번들·Android 앱 ID `io.minbuild.sudoku`(2026-10-26, `com.jang.sudoku`에서 변경), 버전 `2.0.0+8`
 - 확인한 Flutter 버전: 3.47.7 (Dart 3.13.5). 맥북에는 3.44.7이 설치돼 있어 `flutter pub get`이 `pubspec.lock`을 내려 쓰므로, lock 변경은 커밋 전에 `git diff pubspec.lock`으로 확인한다.
-- App Store Connect: Apple ID 6827115588, IAP `remove_ads`(6827120483, $0.49), 빌드 2.0.0 (3) 업로드 완료(2026-10-26), 최신 업로드 2.0.0 (7)(2026-11-30). 제출 전 남은 사용자 작업은 [체크리스트](docs/release-checklist.md) iOS 트랙 5번.
+- App Store Connect: Apple ID 6827115588, IAP `remove_ads`(6827120483, $0.49), 빌드 2.0.0 (3) 업로드 완료(2026-10-26), 최신 업로드 2.0.0 (8)(2026-11-30, Firebase·세계 도전 주간 초기화 포함). 제출 전 남은 사용자 작업은 [체크리스트](docs/release-checklist.md) iOS 트랙 5번.
 
 ## 사용자 요구 대비 동작
 
@@ -70,9 +70,9 @@ Flutter 스도쿠 앱. Android 먼저 출시하고, iOS는 코드와 설정을 �
 12. 설정에 개인정보처리방침 링크 추가(`url_launcher`, 외부 브라우저). URL은 `lib/services/legal_links.dart`(minbuild.github.io).
 13. Android AdMob App ID(`ca-app-pub-7432278320907197~1580424878`, 2026-10-26 등록)를 `android/app/build.gradle.kts`에 커밋합니다. App ID는 APK에 평문으로 들어가는 공개값입니다.
 14. 스토어 기본 언어는 **English(U.S.)**, 한국어는 현지화로 추가합니다. 스토어는 맞는 현지화가 없으면 기본 언어를 보여 주므로, 기본이 한국어면 "없으면 영어" 규칙과 어긋납니다.
-15. **세계 도전 규칙**(2026-11-30 사용자 결정): 위치 정보는 받지 않고 지도·검색으로 도시를 고릅니다. 도시마다 쉬움·보통·어려움·지옥 4단계(전문가는 지옥과 실제 빈칸 수가 거의 같아 뺌). **도시·난이도마다 이번 달 첫 도전만 무료**, 다시 도전하려면 소모성 IAP **재도전권 `city_retry` 1장($0.29)**. 서버에는 1등 1명만 남습니다.
+15. **세계 도전 규칙**(2026-11-30 사용자 결정): 위치 정보는 받지 않고 지도·검색으로 도시를 고릅니다. 도시마다 쉬움·보통·어려움·지옥 4단계(전문가는 지옥과 실제 빈칸 수가 거의 같아 뺌). **도시·난이도마다 이번 주 첫 도전만 무료**, 다시 도전하려면 소모성 IAP **재도전권 `city_retry` 1장($0.29)**. 서버에는 도시·난이도마다 가장 최근 1등 1명만 남습니다. **1등은 매주 월요일 09:00(KST) 초기화**하지만(2026-11-30 사용자 결정, 처음엔 월간), 이번 주 기록이 나오기 전까지는 지난 1등을 "지난 1등"으로 계속 보여 줍니다(빈 순위표를 보이지 않기 위해). 이번 주 첫 클리어는 시간과 상관없이 지난 1등을 대신합니다.
 16. **도전 중 일시정지 없음**(사용자 지시, 캡처해서 따로 풀어 오는 것을 막기 위해): 앱을 나가도 시간이 흐르고, 시작 전에 안내 창을 띄웁니다. 도전에서는 힌트·이어 도전·같은 퍼즐 다시·즉시 체크 끄기를 쓸 수 없고 실수 5회면 끝납니다. 시작과 클리어 때 인터넷이 필요합니다.
-17. 도전 퍼즐은 모두에게 같은 기본 퍼즐(달·도시·난이도 시드)을 **시도마다 대칭 변환**(숫자 바꾸기·전치·행·열·밴드 순서)해 보여 줍니다. 난이도(필요한 풀이 기법)는 같고 모양만 달라 남의 답·캡처한 답이 맞지 않습니다.
+17. 도전 퍼즐은 모두에게 같은 기본 퍼즐(주·도시·난이도 시드)을 **시도마다 대칭 변환**(숫자 바꾸기·전치·행·열·밴드 순서)해 보여 줍니다. 난이도(필요한 풀이 기법)는 같고 모양만 달라 남의 답·캡처한 답이 맞지 않습니다.
 18. 아이콘을 지구본(유럽·아프리카 중심) + 스도쿠 3×3 칸선 + 앰버 점으로 바꿨습니다(사용자 요청 "세계지도가 있으면"). iOS·Android 모두 `flutter_launcher_icons`로 다시 만들었고, 예전 3×3 타일 아이콘은 git 기록에 있습니다.
 
 **현재 결정(2026-10-26, 사용자)**: 1회 구매 **USD $0.49**. 기준 통화는 USD이고 다른 통화는 각 콘솔이 자동 환산합니다. 앱 코드에는 가격 숫자를 넣지 않고 `ProductDetails.price`만 표시합니다. (이전 메모 ₩990·₩1,900은 폐기)
@@ -191,27 +191,27 @@ flutter build appbundle --release
 
 ## 세계 도전
 
-세계 지도에서 도시를 골라 도시·난이도별 **이번 달 1등**에 도전합니다. 달 경계는 매월 1일 00:00 UTC(= 한국 시간 09:00)입니다.
+세계 지도에서 도시를 골라 도시·난이도별 **이번 주 1등**에 도전합니다. 주 경계는 매주 월요일 00:00 UTC(= 한국 시간 월요일 09:00)로 주간 대결과 같습니다. 이번 주 기록이 아직 없으면 가장 최근 1등을 "지난 1등"(회색 트로피)으로 보여 주고, 이번 주 첫 클리어는 시간과 상관없이 1등이 됩니다. 이후에는 더 빠를 때만 바뀝니다.
 
 - **흐름**: 홈 "세계 도전" 카드 → 지도(기기 지역의 수도 근처에서 시작, 확대·이동·검색) → 도시 시트(난이도 4개의 1등·내 상태·버튼) → 안내 창 → 연결 확인 → 전면광고(정책대로) → 퍼즐 생성·변환 → **서버에 시작 기록** → 게임. 서버가 시작을 받지 못하면 판을 열지 않고 무료 도전·재도전권도 쓰지 않습니다.
 - **버튼**: 첫 도전 "도전!" → 이후 재도전권이 있으면 "재도전권 사용", 없으면 "재도전 {스토어 가격}"(구매하면 1장 지급) → 진행 중이면 "이어서 풀기".
-- **결과**: 1등이면 "{도시} 이번 달 1등!"(닉네임이 없으면 1회 묻기), 아니면 "1등 {닉네임} · {시간}", 서버 거부는 "기록을 확인하지 못해 등록되지 않았어요", 연결 실패는 20초 동안 다시 보낸 뒤 실패 안내. "다른 도시 도전"은 지도로 돌아갑니다.
+- **결과**: 1등이면 "{도시} 이번 주 1등!"(닉네임이 없으면 1회 묻기), 아니면 "1등 {닉네임} · {시간}", 서버 거부는 "기록을 확인하지 못해 등록되지 않았어요", 연결 실패는 20초 동안 다시 보낸 뒤 실패 안내. "다른 도시 도전"은 지도로 돌아갑니다.
 - **지도 데이터**: [Natural Earth](https://www.naturalearthdata.com/)(퍼블릭 도메인) 110m 나라 윤곽 + 50m 도시에서 수도와 인구 100만 이상 도시 **528개(216개 나라·지역)**. `dart run tool/gen_world.dart <GeoJSON 폴더>`가 `assets/world/map.bin`(Equal Earth 투영, 41KB)·`assets/world/cities.json`(이름 22개 언어, 없는 언어는 영어)·`lib/widgets/brand/globe_land.g.dart`(아이콘 지구본)를 만듭니다. **도시 ID(`seoul-kr`)는 서버 문서 ID라 바꾸면 그 도시 기록과 끊깁니다.**
 - **지도 그림**: 파스텔 나라 색(이웃 나라끼리 다른 색 6개, `gen_world.dart`가 계산), 바다 물결, 떠다니는 구름(확대하면 사라짐), 나침반, 도전한 도시 깃발·내 1등 왕관, 선택한 도시의 통통 튀는 핀, **도시 랜드마크 328개**(파리 에펠탑, 서울 숭례문, 청두 판다, 요르단 페트라 …). 목록은 `lib/services/world/landmarks.dart`이고 순서가 우선순위입니다: 지도에서 많이 겹치면 앞선 것만 보이고 확대하면 나머지가 나타납니다(교토 도리이는 오사카 성과 늘 겹쳐 도시 시트에만 나옵니다). 다른 도시 점은 랜드마크 그림 밑에 숨었다가 확대하면 다시 보이고, 랜드마크 도시·도전·1등·선택한 도시 점은 그림 위에 그립니다. 종교 성지·분쟁 지역, 술·도박(연령 등급), 이미지 사용에 허락이 필요한 현대 건축물·조각(시드니 오페라하우스, 리우 예수상, 아토미움 등)은 넣지 않고 그 도시의 음식·동물·옛 건축물로 대신합니다.
 - **그림 만들기**: 2026-11-30 Google Gemini로 만든 스프라이트 시트(4×4 칸에 15개, 단색 마젠타 배경, 글자 금지, 오른쪽 아래 칸은 워터마크 자리라 비움)를 `test/tool/slice_sprites_test.dart`로 자릅니다(`SLICE_SHEET`·`SLICE_KEY=magenta`·`SLICE_GRID=4`·`SLICE_SIZE=192`·`SLICE_PNG8=1`·`SLICE_NAMES`, 떨어진 조각까지 남기려면 `SLICE_ISOLATE=0`, 칸 사이에 선이 그려졌으면 `SLICE_ERASE_GRID=3`). 랜드마크는 192px 256색 PNG(장당 약 16KB)로 `assets/world/art/`에 둡니다(공통 그림 포함 334개, 약 5.7MB). 앱은 공통 그림 6개만 먼저 읽고, 랜드마크는 지도에 보일 때 읽어 최근 96개만 메모리에 둡니다(지금 화면에 그린 것은 더 많아도 버리지 않음). 미리보기: `RENDER_WORLD=<폴더> flutter test test/tool/render_world_test.dart`. `test/services/world_data_test.dart`가 랜드마크 도시 ID·그림 중복·그림 파일을, `test/services/map_art_test.dart`가 메모리 캐시를 확인합니다.
-- **서버(Firestore)**: `cityStarts/{uid}/a/{달}_{도시}_g{버전}_{난이도}_{시도}` = `{at: 서버 시각, exp}`(만들기만 가능, 읽기 불가), `cityChamps/{달}_{도시}_g{버전}` = 난이도 필드마다 `{ms, nick, uid, att, at}`(트랜잭션으로 더 빠를 때만 교체).
+- **서버(Firestore)**: 프로젝트 `world-sudoku-51fc7`. `cityStarts/{uid}/a/{주}_{도시}_g{버전}_{난이도}_{시도}` = `{at: 서버 시각, exp}`(만들기만 가능, 읽기 불가), `cityChamps/{도시}_g{버전}` = 난이도 필드마다 가장 최근 1등 `{ms, nick, uid, att, at, wk}`(트랜잭션. `wk`가 이번 주가 아니면 교체, 이번 주면 더 빠를 때만 교체). `{주}`·`wk`는 1970-01-05(월)부터 센 주 번호(예: 2026-11-30 주 = `2970`)로, 규칙의 `weekOf`와 앱의 `cityWeekKey`가 같은 식(`(ms + 3일) ÷ 7일`)을 씁니다. 규칙의 `math.floor`는 실수를 돌려주므로 `int()`로 감쌉니다(Playground에서 `"2970.0"`을 확인하고 고침, 2026-11-30).
 - **부정행위 방지**:
   1. 시도마다 다른 대칭 변환 퍼즐 → 캡처·공유한 답이 맞지 않음.
   2. 일시정지 없음(시간 = 지금 − 시작 시각, 앱을 꺼도 흐름).
   3. 규칙: 제출 시각 − 서버 시작 시각 ≤ 기록 + 30초. 일시정지·시계 조작·따로 풀기로 줄인 기록은 거부.
-  4. 규칙: 난이도별 하한(쉬움 30초·보통 45초·어려움 60초·지옥 90초), 24시간 상한, 본인 uid만, 지금 달의 시작 기록만.
+  4. 규칙: 난이도별 하한(쉬움 30초·보통 45초·어려움 60초·지옥 90초), 24시간 상한, 본인 uid만, 지금 주의 시작 기록만.
   5. Firebase App Check(Android Play Integrity, iOS DeviceCheck): 콘솔에서 적용하면 정품 앱이 아닌 요청(스크립트·변조 앱)을 막음.
   - 앱 미러는 `lib/services/city/city_board.dart` `CityPolicy`, 규칙 문자열 대조는 `test/platform/firestore_rules_test.dart`, Playground 케이스는 [firebase/rules_cases.md](firebase/rules_cases.md) C1~C12.
 - **디버그 빌드**: Firebase를 설정하기 전에는 메모리 서버(`LocalCityGateway`)로 전체 흐름을 미리 볼 수 있습니다(지도에 "DEV · local server" 표시, 앱을 끄면 기록이 사라짐). 릴리스 빌드에서는 Firebase가 없으면 세계 도전을 숨깁니다.
 
 ## Firebase
 
-세계 도전·주간 대결용입니다. **2026-10-29 기준 콘솔 작업 미완료**(이번 작업에서 Chrome이 연결되지 않아 조회·생성을 하지 못함). `lib/firebase_options.dart` 값이 `TODO`인 동안 `firebaseConfigured`가 false라 홈 주간 대결 카드와 설정 닉네임 행이 숨겨지고, 나머지 기능은 정상 동작합니다.
+세계 도전·주간 대결용입니다. **2026-11-30 콘솔 설정 완료**(Chrome 자동화, 결과는 아래 표). `firebaseConfigured`가 true라 홈 주간 대결·세계 도전 카드와 설정 닉네임 행이 릴리스 빌드에서도 보입니다.
 
 - 초기화는 Dart에서만 합니다(`lib/firebase_options.dart`). `google-services.json`·`GoogleService-Info.plist`는 **저장소에 넣지 않습니다**. 확인: `git status --porcelain | Select-String 'google-services|GoogleService-Info'` 출력 0.
 - **apiKey는 공개값이며 키 제한은 사람이 한다.** Firebase apiKey는 앱에 평문으로 들어가는 식별용 값이고, 접근 통제는 보안 규칙(`firebase/firestore.rules`)이 합니다. Google Cloud 콘솔의 API 키 제한(Android 패키지명+SHA-1, iOS 번들 ID)은 사용자가 직접 합니다(체크리스트 H8).
@@ -238,13 +238,13 @@ flutter build appbundle --release
 
 | 항목 | 값 | 확인일·대조 방식 |
 |---|---|---|
-| 프로젝트 ID | 미설정 | |
-| Android 앱 ID | 미설정 | |
-| iOS 앱 ID | 미설정 | |
-| 익명 인증 | 미설정 | |
-| Firestore 리전 | 미설정 (예정 `asia-northeast3`) | |
-| 규칙 게시 | 미게시 | |
-| Playground 10케이스 | 미실행 | |
+| 프로젝트 ID | `world-sudoku-51fc7` (이름 World Sudoku, Spark, Analytics·Gemini 끔, Google 개발자 프로그램 가입 안 함) | 2026-11-30 콘솔 생성(`world-sudoku`는 이미 다른 곳에서 사용 중이라 자동 접미사) |
+| Android 앱 ID | `1:805913378885:android:09ef895cf59ba35e3d232c` (`io.minbuild.sudoku`, SHA-1 미등록) | 2026-11-30 `google-services.json` 값 대조 후 파일 삭제 |
+| iOS 앱 ID | `1:805913378885:ios:9af6a403937f7fdb3d232c` (`io.minbuild.sudoku`, App Store ID 6827115588) | 2026-11-30 `GoogleService-Info.plist` 값 대조 후 파일 삭제 |
+| 익명 인증 | 사용 설정됨 (자동 정리 끔: 켜면 30일 지난 익명 계정이 지워져 1등 기록의 uid와 끊김) | 2026-11-30 콘솔 |
+| Firestore 리전 | `asia-northeast3`(서울), Standard, `(default)`, 프로덕션 모드, 백업 없음(Blaze 필요) | 2026-11-30 콘솔 |
+| 규칙 게시 | 게시됨(주간 + 도시 도전 주간 초기화본). 첫 게시본의 `weekOf`가 `"2970.0"`을 돌려줘 `int()`로 고쳐 재게시 | 2026-11-30 22:03 KST, 편집기 내용 SHA-256이 저장소 파일과 같음 |
+| Playground | 도시 C1로 `weekOf` 값만 확인(`"2970"`). 나머지는 미실행([firebase/rules_cases.md](firebase/rules_cases.md)) | 2026-11-30 |
 | TTL(`entries.expireAt`) | 미설정 | |
 | API 키 제한(사람) | 미설정 | |
 
@@ -282,7 +282,7 @@ open build/ios/archive/Runner.xcarchive   # Organizer > Distribute App > App Sto
   1. **새 게임을 시작하지 않습니다**(광고 노출 없음).
   2. Xcode 콘솔에 찍힌 `testDeviceIdentifiers` 해시를 `config/ads.release.json`의 `ADMOB_TEST_DEVICES`에 넣습니다.
   3. 다시 빌드한 뒤 광고에 "테스트 광고" 표시가 나오는지 확인하고 나서 진행합니다(체크리스트 D4).
-- 버전은 `pubspec.yaml` 한 곳에서만 관리합니다(현재 `2.0.0+7`). 업로드할 때마다 `+N`을 올리고 `--build-number`는 쓰지 않습니다.
+- 버전은 `pubspec.yaml` 한 곳에서만 관리합니다(현재 `2.0.0+8`). 업로드할 때마다 `+N`을 올리고 `--build-number`는 쓰지 않습니다.
 - 업로드는 Xcode Organizer의 "Distribute App"으로 합니다(altool 미사용). Organizer의 "Manage Version and Build Number"가 켜져 있으면 Apple이 빌드 번호를 바꿔 올립니다(2026-10-31 `2.0.0+4` 아카이브 2개가 App Store Connect에 (5)·(6)으로 올라감). 끄고 올리거나, 올라간 번호보다 큰 값으로 `pubspec.yaml`을 맞춥니다.
 - 터미널 업로드(같은 Xcode 배포 경로, Xcode에 로그인한 계정 사용, API 키 불필요, 2026-11-30 빌드 7): `xcodebuild -exportArchive -archivePath build/ios/archive/Runner.xcarchive -exportOptionsPlist <plist> -allowProvisioningUpdates`. plist 값은 `method`=`app-store-connect`, `destination`=`upload`, `teamID`=`8G8DXAJZWK`, `signingStyle`=`automatic`, `manageAppVersionAndBuildNumber`=false.
 - (선택) 시뮬레이터에서 결제를 확인하려면 Xcode에서 `File > New > StoreKit Configuration File`로 `remove_ads`(Non-Consumable)를 만들고 Scheme > Run > StoreKit Configuration에 지정한 뒤 **Xcode ▶로 실행**합니다. `flutter run`에는 적용되지 않습니다. TestFlight는 이 설정을 무시합니다.
@@ -336,7 +336,7 @@ open build/ios/archive/Runner.xcarchive   # Organizer > Distribute App > App Sto
 
 - 변조 앱에 자동 풀이를 붙이면 하한(쉬움 30초 등)까지 줄인 기록을 낼 수 있습니다. App Check를 적용하면 정품 앱이 아닌 요청은 막히지만, 루팅·탈옥 기기의 정품 앱까지 완전히 막지는 못합니다.
 - 시작과 클리어 때 인터넷이 필요합니다. 클리어 후 20초 안에 보내지 못하면 기록되지 않습니다(서버가 시작부터 잰 시간과 대조하므로 나중에 보낼 수 없음).
-- 기기 시계가 크게 틀리면 달 경계 근처에서 시작이 거부될 수 있습니다(규칙이 서버 시각의 달만 받음).
+- 기기 시계가 크게 틀리면 주 경계 근처에서 시작이 거부될 수 있습니다(규칙이 서버 시각의 주만 받음). 주 경계(월요일 09:00 KST)를 넘겨 끝낸 도전은 등록되지 않습니다("기록을 확인하지 못해 등록되지 않았어요").
 - 재도전권은 기기에만 저장되는 소모성 상품이라 앱을 지우면 복원되지 않습니다.
 - 진행 중인 도전이 있는데 일반 새 게임을 시작하면(덮어쓰기 확인 후) 그 도전은 기록 없이 끝납니다.
 - 지도는 110m 해상도라 크게 확대하면 해안선이 단순합니다. 도시 이름은 Natural Earth에 있는 22개 언어만 현지화되고 ca·cs·da·fi·hr·ms·nb·ro·sk·th는 영어 이름입니다.

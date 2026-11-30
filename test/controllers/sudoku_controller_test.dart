@@ -574,7 +574,7 @@ void main() {
   group('도시 도전', () {
     final start = DateTime.utc(2026, 12, 10, 3);
     final ch = CityChallenge(
-      board: const CityBoard('2026-12', 'seoul-kr', Difficulty.hard),
+      board: const CityBoard('2971', 'seoul-kr', Difficulty.hard),
       attempt: 2,
       startedAt: start,
     );

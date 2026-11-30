@@ -474,7 +474,8 @@ class AppLocalizationsRo extends AppLocalizations {
   String get worldTitle => 'Provocare mondială';
 
   @override
-  String get worldCardSub => 'Alege un oraș și luptă pentru locul 1 al lunii';
+  String get worldCardSub =>
+      'Alege un oraș și luptă pentru locul 1 al săptămânii';
 
   @override
   String worldChampCount(int count) {
@@ -486,11 +487,6 @@ class AppLocalizationsRo extends AppLocalizations {
       one: 'Locul 1 în $count oraș',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return 'Provocarea din $month';
   }
 
   @override
@@ -516,7 +512,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get cityRule =>
-      'Pentru fiecare oraș și dificultate, prima încercare din lună e gratuită. Pentru încă una ai nevoie de un bilet.';
+      'Pentru fiecare oraș și dificultate, prima încercare din săptămână e gratuită. Pentru încă una ai nevoie de un bilet.';
 
   @override
   String get cityLoadFailed => 'Recordurile nu au putut fi încărcate';
@@ -608,8 +604,11 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String cityResultChampion(String city) {
-    return 'Locul 1 în $city luna aceasta!';
+    return 'Locul 1 în $city săptămâna aceasta!';
   }
+
+  @override
+  String get cityPrevChamp => 'Locul 1 anterior';
 
   @override
   String cityResultNotChampion(String nick, String time) {

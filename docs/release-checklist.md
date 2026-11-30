@@ -24,7 +24,7 @@
 ### 주간 대결·보상형 광고 트랙 (양 플랫폼 공통)
 
 1. [ ] AdMob 보상형 단위 2개 생성 → `ad_ids.dart` 반영 (E5)
-2. [ ] Firebase 프로젝트·앱·익명 인증·Firestore·규칙 게시·Playground (H1~H7) → `lib/firebase_options.dart` 반영. 그 전까지 **세계 도전과 주간 대결은 릴리스 빌드에서 숨겨짐**(세계 도전이 핵심 기능이므로 출시 전 필수)
+2. [x] Firebase 프로젝트·앱·익명 인증·Firestore·규칙 게시(2026-11-30, `world-sudoku-51fc7`). Playground는 일부만 (H1~H7) → `lib/firebase_options.dart` 반영. 그 전까지 **세계 도전과 주간 대결은 릴리스 빌드에서 숨겨짐**(세계 도전이 핵심 기능이므로 출시 전 필수)
 3. [x] 신고 이메일 `supportEmail` 결정·반영 (H10, 2026-10-31)
 
 ### World Sudoku 트랙 (2026-11-30, 이름 변경·세계 도전)
@@ -53,7 +53,7 @@
 |---|---|---|---|---|
 | [x] | A1-iOS iOS App ID(`Release.xcconfig`, Profile 은 샘플 줄)와 단위 ID(`ad_ids.dart` `iosProd`) 반영 | AI | E1-iOS | `test/services/ad_ids_test.dart` 통과(skip 0건) |
 | [x] | A1-Android Android App ID(`build.gradle.kts` `prodAdmobAppId`)와 단위 ID(`ad_ids.dart` `androidProd`) 반영 | AI | E1-Android | `ad_ids_test` Android 짝 불변식, `flutter build appbundle --release` 경고에 `prodAdmobAppId 비어 있음` 없음 |
-| [ ] | A2 업로드할 때마다 `pubspec.yaml` 버전의 `+N`을 1씩 올림 (현재 `2.0.0+7` = App Store Connect 최고 빌드, 2026-11-30). C0의 최고 versionCode보다 커야 함 | AI | C0 | `aapt2 dump badging`의 `versionCode` |
+| [ ] | A2 업로드할 때마다 `pubspec.yaml` 버전의 `+N`을 1씩 올림 (현재 `2.0.0+8` = App Store Connect 최고 빌드, 2026-11-30). C0의 최고 versionCode보다 커야 함 | AI | C0 | `aapt2 dump badging`의 `versionCode` |
 | [x] | A3 Manifest 점검: `APPLICATION_ID`, `AD_ID`, `BILLING`, targetSdk 36, minSdk 24 | AI | - | `aapt2 dump badging` / `dump xmltree` |
 | [x] | A4 Billing 8 이상 요건: `in_app_purchase_android 0.5.5`가 billing 9.1.0 사용 → 충족 | AI | - | `pubspec.lock` |
 | [x] | A5 문서 초안 (이 문서, 개인정보처리방침, 스토어 등록정보) | AI | - | `docs/` 파일 3개 |
@@ -65,7 +65,7 @@
 | [ ] | A11 Android 실기기 게이트(사용자 기기): 시스템 터치음 ON에서 숫자패드·툴바 이중음 없음, 200회 연타 뒤에도 소리와 앱이 정상 | 사용자 | - | 실기기 확인 기록 |
 | [x] | A12 번들·Android 앱 ID `com.jang.sudoku` → `io.minbuild.sudoku`(2026-10-26, 사용자 요청). pbxproj·build.gradle.kts·Kotlin 패키지·`ios_config_test` | AI | - | `ios_config_test` 통과, `grep com.jang` 코드 0건 |
 | [x] | A13 앱 이름 World Sudoku(2026-11-30, 사용자 요청): iOS `CFBundleDisplayName`·`InfoPlist.xcstrings`, Android `android:label`, ARB `appTitle`·`footer` 33개 언어, JANG 배지 삭제. 번들 ID·저장 키(`sudoku_jang_*`)는 그대로 | AI | - | `arb_test` 브랜드 검사 |
-| [x] | A14 세계 도전(도시별 월간 1등): 지도 데이터 `tool/gen_world.dart`(Natural Earth), 일시정지 없는 도전·시도마다 다른 대칭 변환 퍼즐·서버 시작 시각 대조·난이도별 하한·App Check, 재도전권 IAP. 지도 그림(Gemini 랜드마크 328개·구름·핀·왕관, 아무 도시 버튼, 랜드마크는 보일 때 읽기) | AI | - | `test/services/city`, `test/screens/world_screen_test.dart`, `test/services/world_data_test.dart`(랜드마크 도시·그림), `test/services/map_art_test.dart`(메모리 캐시), `layout_test` 세계 도전 |
+| [x] | A14 세계 도전(도시별 주간 1등, 2026-11-30 월간에서 변경, 이번 주 기록 전까지 지난 1등 표시): 지도 데이터 `tool/gen_world.dart`(Natural Earth), 일시정지 없는 도전·시도마다 다른 대칭 변환 퍼즐·서버 시작 시각 대조·난이도별 하한·App Check, 재도전권 IAP. 지도 그림(Gemini 랜드마크 328개·구름·핀·왕관, 아무 도시 버튼, 랜드마크는 보일 때 읽기) | AI | - | `test/services/city`, `test/screens/world_screen_test.dart`, `test/services/world_data_test.dart`(랜드마크 도시·그림), `test/services/map_art_test.dart`(메모리 캐시), `layout_test` 세계 도전 |
 
 ## B. 서명
 
@@ -125,11 +125,11 @@
 | [ ] | F3b `city_retry` **소모성**(재도전권 1장), 기준가 **USD $0.29**(Apple 최저 가격 등급). 심사용 스크린샷 = 도시 시트의 "재도전 $0.29" 버튼 | 사용자 | F1 · F2 | Sandbox 구매 후 "재도전권 1장"·"재도전권 사용" 표시 |
 | [ ] | F4 App Privacy 라벨(기기 ID, 광고 데이터, 추적 = 예)과 방침 URL(영어 https://minbuild.github.io/sudoku/en/privacy.html, 한국어 `/sudoku/privacy.html`) | 사용자 | D2 | App Privacy 페이지, **TestFlight 실기기에서 ATT 창이 뜨는지 확인(필수)** |
 | [ ] | F4b 마케팅 URL https://minbuild.github.io/sudoku/ · 지원 URL https://minbuild.github.io/sudoku/support.html (도메인 루트에 app-ads.txt가 있어 AdMob 확인 가능) | 사용자 | D2 · F1 | App Store Connect 앱 정보·버전 페이지 URL |
-| [ ] | F5 [README "맥북에서 할 순서"](../README.md#맥북에서-할-순서): `pod install`, 시뮬레이터 확인, `flutter build ipa`, `-showBuildSettings`로 `GAD_APPLICATION_ID`가 Release=실제·Profile=샘플인지 확인, Organizer 업로드. 샘플 단위 빌드 게이트: 심사용 빌드는 `DART_DEFINES`에 `ADMOB_INTERSTITIAL_IOS`가 없어야 하고, `+N`이 TestFlight 빌드보다 커야 하며(같은 번호 재업로드 금지), 실제 단위 빌드는 D4 이후. 실제 단위 빌드는 첫 판부터 광고가 나오므로 D4 이후 실행, 테스트 중 광고 클릭 금지. 아카이브 `.lproj` 34개(Base 포함)와 `{zh-Hans,zh-Hant,ar,ko}.lproj/InfoPlist.strings` 확인(README). **Mac 게이트(Firebase)**: Firebase pod(`firebase_core`·`firebase_auth`·`cloud_firestore`)를 포함한 첫 `pod install` 소요 시간과 첫 `flutter build ipa` 시간을 이 행에 기록(Firestore pod는 첫 빌드가 오래 걸림). `GoogleService-Info.plist`는 추가하지 않음(Dart 초기화). 기록(2026-11-30, firebase_app_check 추가분, Flutter 3.44.7): `pod install` 1분 59초, `flutter build ipa` 3분 45초(아카이브 156초 + IPA 63초), 업로드 2분 33초 → 2.0.0 (7) | 사용자 | F0 · A1-iOS | Organizer 업로드 완료, TestFlight 빌드 표시, pod install·빌드 시간 기록 |
+| [ ] | F5 [README "맥북에서 할 순서"](../README.md#맥북에서-할-순서): `pod install`, 시뮬레이터 확인, `flutter build ipa`, `-showBuildSettings`로 `GAD_APPLICATION_ID`가 Release=실제·Profile=샘플인지 확인, Organizer 업로드. 샘플 단위 빌드 게이트: 심사용 빌드는 `DART_DEFINES`에 `ADMOB_INTERSTITIAL_IOS`가 없어야 하고, `+N`이 TestFlight 빌드보다 커야 하며(같은 번호 재업로드 금지), 실제 단위 빌드는 D4 이후. 실제 단위 빌드는 첫 판부터 광고가 나오므로 D4 이후 실행, 테스트 중 광고 클릭 금지. 아카이브 `.lproj` 34개(Base 포함)와 `{zh-Hans,zh-Hant,ar,ko}.lproj/InfoPlist.strings` 확인(README). **Mac 게이트(Firebase)**: Firebase pod(`firebase_core`·`firebase_auth`·`cloud_firestore`)를 포함한 첫 `pod install` 소요 시간과 첫 `flutter build ipa` 시간을 이 행에 기록(Firestore pod는 첫 빌드가 오래 걸림). `GoogleService-Info.plist`는 추가하지 않음(Dart 초기화). 기록(2026-11-30, firebase_app_check 추가분, Flutter 3.44.7): `pod install` 1분 59초, `flutter build ipa` 3분 45초(아카이브 156초 + IPA 63초), 업로드 2분 33초 → 2.0.0 (7). 빌드 (8): 아카이브 138초, `flutter build ipa`의 로컬 IPA 내보내기는 네트워크 끊김으로 실패했지만 아카이브에서 바로 업로드(2분 31초) | 사용자 | F0 · A1-iOS | Organizer 업로드 완료, TestFlight 빌드 표시, pod install·빌드 시간 기록 |
 | [ ] | F6 Sandbox 구매·복원, 구매 없는 계정에서 "복원할 구매가 없어요" 표시 | 사용자 | F3 · F5 | 구매 후 광고 사라짐, 재설치 후 자동 복원 |
 | [ ] | F6b 실기기 QA(아래 표). 결과를 표에 기록 | 사용자 | F5 · F6 · D4 · E5 · H | 40개 상황 모두 기대 결과 |
 | [ ] | F7 버전 페이지 "앱 내 구입"에 `remove_ads`·`city_retry` 첨부(심사용 스크린샷 포함, 빠지면 반려) | 사용자 | F3 · F3b | 버전 페이지 앱 내 구입 목록 |
-| [ ] | F8 심사 메모(영어 병기): 한국어 "새 게임 시작 시 전면광고(첫 판부터, 이후 15분 간격), 광고 제거는 비소모성 IAP, 설정 > 구매 복원. 개인정보처리방침은 설정 > 개인정보처리방침. ATT 창은 첫 실행 시 홈 화면이 뜬 직후 표시됩니다. 설정 > 개인정보 보호 및 보안 > 추적 > '앱이 추적을 요청하도록 허용'이 꺼져 있으면 iOS가 창을 띄우지 않습니다. 보상형 광고는 이용자가 버튼을 눌렀을 때만 표시되며(무료 힌트 하루 3회 이후의 힌트, 실수 5회 후 이어 도전), 전면광고를 대체하지 않습니다. 광고 제거 구매자는 힌트 무제한, 이어 도전 즉시. 주간 대결은 Firebase 익명 인증을 쓰며 계정이 필요 없습니다. 닉네임은 이용자가 정하며, 주간 대결 화면의 '부적절한 닉네임 신고'(이메일)로 신고하면 개발자가 삭제합니다. 세계 도전은 위치 정보를 받지 않고 이용자가 지도에서 도시를 골라 도전합니다. 도시·난이도마다 한 달에 첫 도전은 무료이고, 다시 도전하려면 소모성 IAP '재도전권'(city_retry)이 필요합니다. 도전 중에는 일시정지가 없습니다." / English "An interstitial ad is shown when starting a new game (from the first game, then at most once every 15 minutes). Remove Ads is a non-consumable IAP; Settings > Restore Purchases. Privacy policy: Settings > Privacy Policy. The ATT prompt appears right after the home screen on first launch. iOS does not show it if Settings > Privacy & Security > Tracking > 'Allow Apps to Request to Track' is off. Rewarded ads are shown only when the user taps a button (a hint after the 3 free daily hints, or continuing after 5 mistakes); they do not replace interstitials. Remove Ads purchasers get unlimited hints and continue without an ad. The weekly challenge uses Firebase Anonymous Authentication; no account is needed. Nicknames are chosen by users; objectionable nicknames can be reported via 'Report a nickname' (email) on the weekly challenge screen and are removed by the developer. The World Challenge does not use location: players pick any city on the map. The first try per city and difficulty each month is free; another try needs the consumable IAP 'Retry ticket' (city_retry). There is no pause during a challenge." | 사용자 | - | 앱 심사 정보 메모란 |
+| [ ] | F8 심사 메모(영어 병기): 한국어 "새 게임 시작 시 전면광고(첫 판부터, 이후 15분 간격), 광고 제거는 비소모성 IAP, 설정 > 구매 복원. 개인정보처리방침은 설정 > 개인정보처리방침. ATT 창은 첫 실행 시 홈 화면이 뜬 직후 표시됩니다. 설정 > 개인정보 보호 및 보안 > 추적 > '앱이 추적을 요청하도록 허용'이 꺼져 있으면 iOS가 창을 띄우지 않습니다. 보상형 광고는 이용자가 버튼을 눌렀을 때만 표시되며(무료 힌트 하루 3회 이후의 힌트, 실수 5회 후 이어 도전), 전면광고를 대체하지 않습니다. 광고 제거 구매자는 힌트 무제한, 이어 도전 즉시. 주간 대결은 Firebase 익명 인증을 쓰며 계정이 필요 없습니다. 닉네임은 이용자가 정하며, 주간 대결 화면의 '부적절한 닉네임 신고'(이메일)로 신고하면 개발자가 삭제합니다. 세계 도전은 위치 정보를 받지 않고 이용자가 지도에서 도시를 골라 도전합니다. 도시·난이도마다 매주 첫 도전은 무료이고, 다시 도전하려면 소모성 IAP '재도전권'(city_retry)이 필요합니다. 도전 중에는 일시정지가 없습니다." / English "An interstitial ad is shown when starting a new game (from the first game, then at most once every 15 minutes). Remove Ads is a non-consumable IAP; Settings > Restore Purchases. Privacy policy: Settings > Privacy Policy. The ATT prompt appears right after the home screen on first launch. iOS does not show it if Settings > Privacy & Security > Tracking > 'Allow Apps to Request to Track' is off. Rewarded ads are shown only when the user taps a button (a hint after the 3 free daily hints, or continuing after 5 mistakes); they do not replace interstitials. Remove Ads purchasers get unlimited hints and continue without an ad. The weekly challenge uses Firebase Anonymous Authentication; no account is needed. Nicknames are chosen by users; objectionable nicknames can be reported via 'Report a nickname' (email) on the weekly challenge screen and are removed by the developer. The World Challenge does not use location: players pick any city on the map. The first try per city and difficulty each week is free; another try needs the consumable IAP 'Retry ticket' (city_retry). There is no pause during a challenge." | 사용자 | - | 앱 심사 정보 메모란 |
 | [ ] | F9 심사 제출 | 사용자 | F1~F8 · G1~G5 · E5 · H | 심사 상태 |
 
 ## G. 다국어(사용자)
@@ -144,16 +144,16 @@
 
 ## H. Firebase(세계 도전·주간 대결)
 
-> 2026-10-29 기준 **H 전체 미완료**(이번 작업에서 브라우저가 연결되지 않아 콘솔 작업을 하지 못함). `lib/firebase_options.dart`가 `TODO`인 동안 홈 주간 대결 카드와 설정 닉네임 행은 숨겨집니다. 결과는 [README §Firebase](../README.md#firebase)에 기록합니다.
+> 2026-11-30 H1~H5 완료(Chrome 자동화, 결과는 [README §Firebase](../README.md#firebase)). `lib/firebase_options.dart` 값이 들어가 릴리스 빌드에서도 주간 대결·세계 도전이 보입니다. H6는 일부(C1 주 번호 확인), H8·H13은 사람 몫.
 > 공통 금지: 결제·요금제(Blaze 포함) 변경, 계정 권한 변경, 기존 항목 삭제·수정.
 
 | [ ] | 항목 | 담당 | 선행 | 어떻게 확인하나 |
 |---|---|---|---|---|
-| [ ] | H1 프로젝트: 목록을 먼저 조회해 있으면 재사용, 없으면 `world-sudoku` 생성. Google Analytics 끔, **Spark 요금제 유지** | AI/사용자 | - | Firebase 콘솔 프로젝트 목록, 요금제 Spark |
-| [ ] | H2 앱 2개 등록: Android·iOS `io.minbuild.sudoku`(SDK 안내 단계 건너뜀). 설정 파일은 새 빈 임시 폴더(`%TEMP%\sudoku-fb-<날짜>\`)에 받아 필요한 값만 `lib/firebase_options.dart`에 넣고 폴더 삭제. `google-services.json`·`GoogleService-Info.plist`는 **커밋하지 않음** | AI/사용자 | H1 | `firebaseConfigured == true`, `git status --porcelain \| Select-String 'google-services\|GoogleService-Info'` 출력 0 |
-| [ ] | H3 Authentication > 익명 로그인 사용 설정 | AI/사용자 | H1 | 로그인 방법 목록에 익명 "사용 설정됨" |
-| [ ] | H4 Firestore 생성: 리전 `asia-northeast3`(서울), 프로덕션 모드. 결제 연결을 요구하면 중단 | AI/사용자 | H1 | Firestore 데이터베이스 위치 표시 |
-| [ ] | H5 규칙 게시: `firebase/firestore.rules` 내용(주간 + 도시 도전)을 붙여넣고 **게시**(사용자 승인 시에만) | 사용자 | H4 | 규칙 탭 게시 시각 |
+| [x] | H1 프로젝트: 목록을 먼저 조회해 있으면 재사용, 없으면 `world-sudoku` 생성. Google Analytics 끔, **Spark 요금제 유지** (2026-11-30 `world-sudoku-51fc7` 생성) | AI/사용자 | - | Firebase 콘솔 프로젝트 목록, 요금제 Spark |
+| [x] | H2 앱 2개 등록: Android·iOS `io.minbuild.sudoku`(SDK 안내 단계 건너뜀). 설정 파일은 새 빈 임시 폴더(`%TEMP%\sudoku-fb-<날짜>\`)에 받아 필요한 값만 `lib/firebase_options.dart`에 넣고 폴더 삭제. `google-services.json`·`GoogleService-Info.plist`는 **커밋하지 않음** | AI/사용자 | H1 | `firebaseConfigured == true`, `git status --porcelain \| Select-String 'google-services\|GoogleService-Info'` 출력 0 |
+| [x] | H3 Authentication > 익명 로그인 사용 설정 | AI/사용자 | H1 | 로그인 방법 목록에 익명 "사용 설정됨" |
+| [x] | H4 Firestore 생성: 리전 `asia-northeast3`(서울), 프로덕션 모드. 결제 연결을 요구하면 중단 | AI/사용자 | H1 | Firestore 데이터베이스 위치 표시 |
+| [x] | H5 규칙 게시: `firebase/firestore.rules` 내용(주간 + 도시 도전)을 붙여넣고 **게시**(사용자 승인 시에만) | 사용자 | H4 | 규칙 탭 게시 시각 |
 | [ ] | H6 Rules Playground 케이스([firebase/rules_cases.md](../firebase/rules_cases.md): 주간 10개 + 도시 12개) 실행·결과 기록 | AI/사용자 | H5 | 표의 결과 칸이 모두 기대값과 같음 |
 | [ ] | H7 (선택) TTL: 컬렉션 그룹 `entries`의 `expireAt`(주 종료 + 56일)에 TTL 정책. 요금제 변경을 요구하면 건너뜀. 설정하면 [개인정보처리방침](privacy-policy.md) §4를 "주 종료 후 8주"로 고침, 못 하면 "삭제 요청 시까지" 유지 | AI/사용자 | H4 | Firestore > TTL 정책 상태 "제공 중" |
 | [ ] | H8 API 키 제한: Google Cloud 콘솔에서 Android 키는 패키지명+SHA-1(업로드·앱 서명 키), iOS 키는 번들 ID로 제한. **apiKey는 공개값이며 키 제한은 사람이 함**(AI 금지 항목) | 사용자 | H2 · B1 · B3 | 사용자 인증 정보 > API 키 > 애플리케이션 제한사항 |
@@ -162,9 +162,9 @@
 | [ ] | H11 신고 처리 절차 숙지: 신고 메일 접수 → Firestore 콘솔 `weekly/<주>_<난이도>_g1/entries`에서 해당 닉네임 문서를 찾음 → 문서의 `nick`을 `''`로 수정(기록 유지, 화면에는 "익명") 또는 문서 삭제(삭제 요청인 경우) → 회신. 규칙상 앱은 삭제할 수 없으므로 콘솔에서만 처리 | 사용자 | H5 · H10 | 처리 기록(날짜·문서 경로) |
 | [ ] | H12 개인정보처리방침·스토어 데이터 보안·App Privacy에 Firebase 반영 확인(방침 §1~§7, store-listing 표) | 사용자 | H1~H7 | 문서 대조 |
 | [ ] | H13 **App Check**(부정행위 방지): Firebase 콘솔 > App Check에서 Android 앱은 Play Integrity(Play Console 연결·앱 서명 키 SHA-256), iOS 앱은 DeviceCheck(Apple 개발자 계정의 DeviceCheck 키 .p8·Key ID·Team ID) 등록. 디버그 빌드는 logcat·Xcode 콘솔의 디버그 토큰을 "디버그 토큰 관리"에 등록. 며칠간 App Check 측정 항목에서 "확인된 요청" 비율을 본 뒤 Cloud Firestore **적용(enforce)**. 적용 전에는 토큰 없는 요청도 통과 | 사용자 | H2 · B3 · F5 | App Check > API 탭 Cloud Firestore "적용됨", 실기기에서 세계 도전·주간 대결 정상 |
-| [ ] | H14 (선택) TTL: 컬렉션 그룹 `a`(경로 `cityStarts/{uid}/a/*`)의 `exp`(달 종료 + 7일)에 TTL 정책. 설정 여부에 따라 방침 §4 문구 | AI/사용자 | H4 | TTL 정책 상태 |
-| [ ] | H15 실기기 확인: 도시 도전 시작 시 `cityStarts/{uid}/a/{달}_{도시}_g1_{난이도}_{시도}` 생성(`at`·`exp`), 클리어 후 `cityChamps/{달}_{도시}_g1` 의 난이도 필드(`ms`·`nick`·`uid`·`att`·`at`). 도전 중 10분 백그라운드 후 2분짜리 기록을 만들 수 없음(시간이 계속 흐름) | 사용자 | H5 · H13 | Firestore 데이터 탭 |
-| [ ] | H16 도시 1등 닉네임 신고 처리: `cityChamps/<달>_<도시>_g1` 문서의 해당 난이도 `nick` 을 `''` 로 수정(기록 유지) 또는 필드 삭제 | 사용자 | H5 · H10 | 처리 기록 |
+| [ ] | H14 (선택) TTL: 컬렉션 그룹 `a`(경로 `cityStarts/{uid}/a/*`)의 `exp`(주 종료 + 7일)에 TTL 정책. 설정 여부에 따라 방침 §4 문구 | AI/사용자 | H4 | TTL 정책 상태 |
+| [ ] | H15 실기기 확인: 도시 도전 시작 시 `cityStarts/{uid}/a/{주}_{도시}_g1_{난이도}_{시도}` 생성(`at`·`exp`), 클리어 후 `cityChamps/{도시}_g1` 의 난이도 필드(`ms`·`nick`·`uid`·`att`·`at`·`wk`). 도전 중 10분 백그라운드 후 2분짜리 기록을 만들 수 없음(시간이 계속 흐름) | 사용자 | H5 · H13 | Firestore 데이터 탭 |
+| [ ] | H16 도시 1등 닉네임 신고 처리: `cityChamps/<도시>_g1` 문서의 해당 난이도 `nick` 을 `''` 로 수정(기록 유지) 또는 필드 삭제 | 사용자 | H5 · H10 | 처리 기록 |
 
 ### F6b 실기기 QA
 
@@ -213,7 +213,8 @@
 | 42 | 세계 도전 시작 → 홈 버튼으로 나갔다 5분 뒤 복귀 | 시간이 5분 늘어 있음(일시정지 없음), 이어서 풀 수 있음 | |
 | 43 | 같은 도시·난이도 두 번째 도전 | "재도전 $0.29"(스토어 가격) → 구매 → "재도전권 사용" → 시작 시 1장 차감 | |
 | 44 | 비행기 모드에서 "도전!" | 광고·퍼즐 생성 없이 "인터넷 연결이 필요해요", 무료 도전 그대로 | |
-| 45 | 도전 클리어(1등 없음, 닉네임 없음) | 결과 시트 "{도시} 이번 달 1등!" → 닉네임 다이얼로그 1회 → 지도에 앰버 점 | |
+| 45 | 도전 클리어(1등 없음, 닉네임 없음) | 결과 시트 "{도시} 이번 주 1등!" → 닉네임 다이얼로그 1회 → 지도에 앰버 점 | |
+| 46 | 지난주 1등만 있는 도시·난이도 (월요일 09:00 KST 이후) | 시트에 "지난 1등" 라벨·회색 트로피와 지난 기록, "도전!"(무료) → 더 느리게 클리어해도 "{도시} 이번 주 1등!", 시트의 라벨이 사라짐 | |
 | 40 | **[R]** 중급 Android 실기기(release 빌드)에서 지옥 주간 시드 첫 생성 | 생성 시간 측정(ms) 후 README 시드 생성 실측표 합격선과 비교(개발 PC JIT 최댓값 ≤ 400ms × 약 4배 ≈ 1.6초). 준비 화면이 닫히고, 두 번째 진입 시 캐시로 즉시 시작. 측정값·기기명을 결과 칸과 README에 기록 | |
 
 - 수동 QA 언어 전환은 iOS 설정 > Sudoku > 언어(앱별 언어)로 대표 6개(`de, ru, ar, th, zh-Hant, sw→en`)를 바꿔 가며 합니다.
@@ -227,7 +228,7 @@
 
 UMP 갱신 무응답 시나리오는 실기기에서 재현할 수 없으므로 단위 테스트(`test/services/consent_service_test.dart`)로 대신합니다.
 
-도시 도전의 달 경계(UTC 1일 00:00 = KST 09:00), 시도마다 다른 대칭 변환, 첫 도전 무료·재도전권, 서버 시작 시각 대조(30초 허용)·난이도별 하한은 `test/services/city`·`test/services/puzzle_transform_test.dart`·`test/services/purchase_retry_test.dart`가, 규칙 문자열과 Dart 미러의 일치는 `test/platform/firestore_rules_test.dart`가 검증합니다(규칙 동작 자체는 H6 Playground).
+도시 도전의 주 경계(UTC 월요일 00:00 = KST 월요일 09:00)와 지난 1등 교체(매주 초기화), 시도마다 다른 대칭 변환, 첫 도전 무료·재도전권, 서버 시작 시각 대조(30초 허용)·난이도별 하한은 `test/services/city`·`test/services/puzzle_transform_test.dart`·`test/services/purchase_retry_test.dart`가, 규칙 문자열과 Dart 미러의 일치는 `test/platform/firestore_rules_test.dart`가 검증합니다(규칙 동작 자체는 H6 Playground).
 
 ## 블록별 남은 개수 (2026-10-29)
 

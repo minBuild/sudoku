@@ -464,7 +464,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get worldTitle => 'Dünya Meydan Okuması';
 
   @override
-  String get worldCardSub => 'Bir şehir seç ve ayın 1 numarası olmaya çalış';
+  String get worldCardSub =>
+      'Bir şehir seç ve haftanın 1 numarası olmaya çalış';
 
   @override
   String worldChampCount(int count) {
@@ -475,11 +476,6 @@ class AppLocalizationsTr extends AppLocalizations {
       one: '$count şehirde 1 numara',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return '$month meydan okuması';
   }
 
   @override
@@ -505,7 +501,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cityRule =>
-      'Her şehir ve zorlukta ayın ilk denemesi ücretsizdir. Yeniden denemek için bilet gerekir.';
+      'Her şehir ve zorlukta haftanın ilk denemesi ücretsizdir. Yeniden denemek için bilet gerekir.';
 
   @override
   String get cityLoadFailed => 'Rekorlar yüklenemedi';
@@ -595,8 +591,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String cityResultChampion(String city) {
-    return 'Bu ay $city şehrinde 1 numara!';
+    return 'Bu hafta $city şehrinde 1 numara!';
   }
+
+  @override
+  String get cityPrevChamp => 'Önceki 1 numara';
 
   @override
   String cityResultNotChampion(String nick, String time) {

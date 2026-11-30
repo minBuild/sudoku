@@ -467,7 +467,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get worldTitle => 'Világkihívás';
 
   @override
-  String get worldCardSub => 'Válassz egy várost, és törj a hónap első helyére';
+  String get worldCardSub => 'Válassz egy várost, és törj a hét első helyére';
 
   @override
   String worldChampCount(int count) {
@@ -478,11 +478,6 @@ class AppLocalizationsHu extends AppLocalizations {
       one: 'Első $count városban',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return 'Kihívás: $month';
   }
 
   @override
@@ -508,7 +503,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get cityRule =>
-      'Minden városban és nehézségi szinten a hónap első próbálkozása ingyenes. Újabbhoz jegy kell.';
+      'Minden városban és nehézségi szinten a hét első próbálkozása ingyenes. Újabbhoz jegy kell.';
 
   @override
   String get cityLoadFailed => 'Nem sikerült betölteni a rekordokat';
@@ -598,8 +593,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String cityResultChampion(String city) {
-    return 'Ebben a hónapban te vagy az első itt: $city!';
+    return 'Ezen a héten te vagy az első itt: $city!';
   }
+
+  @override
+  String get cityPrevChamp => 'Korábbi első';
 
   @override
   String cityResultNotChampion(String nick, String time) {

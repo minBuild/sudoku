@@ -466,8 +466,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get worldTitle => 'Maailmanhaaste';
 
   @override
-  String get worldCardSub =>
-      'Valitse kaupunki ja tavoittele kuukauden ykkössijaa';
+  String get worldCardSub => 'Valitse kaupunki ja tavoittele viikon ykkössijaa';
 
   @override
   String worldChampCount(int count) {
@@ -478,11 +477,6 @@ class AppLocalizationsFi extends AppLocalizations {
       one: 'Ykkönen $count kaupungissa',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return 'Haaste: $month';
   }
 
   @override
@@ -508,7 +502,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get cityRule =>
-      'Jokaisessa kaupungissa ja vaikeustasolla kuukauden ensimmäinen yritys on ilmainen. Uusi yritys vaatii lipun.';
+      'Jokaisessa kaupungissa ja vaikeustasolla viikon ensimmäinen yritys on ilmainen. Uusi yritys vaatii lipun.';
 
   @override
   String get cityLoadFailed => 'Ennätyksiä ei voitu ladata';
@@ -598,8 +592,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String cityResultChampion(String city) {
-    return 'Kuukauden ykkönen: $city!';
+    return 'Viikon ykkönen: $city!';
   }
+
+  @override
+  String get cityPrevChamp => 'Edellinen ykkönen';
 
   @override
   String cityResultNotChampion(String nick, String time) {

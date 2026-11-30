@@ -450,7 +450,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get worldTitle => '世界挑战';
 
   @override
-  String get worldCardSub => '选择城市，冲击本月第一';
+  String get worldCardSub => '选择城市，冲击本周第一';
 
   @override
   String worldChampCount(int count) {
@@ -460,11 +460,6 @@ class AppLocalizationsZh extends AppLocalizations {
       other: '在$count座城市排名第一',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return '$month挑战';
   }
 
   @override
@@ -489,7 +484,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get worldLoadFailed => '无法加载地图';
 
   @override
-  String get cityRule => '每个城市和难度本月首次挑战免费，再次挑战需要重试券';
+  String get cityRule => '每个城市和难度本周首次挑战免费，再次挑战需要重试券';
 
   @override
   String get cityLoadFailed => '无法加载第一名记录';
@@ -573,8 +568,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String cityResultChampion(String city) {
-    return '本月$city第一！';
+    return '本周$city第一！';
   }
+
+  @override
+  String get cityPrevChamp => '上一任第一';
 
   @override
   String cityResultNotChampion(String nick, String time) {
@@ -1043,7 +1041,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get worldTitle => '世界挑戰';
 
   @override
-  String get worldCardSub => '選擇城市，衝刺本月第一';
+  String get worldCardSub => '選擇城市，衝刺本週第一';
 
   @override
   String worldChampCount(int count) {
@@ -1053,11 +1051,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       other: '在 $count 座城市奪冠',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return '$month挑戰';
   }
 
   @override
@@ -1082,7 +1075,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get worldLoadFailed => '無法載入地圖';
 
   @override
-  String get cityRule => '每個城市與難度本月首次挑戰免費，再次挑戰需要重試券';
+  String get cityRule => '每個城市與難度本週首次挑戰免費，再次挑戰需要重試券';
 
   @override
   String get cityLoadFailed => '無法載入第一名紀錄';
@@ -1166,8 +1159,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String cityResultChampion(String city) {
-    return '本月$city第一名！';
+    return '本週$city第一名！';
   }
+
+  @override
+  String get cityPrevChamp => '上一位第一名';
 
   @override
   String cityResultNotChampion(String nick, String time) {

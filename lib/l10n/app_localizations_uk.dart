@@ -481,7 +481,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get worldTitle => 'Світовий виклик';
 
   @override
-  String get worldCardSub => 'Оберіть місто і станьте першим цього місяця';
+  String get worldCardSub => 'Оберіть місто і станьте першим цього тижня';
 
   @override
   String worldChampCount(int count) {
@@ -494,11 +494,6 @@ class AppLocalizationsUk extends AppLocalizations {
       one: '1-ше місце в $count місті',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return 'Виклик: $month';
   }
 
   @override
@@ -524,7 +519,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get cityRule =>
-      'У кожному місті й на кожному рівні перша спроба за місяць безкоштовна. Для повторної потрібен квиток.';
+      'У кожному місті й на кожному рівні перша спроба за тиждень безкоштовна. Для повторної потрібен квиток.';
 
   @override
   String get cityLoadFailed => 'Не вдалося завантажити рекорди';
@@ -617,8 +612,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String cityResultChampion(String city) {
-    return 'Перше місце в місті $city цього місяця!';
+    return 'Перше місце в місті $city цього тижня!';
   }
+
+  @override
+  String get cityPrevChamp => 'Попередній лідер';
 
   @override
   String cityResultNotChampion(String nick, String time) {

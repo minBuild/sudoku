@@ -60,40 +60,69 @@ void main() {
       expect(rules, contains('e.nick.size() <= ${CityPolicy.maxNick}'));
     });
 
+    test('주 번호 식이 cityWeekKey 와 같다 (월요일 00:00 UTC 경계)', () {
+      expect(
+        rules,
+        contains(
+          'string(int(math.floor((t.toMillis() + $cityWeekOffsetMs) / $cityWeekMs)))',
+        ),
+      );
+      expect(rules, contains('e.wk == weekOf(request.time)'));
+    });
+
+    test('매주 초기화: 지난주 1등은 바꾸고, 이번 주 1등은 더 빠를 때만', () {
+      expect(
+        rules,
+        contains("resource.data[d].get('wk', '') != weekOf(request.time)"),
+      );
+      expect(
+        rules,
+        contains('request.resource.data[d].ms < resource.data[d].ms'),
+      );
+      expect(
+        rules,
+        contains("e.keys().hasOnly(['ms', 'nick', 'uid', 'att', 'at', 'wk'])"),
+      );
+      // 시작 기록은 기록의 주(wk)로 찾는다 = 이번 주 시작 기록만 인정.
+      expect(
+        rules,
+        contains(
+          "a/\$(e.wk + '_' + doc + '_' + d + '_' + string(e.att))).data.at",
+        ),
+      );
+    });
+
     test('시작 기록은 본인만 만들고, 읽기·수정·삭제 금지. 1등은 삭제 금지', () {
       expect(rules, contains('match /cityStarts/{uid}/a/{attemptId}'));
       expect(rules, contains('allow read, update, delete: if false;'));
       expect(
         rules,
-        contains("attemptId.split('_')[0] == monthOf(request.time)"),
+        contains("attemptId.split('_')[0] == weekOf(request.time)"),
       );
       expect(rules, contains('request.resource.data.at == request.time'));
       expect(rules, contains('match /cityChamps/{doc}'));
       expect(rules, contains('e.uid == request.auth.uid'));
-      expect(
-        rules,
-        contains('request.resource.data[d].ms < resource.data[d].ms'),
-      );
       expect(RegExp(r'allow delete: if false;').allMatches(rules).length, 2);
     });
 
     test('규칙의 문서 ID 정규식이 앱이 만드는 ID 를 받는다', () {
       final champ = ruleRe('doc');
       final attempt = ruleRe('attemptId');
-      const b = CityBoard('2026-12', 'seoul-kr', Difficulty.hard);
+      const b = CityBoard('2971', 'seoul-kr', Difficulty.hard);
       expect(champ.hasMatch(b.champDoc), isTrue);
       expect(attempt.hasMatch(b.attemptId(0)), isTrue);
       expect(attempt.hasMatch(b.attemptId(999)), isTrue);
       for (final bad in [
-        '2026-13_seoul-kr_g1',
-        '2026-12_Seoul_g1',
-        '2026-12_seoul-kr',
-        '2026-12_seoul-kr_g1/x',
+        '2026-12_seoul-kr_g1',
+        'Seoul_g1',
+        'seoul-kr',
+        'seoul-kr_g1/x',
       ]) {
         expect(champ.hasMatch(bad), isFalse, reason: bad);
       }
-      expect(attempt.hasMatch('${b.champDoc}_expert_0'), isFalse);
-      expect(attempt.hasMatch('${b.champDoc}_hard_1000'), isFalse);
+      expect(attempt.hasMatch('2971_${b.champDoc}_expert_0'), isFalse);
+      expect(attempt.hasMatch('2971_${b.champDoc}_hard_1000'), isFalse);
+      expect(attempt.hasMatch('2026-12_${b.champDoc}_hard_0'), isFalse);
 
       final world = WorldData.parse(
         File('assets/world/cities.json').readAsStringSync(),
@@ -101,7 +130,7 @@ void main() {
       );
       for (final c in world.cities) {
         for (final d in cityDifficulties) {
-          final cb = CityBoard('2026-12', c.id, d);
+          final cb = CityBoard('2971', c.id, d);
           expect(champ.hasMatch(cb.champDoc), isTrue, reason: cb.champDoc);
           expect(attempt.hasMatch(cb.attemptId(0)), isTrue, reason: c.id);
           expect(CityBoard.parse(cb.id), cb, reason: cb.id);

@@ -110,7 +110,7 @@ void main() {
 
   group('도시 도전', () {
     Map<String, dynamic> cityJson() => validJson()
-      ..['cb'] = const CityBoard('2026-12', 'seoul-kr', Difficulty.hard).id
+      ..['cb'] = const CityBoard('2971', 'seoul-kr', Difficulty.hard).id
       ..['ca'] = 3
       ..['cs'] = DateTime.utc(2026, 12, 10, 3).millisecondsSinceEpoch;
 
@@ -134,13 +134,14 @@ void main() {
     test('형식이 틀리거나 난이도가 다르면 null', () {
       expect(SavedGame.tryFromJson(cityJson()..['cb'] = 'seoul'), isNull);
       expect(
+        SavedGame.tryFromJson(cityJson()..['cb'] = '2026-12_seoul-kr_hard_g1'),
+        isNull,
+        reason: '예전 달 키',
+      );
+      expect(
         SavedGame.tryFromJson(
           cityJson()
-            ..['cb'] = const CityBoard(
-              '2026-12',
-              'seoul-kr',
-              Difficulty.easy,
-            ).id,
+            ..['cb'] = const CityBoard('2971', 'seoul-kr', Difficulty.easy).id,
         ),
         isNull,
       );

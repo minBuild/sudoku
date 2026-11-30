@@ -450,7 +450,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get worldTitle => 'ワールドチャレンジ';
 
   @override
-  String get worldCardSub => '都市を選んで今月の1位を目指そう';
+  String get worldCardSub => '都市を選んで今週の1位を目指そう';
 
   @override
   String worldChampCount(int count) {
@@ -460,11 +460,6 @@ class AppLocalizationsJa extends AppLocalizations {
       other: '$count都市で1位',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return '$monthのチャレンジ';
   }
 
   @override
@@ -489,7 +484,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get worldLoadFailed => '地図を読み込めませんでした';
 
   @override
-  String get cityRule => '都市・難易度ごとに今月の最初の挑戦は無料です。再挑戦には再挑戦チケットが必要です';
+  String get cityRule => '都市・難易度ごとに今週の最初の挑戦は無料です。再挑戦には再挑戦チケットが必要です';
 
   @override
   String get cityLoadFailed => '1位の記録を読み込めませんでした';
@@ -573,8 +568,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String cityResultChampion(String city) {
-    return '$cityで今月1位！';
+    return '$cityで今週1位！';
   }
+
+  @override
+  String get cityPrevChamp => '前回の1位';
 
   @override
   String cityResultNotChampion(String nick, String time) {

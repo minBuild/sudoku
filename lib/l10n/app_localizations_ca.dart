@@ -470,7 +470,8 @@ class AppLocalizationsCa extends AppLocalizations {
   String get worldTitle => 'Repte mundial';
 
   @override
-  String get worldCardSub => 'Tria una ciutat i lluita pel número 1 del mes';
+  String get worldCardSub =>
+      'Tria una ciutat i lluita pel número 1 de la setmana';
 
   @override
   String worldChampCount(int count) {
@@ -481,11 +482,6 @@ class AppLocalizationsCa extends AppLocalizations {
       one: 'Número 1 a $count ciutat',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return 'Repte · $month';
   }
 
   @override
@@ -511,7 +507,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get cityRule =>
-      'A cada ciutat i dificultat, el primer intent del mes és gratuït. Per tornar-hi cal un tiquet.';
+      'A cada ciutat i dificultat, el primer intent de la setmana és gratuït. Per tornar-hi cal un tiquet.';
 
   @override
   String get cityLoadFailed => 'No s\'han pogut carregar els rècords';
@@ -600,8 +596,11 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String cityResultChampion(String city) {
-    return 'Número 1 a $city aquest mes!';
+    return 'Número 1 a $city aquesta setmana!';
   }
+
+  @override
+  String get cityPrevChamp => 'Número 1 anterior';
 
   @override
   String cityResultNotChampion(String nick, String time) {

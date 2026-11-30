@@ -30,23 +30,27 @@
 - 8번은 `ms`=86400001(> 24시간)로도 한 번 더 확인하면 좋습니다(선택).
 - 결과가 기대와 다르면 규칙을 게시하지 말고 원인을 README §Firebase에 기록합니다.
 
-## 도시 도전 케이스 (2026-11-30 추가)
+## 도시 도전 케이스 (2026-11-30 추가, 같은 날 주간 초기화로 변경)
 
-준비: 인증 `uidA`. 시작 기록 `cityStarts/uidA/a/2026-12_seoul-kr_g1_hard_0` 을 콘솔에서 만듭니다(`at`=지금 timestamp, `exp`=timestamp). 기본 1등 값은 `{ms: 180000(int), nick: "Alpha", uid: "uidA", att: 0(int), at: 요청 시각}` 이고 문서는 `cityChamps/2026-12_seoul-kr_g1`, 필드 `hard` 입니다. 달(`2026-12`)은 실행하는 달로 바꿉니다(시작 기록 규칙이 지금 달만 받음). `at == request.time` 때문에 allow 케이스가 Playground에서 `deny` 로 나오면 그 사실을 적고 실기기 확인(체크리스트 H15)으로 대신합니다.
+준비: 인증 `uidA`. `<이번 주>`는 주 번호 `floor((지금 ms + 259200000) / 604800000)`이고 2026-11-30(월)~12-06 주는 `2970`, `<지난주>`는 1을 뺀 값입니다. 시작 기록 `cityStarts/uidA/a/<이번 주>_seoul-kr_g1_hard_0` 을 콘솔에서 만듭니다(`at`=지금 timestamp, `exp`=timestamp). 1등 문서는 도시마다 하나인 `cityChamps/seoul-kr_g1`, 필드 `hard`이고 기본 1등 값은 `{ms: 180000(int), nick: "Alpha", uid: "uidA", att: 0(int), at: 요청 시각, wk: "<이번 주>"}` 입니다. `at == request.time` 때문에 allow 케이스가 Playground에서 `deny` 로 나오면 그 사실을 적고 실기기 확인(체크리스트 H15)으로 대신합니다.
+
+- **2026-11-30 Playground 확인**: C1 경로로 `weekOf(request.time)` 값을 펼쳐 보니 처음 게시본은 `"2970.0"`(`math.floor`가 실수)이라 `int()`로 고쳐 다시 게시했고, 고친 뒤 `"2970"`이 나오며 평가가 주 비교를 지나 `keys()`까지 진행함을 확인했습니다(전체 결과는 `at == request.time` 때문에 deny).
 
 | # | 케이스 | 경로 | 인증 | 데이터 | 기대 | 결과 | 실행일 |
 |---|---|---|---|---|---|---|---|
-| C1 | 시작 기록 만들기 | `create` `cityStarts/uidA/a/<이번 달>_seoul-kr_g1_hard_1` | uidA | `{at: 요청 시각, exp: timestamp}` | allow | 미실행 | |
-| C2 | 다른 사람 시작 기록 | `create` `cityStarts/uidB/a/<이번 달>_seoul-kr_g1_hard_1` | uidA | 같음 | deny | 미실행 | |
-| C3 | 지난달 시작 기록 | `create` `cityStarts/uidA/a/<지난달>_seoul-kr_g1_hard_1` | uidA | 같음 | deny | 미실행 | |
+| C1 | 시작 기록 만들기 | `create` `cityStarts/uidA/a/<이번 주>_seoul-kr_g1_hard_1` | uidA | `{at: 요청 시각, exp: timestamp}` | allow | 주 비교 통과 확인(전체는 `at` 때문에 deny) | 2026-11-30 |
+| C2 | 다른 사람 시작 기록 | `create` `cityStarts/uidB/a/<이번 주>_seoul-kr_g1_hard_1` | uidA | 같음 | deny | 미실행 | |
+| C3 | 지난주 시작 기록 | `create` `cityStarts/uidA/a/<지난주>_seoul-kr_g1_hard_1` | uidA | 같음 | deny | 미실행 | |
 | C4 | 시작 기록 읽기·수정·삭제 | `get`/`update`/`delete` `cityStarts/uidA/a/...hard_0` | uidA | - | deny | 미실행 | |
-| C5 | 1등 처음 만들기 (시작 3분 뒤) | `create` `cityChamps/<이번 달>_seoul-kr_g1` | uidA | `{hard: 기본값}` | allow | 미실행 | |
+| C5 | 1등 처음 만들기 (시작 3분 뒤) | `create` `cityChamps/seoul-kr_g1` | uidA | `{hard: 기본값}` | allow | 미실행 | |
 | C6 | 하한보다 빠른 기록 | `create` 같은 경로 | uidA | `hard.ms`=59999 (< 60000) | deny | 미실행 | |
 | C7 | 시작 기록 없는 시도 번호 | `create` 같은 경로 | uidA | `hard.att`=7 | deny | 미실행 | |
 | C8 | 시작부터 잰 시간보다 30초 넘게 짧은 기록 (시작 10분 뒤 ms=120000) | `create` 같은 경로 | uidA | `hard.ms`=120000 | deny | 미실행 | |
-| C9 | 더 느린 기록으로 1등 덮어쓰기 | `update` (기존 hard.ms=180000) | uidA | `hard.ms`=200000 | deny | 미실행 | |
+| C9 | 이번 주 1등을 더 느린 기록으로 덮어쓰기 | `update` (기존 hard.ms=180000, hard.wk=`<이번 주>`) | uidA | `hard.ms`=200000 | deny | 미실행 | |
 | C10 | 남의 1등 닉네임 바꾸기 | `update` (기존 hard.uid=uidB) | uidA | `hard.nick`="X" 만 바뀜 | deny | 미실행 | |
 | C11 | 두 난이도를 한 번에 바꾸기 | `update` | uidA | `easy`·`hard` 동시 | deny | 미실행 | |
-| C12 | 1등 삭제 | `delete` `cityChamps/<이번 달>_seoul-kr_g1` | uidA | - | deny | 미실행 | |
+| C12 | 1등 삭제 | `delete` `cityChamps/seoul-kr_g1` | uidA | - | deny | 미실행 | |
+| C13 | 지난주 1등을 더 느린 기록으로 바꾸기 (매주 초기화) | `update` (기존 hard.ms=61000, hard.wk=`<지난주>`, hard.uid=uidB) | uidA | `hard` = 기본값(ms 180000, wk `<이번 주>`) | allow | 미실행 | |
+| C14 | 지난주 표시로 기록 쓰기 | `create` `cityChamps/seoul-kr_g1` | uidA | 기본값에서 `hard.wk`=`<지난주>` | deny | 미실행 | |
 
-- allow 2개(C1·C5), deny 10개.
+- allow 3개(C1·C5·C13), deny 11개.

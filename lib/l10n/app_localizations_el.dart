@@ -470,7 +470,8 @@ class AppLocalizationsEl extends AppLocalizations {
   String get worldTitle => 'Παγκόσμια πρόκληση';
 
   @override
-  String get worldCardSub => 'Διάλεξε πόλη και κυνήγησε την 1η θέση του μήνα';
+  String get worldCardSub =>
+      'Διάλεξε πόλη και κυνήγησε την 1η θέση της εβδομάδας';
 
   @override
   String worldChampCount(int count) {
@@ -481,11 +482,6 @@ class AppLocalizationsEl extends AppLocalizations {
       one: '1η θέση σε $count πόλη',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return 'Πρόκληση · $month';
   }
 
   @override
@@ -511,7 +507,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get cityRule =>
-      'Σε κάθε πόλη και δυσκολία η πρώτη προσπάθεια του μήνα είναι δωρεάν. Για νέα προσπάθεια χρειάζεσαι εισιτήριο.';
+      'Σε κάθε πόλη και δυσκολία η πρώτη προσπάθεια της εβδομάδας είναι δωρεάν. Για νέα προσπάθεια χρειάζεσαι εισιτήριο.';
 
   @override
   String get cityLoadFailed => 'Δεν ήταν δυνατή η φόρτωση των ρεκόρ';
@@ -601,8 +597,11 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String cityResultChampion(String city) {
-    return '1η θέση στην πόλη $city αυτόν τον μήνα!';
+    return '1η θέση στην πόλη $city αυτή την εβδομάδα!';
   }
+
+  @override
+  String get cityPrevChamp => 'Προηγούμενη 1η θέση';
 
   @override
   String cityResultNotChampion(String nick, String time) {

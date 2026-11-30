@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 import '../app_deps.dart';
 import '../firebase_options.dart';
 import '../l10n/l10n.dart';
-import '../services/city/city_board.dart';
 import '../services/city/city_service.dart';
 import '../services/world/map_art.dart';
 import '../services/world/world_data.dart';
@@ -73,7 +72,7 @@ class _WorldScreenState extends State<WorldScreen> {
 
   /// 아직 도전하지 않은 도시 중 하나로 날아가 시트를 연다 (다 했으면 아무 도시).
   Future<void> _randomCity(WorldData d) async {
-    final played = widget.service.store.playedCities(widget.service.month);
+    final played = widget.service.store.playedCities(widget.service.week);
     final fresh = d.cities.where((c) => !played.contains(c.id)).toList();
     final pool = fresh.isEmpty ? d.cities : fresh;
     final c = pool[_random.nextInt(pool.length)];
@@ -128,12 +127,9 @@ class _WorldScreenState extends State<WorldScreen> {
                       valueListenable: widget.service.store.changes,
                       builder: (context, _, _) {
                         final s = widget.service;
-                        final month = s.month;
-                        final champ = {
-                          for (final id in s.store.mineIn(month))
-                            ?CityBoard.parse(id)?.cityId,
-                        };
-                        final played = s.store.playedCities(month);
+                        // 내가 1등(지난 1등 포함)인 도시는 왕관, 이번 주에 도전한 도시는 깃발.
+                        final champ = s.store.mineCities;
+                        final played = s.store.playedCities(s.week);
                         return WorldMap(
                           data: data,
                           lang: lang,
@@ -229,7 +225,7 @@ class _InfoCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(cityMonthLine(context, service), style: text.titleMedium),
+          Text(cityWeekLine(context, service), style: text.titleMedium),
           const SizedBox(height: 2),
           Text(l10n.worldMapHint, style: text.bodySmall),
           const SizedBox(height: 6),

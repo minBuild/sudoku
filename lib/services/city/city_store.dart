@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../models/difficulty.dart';
 import 'city_board.dart';
 
 /// 보드 1개의 내 상태.
@@ -60,13 +61,15 @@ class CityBoardState {
   }
 }
 
-/// 도시 도전 로컬 상태: 보드별 시도·결과, 내가 1등인 보드. 이번 달과 지난달만 보관한다.
+/// 도시 도전 로컬 상태: 보드별 시도·결과(이번 주와 지난주만 보관), 내가 1등인 도시·난이도.
 class CityStore {
   CityStore(this._prefs, {DateTime Function()? now})
     : _now = now ?? DateTime.now;
 
   static const _boardsKey = 'city_boards_v1';
-  static const _mineKey = 'city_mine_v1';
+
+  /// v2: 주와 상관없는 `도시_난이도` (v1 은 달별 보드 ID 였다).
+  static const _mineKey = 'city_mine_v2';
 
   final SharedPreferences _prefs;
   final DateTime Function() _now;
@@ -104,39 +107,53 @@ class CityStore {
     changes.value++;
   }
 
-  /// 그 달에 무료 도전을 쓴(도전한) 도시 ID.
-  Set<String> playedCities(String month) => {
+  /// 그 주에 무료 도전을 쓴(도전한) 도시 ID.
+  Set<String> playedCities(String week) => {
     for (final e in _boards().entries)
       if (CityBoard.parse(e.key) case final b?
-          when b.month == month && CityBoardState.fromJson(e.value).used)
+          when b.week == week && CityBoardState.fromJson(e.value).used)
         b.cityId,
   };
 
-  // -------------------- 내가 1등인 보드 --------------------
+  // -------------------- 내가 1등인 도시·난이도 --------------------
+  // 서버의 1등은 새 기록이 나올 때까지 남으므로(지난 1등) 주와 상관없이 둔다.
+  // 1등 조회·제출 결과로 맞춘다.
+
+  static String mineId(String cityId, Difficulty d) => '${cityId}_${d.name}';
+
+  static (String, Difficulty)? _parseMine(String id) {
+    final i = id.lastIndexOf('_');
+    if (i <= 0) return null;
+    final d = Difficulty.values.asNameMap()[id.substring(i + 1)];
+    return d == null ? null : (id.substring(0, i), d);
+  }
 
   Set<String> get mine => _readList(_mineKey).toSet();
 
-  bool isMine(String boardId) => mine.contains(boardId);
+  bool isMine(String cityId, Difficulty d) => mine.contains(mineId(cityId, d));
 
-  /// 그 달에 내가 1등인 보드 ID.
-  Iterable<String> mineIn(String month) =>
-      mine.where((id) => CityBoard.parse(id)?.month == month);
+  /// 내가 1등인 (도시, 난이도).
+  Iterable<(String, Difficulty)> get mineEntries =>
+      mine.map(_parseMine).nonNulls;
 
-  Future<void> setMine(String boardId, bool isMine) async {
+  /// 난이도 하나라도 내가 1등인 도시 ID.
+  Set<String> get mineCities => {for (final (c, _) in mineEntries) c};
+
+  Future<void> setMine(String cityId, Difficulty d, bool isMine) async {
     final s = mine;
-    final changed = isMine ? s.add(boardId) : s.remove(boardId);
+    final id = mineId(cityId, d);
+    final changed = isMine ? s.add(id) : s.remove(id);
     if (!changed) return;
-    s.removeWhere((id) => !_keep(CityBoard.parse(id)?.month));
     await _safe(_prefs.setString(_mineKey, jsonEncode(s.toList())));
     changes.value++;
   }
 
   // -------------------- 내부 --------------------
 
-  bool _keep(String? month) {
-    if (month == null) return false;
-    final now = monthKey(_now());
-    return month == now || month == previousMonthKey(now);
+  bool _keep(String? week) {
+    if (week == null) return false;
+    final now = cityWeekKey(_now());
+    return week == now || week == previousCityWeekKey(now);
   }
 
   /// 이 키는 이 클래스만 쓰므로 읽은 값을 기억해 둔다 (지도가 자주 읽는다).
@@ -157,7 +174,7 @@ class CityStore {
 
   Future<void> _put(String boardId, CityBoardState s) {
     final m = Map.of(_boards())..[boardId] = s.toJson();
-    m.removeWhere((id, _) => !_keep(CityBoard.parse(id)?.month));
+    m.removeWhere((id, _) => !_keep(CityBoard.parse(id)?.week));
     _boardsCache = m;
     return _safe(_prefs.setString(_boardsKey, jsonEncode(m)));
   }

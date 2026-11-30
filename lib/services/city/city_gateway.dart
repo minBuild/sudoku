@@ -4,19 +4,31 @@ import '../../models/difficulty.dart';
 import '../weekly/leaderboard_gateway.dart';
 import 'city_board.dart';
 
-/// 도시·난이도의 이번 달 1등.
+/// 도시·난이도의 가장 최근 1등. 매주 초기화하지만, 이번 주 기록이 나오기 전까지는
+/// 지난 1등([week] 이 이번 주가 아님)을 그대로 보여 준다.
 @immutable
 class ChampEntry {
-  const ChampEntry({required this.uid, required this.ms, required this.nick});
+  const ChampEntry({
+    required this.uid,
+    required this.ms,
+    required this.nick,
+    required this.week,
+  });
 
   final String uid;
   final int ms;
 
   /// 서버 값. '' 이면 화면에는 "익명".
   final String nick;
+
+  /// 기록을 세운 주 ([cityWeekKey]). 서버 필드 `wk`.
+  final String week;
+
+  /// [currentWeek] 이전에 세운 기록이다 (화면에 "지난 1등").
+  bool isPrevious(String currentWeek) => week != currentWeek;
 }
 
-/// 도시 1개의 이번 달 1등들 (난이도 → 1등). 1등이 없는 난이도는 빠진다.
+/// 도시 1개의 1등들 (난이도 → 가장 최근 1등). 1등이 한 번도 없었던 난이도는 빠진다.
 typedef Champions = Map<Difficulty, ChampEntry>;
 
 sealed class ClaimResult {
@@ -28,7 +40,7 @@ final class Claimed extends ClaimResult {
   const Claimed();
 }
 
-/// 이미 더 빠르거나 같은 1등이 있다.
+/// 이번 주에 이미 더 빠르거나 같은 1등이 있다.
 final class NotFaster extends ClaimResult {
   const NotFaster(this.champion);
   final ChampEntry champion;
@@ -56,7 +68,7 @@ abstract interface class CityGateway {
     required DateTime expireAt,
   });
 
-  /// 더 빠를 때만 1등을 바꾼다 (트랜잭션).
+  /// [CityPolicy.replaces] 일 때만 1등을 바꾼다 (트랜잭션). [week] 는 이번 주 키.
   Future<LbResult<ClaimResult>> claim(
     String champDoc,
     Difficulty d, {
@@ -64,6 +76,7 @@ abstract interface class CityGateway {
     required int ms,
     required String nick,
     required int attempt,
+    required String week,
   });
 
   /// 내가 1등인 기록의 닉네임만 바꾼다.
@@ -120,7 +133,12 @@ class LocalCityGateway implements CityGateway {
   }) async {
     beginCalls++;
     final key = '$uid/$attemptId';
-    if (offline || starts.containsKey(key)) return const LbFail();
+    // 규칙: 시작 기록은 이번 주 것만 만들 수 있다.
+    if (offline ||
+        starts.containsKey(key) ||
+        attemptId.split('_').first != cityWeekKey(_now())) {
+      return const LbFail();
+    }
     starts[key] = _now();
     return const LbOk(null);
   }
@@ -133,11 +151,13 @@ class LocalCityGateway implements CityGateway {
     required int ms,
     required String nick,
     required int attempt,
+    required String week,
   }) async {
     claimCalls++;
     if (offline) return const LbFail();
-    final start = starts['$uid/${champDoc}_${d.name}_$attempt'];
+    final start = starts['$uid/${week}_${champDoc}_${d.name}_$attempt'];
     if (start == null ||
+        week != cityWeekKey(_now()) ||
         !CityPolicy.validMs(d, ms) ||
         nick.length > CityPolicy.maxNick ||
         !CityPolicy.elapsedOk(
@@ -147,10 +167,15 @@ class LocalCityGateway implements CityGateway {
       return const LbOk(ClaimRejected());
     }
     final cur = docs[champDoc]?[d];
-    if (!CityPolicy.beats(championMs: cur?.ms, ms: ms)) {
+    if (!CityPolicy.replaces(
+      championMs: cur?.ms,
+      championWeek: cur?.week,
+      week: week,
+      ms: ms,
+    )) {
       return LbOk(NotFaster(cur!));
     }
-    seed(champDoc, d, ChampEntry(uid: uid, ms: ms, nick: nick));
+    seed(champDoc, d, ChampEntry(uid: uid, ms: ms, nick: nick, week: week));
     return const LbOk(Claimed());
   }
 
@@ -164,7 +189,11 @@ class LocalCityGateway implements CityGateway {
     updateNickCalls++;
     final cur = docs[champDoc]?[d];
     if (offline || cur == null || cur.uid != uid) return const LbFail();
-    seed(champDoc, d, ChampEntry(uid: uid, ms: cur.ms, nick: nick));
+    seed(
+      champDoc,
+      d,
+      ChampEntry(uid: uid, ms: cur.ms, nick: nick, week: cur.week),
+    );
     return const LbOk(null);
   }
 }

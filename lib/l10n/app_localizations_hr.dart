@@ -477,7 +477,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get worldCardSub =>
-      'Odaberite grad i borite se za 1. mjesto ovog mjeseca';
+      'Odaberite grad i borite se za 1. mjesto ovog tjedna';
 
   @override
   String worldChampCount(int count) {
@@ -489,11 +489,6 @@ class AppLocalizationsHr extends AppLocalizations {
       one: '1. mjesto u $count gradu',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return 'Izazov: $month';
   }
 
   @override
@@ -519,7 +514,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get cityRule =>
-      'Za svaki grad i težinu prvi pokušaj u mjesecu je besplatan. Za novi pokušaj treba ulaznica.';
+      'Za svaki grad i težinu prvi pokušaj u tjednu je besplatan. Za novi pokušaj treba ulaznica.';
 
   @override
   String get cityLoadFailed => 'Rekordi se nisu mogli učitati';
@@ -611,8 +606,11 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String cityResultChampion(String city) {
-    return '1. mjesto u gradu $city ovog mjeseca!';
+    return '1. mjesto u gradu $city ovog tjedna!';
   }
+
+  @override
+  String get cityPrevChamp => 'Prethodno 1. mjesto';
 
   @override
   String cityResultNotChampion(String nick, String time) {

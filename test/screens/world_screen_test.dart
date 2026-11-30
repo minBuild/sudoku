@@ -10,6 +10,7 @@ import 'package:sudoku/controllers/sudoku_controller.dart';
 import 'package:sudoku/models/difficulty.dart';
 import 'package:sudoku/screens/game_screen.dart';
 import 'package:sudoku/screens/world_screen.dart';
+import 'package:sudoku/services/city/city_board.dart';
 import 'package:sudoku/services/city/city_gateway.dart';
 import 'package:sudoku/services/city/city_service.dart';
 import 'package:sudoku/services/city/city_store.dart';
@@ -151,12 +152,12 @@ void main() {
     gw.seed(
       easy.champDoc,
       Difficulty.hard,
-      const ChampEntry(uid: 'other', ms: 201234, nick: 'Kim'),
+      ChampEntry(uid: 'other', ms: 201234, nick: 'Kim', week: svc.week),
     );
     gw.seed(
       easy.champDoc,
       Difficulty.hell,
-      const ChampEntry(uid: 'me', ms: 501234, nick: ''),
+      ChampEntry(uid: 'me', ms: 501234, nick: '', week: svc.week),
     );
     await openSeoul(tester);
     expect(find.text('Kim'), findsOneWidget);
@@ -164,6 +165,28 @@ void main() {
     expect(find.text(l10nEn.anonymous), findsOneWidget);
     expect(find.text(l10nEn.weeklyYouAreFirst), findsOneWidget);
     expect(find.text(l10nEn.nicknameSet), findsOneWidget);
+    expect(find.text(l10nEn.cityPrevChamp), findsNothing);
+  });
+
+  testWidgets('이번 주 기록이 없으면 지난 1등을 "지난 1등"으로 보여 주고, 도전하면 바뀐다', (tester) async {
+    await open(tester);
+    final easy = svc.board('seoul-kr', Difficulty.easy);
+    gw.seed(
+      easy.champDoc,
+      Difficulty.easy,
+      ChampEntry(
+        uid: 'other',
+        ms: 31234,
+        nick: 'Lee',
+        week: previousCityWeekKey(svc.week),
+      ),
+    );
+    await openSeoul(tester);
+    expect(find.text('Lee'), findsOneWidget);
+    expect(find.text('00:31.2'), findsOneWidget);
+    expect(find.text(l10nEn.cityPrevChamp), findsOneWidget);
+    expect(find.text(l10nEn.weeklyNoLeader), findsNWidgets(3));
+    expect(find.text(l10nEn.cityChallenge), findsNWidgets(4), reason: '무료 도전');
   });
 
   testWidgets('도전: 안내 → 서버 시작 → 힌트 없는 게임, 나가면 확인 후 지도로', (tester) async {

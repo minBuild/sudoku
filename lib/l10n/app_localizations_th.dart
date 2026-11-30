@@ -457,7 +457,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get worldTitle => 'ท้าทายทั่วโลก';
 
   @override
-  String get worldCardSub => 'เลือกเมืองแล้วชิงอันดับ 1 ประจำเดือน';
+  String get worldCardSub => 'เลือกเมืองแล้วชิงอันดับ 1 ประจำสัปดาห์';
 
   @override
   String worldChampCount(int count) {
@@ -467,11 +467,6 @@ class AppLocalizationsTh extends AppLocalizations {
       other: 'อันดับ 1 ใน $count เมือง',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return 'ท้าทายเดือน$month';
   }
 
   @override
@@ -497,7 +492,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get cityRule =>
-      'แต่ละเมืองและระดับความยาก ครั้งแรกของเดือนเล่นฟรี เล่นซ้ำต้องใช้ตั๋ว';
+      'แต่ละเมืองและระดับความยาก ครั้งแรกของสัปดาห์เล่นฟรี เล่นซ้ำต้องใช้ตั๋ว';
 
   @override
   String get cityLoadFailed => 'โหลดสถิติอันดับ 1 ไม่ได้';
@@ -583,8 +578,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String cityResultChampion(String city) {
-    return 'อันดับ 1 ของ $city เดือนนี้!';
+    return 'อันดับ 1 ของ $city สัปดาห์นี้!';
   }
+
+  @override
+  String get cityPrevChamp => 'อันดับ 1 ครั้งก่อน';
 
   @override
   String cityResultNotChampion(String nick, String time) {

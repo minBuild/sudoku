@@ -261,7 +261,7 @@ void main() {
         Difficulty.hard,
         instantCheck: true,
         challenge: CityChallenge(
-          board: const CityBoard('2026-12', 'seoul-kr', Difficulty.hard),
+          board: const CityBoard('2971', 'seoul-kr', Difficulty.hard),
           attempt: 0,
           startedAt: DateTime.now(),
         ),

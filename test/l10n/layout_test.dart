@@ -269,15 +269,21 @@ Future<void> _checkCityUi(
   // 긴 이름: 도시·나라 이름이 긴 편이고 1등 닉네임은 12자.
   final city = _world.city('rio-de-janeiro-br')!;
   CityBoard b(Difficulty d) => svc.board(city.id, d);
+  // 쉬움은 지난 1등(라벨이 붙어 가장 긴 줄), 어려움은 이번 주 내 기록.
   gw.seed(
     b(Difficulty.easy).champDoc,
     Difficulty.easy,
-    const ChampEntry(uid: 'other', ms: 3599999, nick: 'Mmmmmmmmmmmm'),
+    ChampEntry(
+      uid: 'other',
+      ms: 3599999,
+      nick: 'Mmmmmmmmmmmm',
+      week: previousCityWeekKey(svc.week),
+    ),
   );
   gw.seed(
     b(Difficulty.easy).champDoc,
     Difficulty.hard,
-    const ChampEntry(uid: 'me', ms: 61234, nick: ''),
+    ChampEntry(uid: 'me', ms: 61234, nick: '', week: svc.week),
   );
   await svc.store.markStarted(b(Difficulty.normal).id);
   await svc.store.markSolved(b(Difficulty.normal).id, 754321);
@@ -335,7 +341,7 @@ Future<void> _checkCityUi(
       cityName: name,
       cityState: ValueNotifier(
         const CityNotChampion(
-          ChampEntry(uid: 'x', ms: 3599999, nick: 'Mmmmmmmmmmmm'),
+          ChampEntry(uid: 'x', ms: 3599999, nick: 'Mmmmmmmmmmmm', week: '2971'),
         ),
       ),
       onSetNickname: (_) async {},

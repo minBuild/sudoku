@@ -18,14 +18,14 @@ final class CitySending extends CitySubmitState {
   const CitySending();
 }
 
-/// 이 도시·난이도의 이번 달 1등이 됐다.
+/// 이 도시·난이도의 이번 주 1등이 됐다.
 final class CityChampion extends CitySubmitState {
   const CityChampion(this.ms, {required this.needsNick});
   final int ms;
   final bool needsNick;
 }
 
-/// 1등이 더 빠르다.
+/// 이번 주 1등이 더 빠르다.
 final class CityNotChampion extends CitySubmitState {
   const CityNotChampion(this.champion);
   final ChampEntry champion;
@@ -72,10 +72,10 @@ class CityService {
 
   DateTime get now => _now();
 
-  /// 이번 달 키 (UTC).
-  String get month => monthKey(_now());
+  /// 이번 주 키 ([cityWeekKey]). 월요일 00:00 UTC 에 바뀐다.
+  String get week => cityWeekKey(_now());
 
-  CityBoard board(String cityId, Difficulty d) => CityBoard(month, cityId, d);
+  CityBoard board(String cityId, Difficulty d) => CityBoard(week, cityId, d);
 
   /// 무료 첫 도전을 이미 썼으면 재도전권이 필요하다.
   bool needsTicket(CityBoard b) => store.stateOf(b.id).used;
@@ -86,16 +86,16 @@ class CityService {
     return null;
   }
 
-  /// 캐시에 있는 이번 달 1등 (없으면 null). 화면이 먼저 그릴 때 쓴다.
+  /// 캐시에 있는 1등 (없으면 null). 화면이 먼저 그릴 때 쓴다.
   Champions? cachedChampions(String cityId) =>
-      _champs[board(cityId, Difficulty.easy).champDoc]?.$2;
+      _champs[CityBoard.champDocOf(cityId)]?.$2;
 
-  /// 그 도시의 이번 달 1등들. [champsTtl] 동안은 다시 읽지 않는다.
+  /// 그 도시의 가장 최근 1등들 (이번 주 기록이 없으면 지난 1등). [champsTtl] 동안은 다시 읽지 않는다.
   Future<LbResult<Champions>> champions(
     String cityId, {
     bool force = false,
   }) async {
-    final doc = board(cityId, Difficulty.easy).champDoc;
+    final doc = CityBoard.champDocOf(cityId);
     final hit = _champs[doc];
     final at = hit?.$1;
     if (!force &&
@@ -111,12 +111,11 @@ class CityService {
   }
 
   void _remember(String cityId, Champions c) {
-    final doc = board(cityId, Difficulty.easy).champDoc;
-    _champs[doc] = (_now(), c);
+    _champs[CityBoard.champDocOf(cityId)] = (_now(), c);
     final me = _uid;
     if (me == null) return;
     for (final d in cityDifficulties) {
-      unawaited(store.setMine(board(cityId, d).id, c[d]?.uid == me));
+      unawaited(store.setMine(cityId, d, c[d]?.uid == me));
     }
   }
 
@@ -134,7 +133,7 @@ class CityService {
     final r = await _gw.begin(
       uid,
       b.attemptId(att),
-      expireAt: monthEndUtc(b.month).add(const Duration(days: 7)),
+      expireAt: cityWeekEndUtc(b.week).add(const Duration(days: 7)),
     );
     if (r is! LbOk) return null;
     if (retry && !await tickets.consume()) return null;
@@ -174,15 +173,19 @@ class CityService {
               ms: ms,
               nick: _nick() ?? '',
               attempt: ch.attempt,
+              week: b.week,
             );
       switch (r) {
         case LbOk(value: Claimed()):
-          await store.setMine(b.id, true);
-          _patchCache(b, ChampEntry(uid: uid!, ms: ms, nick: _nick() ?? ''));
+          await store.setMine(b.cityId, b.difficulty, true);
+          _patchCache(
+            b,
+            ChampEntry(uid: uid!, ms: ms, nick: _nick() ?? '', week: b.week),
+          );
           out.value = CityChampion(ms, needsNick: _nick() == null);
           return;
         case LbOk(value: NotFaster(:final champion)):
-          await store.setMine(b.id, champion.uid == uid);
+          await store.setMine(b.cityId, b.difficulty, champion.uid == uid);
           _patchCache(b, champion);
           out.value = CityNotChampion(champion);
           return;
@@ -205,16 +208,19 @@ class CityService {
     _champs[b.champDoc] = (hit.$1, {...hit.$2, b.difficulty: e});
   }
 
-  /// 닉네임이 바뀌면 이번 달 내가 1등인 기록에 반영한다. 실패는 무시한다.
+  /// 닉네임이 바뀌면 내가 1등인 기록(지난 1등 포함)에 반영한다. 실패는 무시한다.
   Future<void> syncNick(String nick) async {
-    final ids = store.mineIn(month).toList();
-    if (ids.isEmpty) return;
+    final mine = store.mineEntries.toList();
+    if (mine.isEmpty) return;
     final uid = _uid ?? await _ensureUid();
     if (uid == null) return;
-    for (final id in ids) {
-      final b = CityBoard.parse(id);
-      if (b == null) continue;
-      await _gw.updateNick(b.champDoc, b.difficulty, uid: uid, nick: nick);
+    for (final (cityId, d) in mine) {
+      await _gw.updateNick(
+        CityBoard.champDocOf(cityId),
+        d,
+        uid: uid,
+        nick: nick,
+      );
     }
     _champs.clear();
   }

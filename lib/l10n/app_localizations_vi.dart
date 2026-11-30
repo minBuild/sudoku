@@ -459,7 +459,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get worldTitle => 'Thử thách thế giới';
 
   @override
-  String get worldCardSub => 'Chọn một thành phố và giành hạng nhất tháng này';
+  String get worldCardSub => 'Chọn một thành phố và giành hạng nhất tuần này';
 
   @override
   String worldChampCount(int count) {
@@ -469,11 +469,6 @@ class AppLocalizationsVi extends AppLocalizations {
       other: 'Hạng nhất ở $count thành phố',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return 'Thử thách $month';
   }
 
   @override
@@ -499,7 +494,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cityRule =>
-      'Mỗi thành phố và độ khó, lượt đầu tiên trong tháng là miễn phí. Thử lại cần vé.';
+      'Mỗi thành phố và độ khó, lượt đầu tiên trong tuần là miễn phí. Thử lại cần vé.';
 
   @override
   String get cityLoadFailed => 'Không tải được kỷ lục';
@@ -587,8 +582,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String cityResultChampion(String city) {
-    return 'Hạng nhất ở $city tháng này!';
+    return 'Hạng nhất ở $city tuần này!';
   }
+
+  @override
+  String get cityPrevChamp => 'Hạng nhất trước đó';
 
   @override
   String cityResultNotChampion(String nick, String time) {

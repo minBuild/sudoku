@@ -11,8 +11,9 @@ import 'city_gateway.dart';
 
 /// Firestore 도시 도전.
 ///
-/// - `cityChamps/{달}_{도시}_g{버전}`: 난이도 이름 필드마다 1등 `{ms, nick, uid, att, at}`.
-/// - `cityStarts/{uid}/a/{champDoc}_{난이도}_{시도}`: 시작 시각 `{at, exp}` (만들기만 가능).
+/// - `cityChamps/{도시}_g{버전}`: 난이도 이름 필드마다 가장 최근 1등 `{ms, nick, uid, att, at, wk}`.
+///   매주 초기화: `wk` 가 이번 주가 아니면 이번 주 첫 기록이 시간과 상관없이 1등이 된다.
+/// - `cityStarts/{uid}/a/{주}_{champDoc}_{난이도}_{시도}`: 시작 시각 `{at, exp}` (만들기만 가능).
 ///
 /// 규칙(`firebase/firestore.rules`)이 시작 기록부터 잰 서버 시간과 기록을 대조한다.
 class FirestoreCityGateway implements CityGateway {
@@ -74,6 +75,7 @@ class FirestoreCityGateway implements CityGateway {
     required int ms,
     required String nick,
     required int attempt,
+    required String week,
   }) async {
     try {
       if (!await _firebase.ensureInit()) return const LbFail();
@@ -82,7 +84,13 @@ class FirestoreCityGateway implements CityGateway {
           .runTransaction<ClaimResult>((tx) async {
             final snap = await tx.get(ref);
             final cur = _entry(snap.data()?[d.name]);
-            if (cur != null && !CityPolicy.beats(championMs: cur.ms, ms: ms)) {
+            if (cur != null &&
+                !CityPolicy.replaces(
+                  championMs: cur.ms,
+                  championWeek: cur.week,
+                  week: week,
+                  ms: ms,
+                )) {
               return NotFaster(cur);
             }
             final entry = {
@@ -91,6 +99,7 @@ class FirestoreCityGateway implements CityGateway {
               'uid': uid,
               'att': attempt,
               'at': FieldValue.serverTimestamp(),
+              'wk': week,
             };
             if (snap.exists) {
               tx.update(ref, {d.name: entry});
@@ -133,8 +142,13 @@ class FirestoreCityGateway implements CityGateway {
 
   static ChampEntry? _entry(Object? v) {
     if (v is! Map) return null;
-    final ms = v['ms'], uid = v['uid'], nick = v['nick'];
+    final ms = v['ms'], uid = v['uid'], nick = v['nick'], wk = v['wk'];
     if (ms is! int || uid is! String) return null;
-    return ChampEntry(uid: uid, ms: ms, nick: nick is String ? nick : '');
+    return ChampEntry(
+      uid: uid,
+      ms: ms,
+      nick: nick is String ? nick : '',
+      week: wk is String ? wk : '',
+    );
   }
 }

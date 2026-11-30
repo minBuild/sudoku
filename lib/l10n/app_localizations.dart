@@ -912,20 +912,14 @@ abstract class AppLocalizations {
   /// 홈 세계 도전 카드 설명
   ///
   /// In ko, this message translates to:
-  /// **'도시를 골라 이번 달 1등에 도전하세요'**
+  /// **'도시를 골라 이번 주 1등에 도전하세요'**
   String get worldCardSub;
 
-  /// 홈 카드: 이번 달 내가 1등인 도시 수
+  /// 홈 카드: 내가 1등인 도시 수(새 기록이 나오기 전까지 남는 지난 1등 포함)
   ///
   /// In ko, this message translates to:
   /// **'{count, plural, other{{count}개 도시에서 1등}}'**
   String worldChampCount(int count);
-
-  /// 도시 도전 달 제목. month 는 기기 언어의 달 이름
-  ///
-  /// In ko, this message translates to:
-  /// **'{month} 도전'**
-  String worldMonth(String month);
 
   /// 도시 검색 입력란·버튼
   ///
@@ -951,7 +945,7 @@ abstract class AppLocalizations {
   /// **'도전 가능'**
   String get worldLegendOpen;
 
-  /// 지도 범례: 이번 달 도전한 도시
+  /// 지도 범례: 이번 주 도전한 도시
   ///
   /// In ko, this message translates to:
   /// **'도전함'**
@@ -972,7 +966,7 @@ abstract class AppLocalizations {
   /// 도시 도전 규칙: 첫 도전 무료, 재도전은 재도전권
   ///
   /// In ko, this message translates to:
-  /// **'도시·난이도마다 이번 달 첫 도전은 무료예요. 다시 도전하려면 재도전권이 필요해요'**
+  /// **'도시·난이도마다 이번 주 첫 도전은 무료예요. 다시 도전하려면 재도전권이 필요해요'**
   String get cityRule;
 
   /// 도시 1등 기록을 불러오지 못함
@@ -1095,11 +1089,17 @@ abstract class AppLocalizations {
   /// **'나가기'**
   String get cityLeave;
 
-  /// 결과: 이번 달 1등이 됨
+  /// 결과: 이번 주 1등이 됨
   ///
   /// In ko, this message translates to:
-  /// **'{city} 이번 달 1등!'**
+  /// **'{city} 이번 주 1등!'**
   String cityResultChampion(String city);
+
+  /// 도시 시트: 이번 주 기록이 아직 없어 이전 주의 1등을 보여 줄 때 붙는 짧은 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'지난 1등'**
+  String get cityPrevChamp;
 
   /// 결과: 현재 1등의 닉네임과 기록
   ///

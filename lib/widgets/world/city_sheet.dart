@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../app_deps.dart';
@@ -11,6 +10,7 @@ import '../../services/city/city_gateway.dart';
 import '../../services/city/city_service.dart';
 import '../../services/city/city_store.dart';
 import '../../services/purchase/purchase_service.dart';
+import '../../services/weekly/iso_week.dart';
 import '../../services/weekly/leaderboard_gateway.dart';
 import '../../services/world/map_art.dart';
 import '../../services/world/world_data.dart';
@@ -19,15 +19,15 @@ import '../../theme/sudoku_colors.dart';
 import '../../util/format.dart';
 import '../nickname_dialog.dart';
 
-/// 이번 달 도전 제목 (`12월 도전 · 1/1 (목) 오전 9:00까지`).
-String cityMonthLine(BuildContext context, CityService service) {
+/// 이번 주 도전 제목 (`49주차 · 12/7 (월) 오전 9:00까지`). 경계는 주간 대결과 같다.
+String cityWeekLine(BuildContext context, CityService service) {
   final l10n = context.l10n;
-  final month = DateFormat.MMMM(l10n.localeName).format(service.now.toUtc());
-  final end = formatWeekEnd(monthEndUtc(service.month), l10n.localeName);
-  return '${l10n.worldMonth(month)} · ${l10n.weeklyEndsAt(end)}';
+  final week = isoWeekNumber(isoWeekKey(service.now));
+  final end = formatWeekEnd(cityWeekEndUtc(service.week), l10n.localeName);
+  return '${l10n.weeklyWeekLabel(week)} · ${l10n.weeklyEndsAt(end)}';
 }
 
-/// 도시 1개: 난이도별 이번 달 1등, 내 상태, 도전·재도전 버튼.
+/// 도시 1개: 난이도별 1등(이번 주 기록이 없으면 지난 1등), 내 상태, 도전·재도전 버튼.
 class CitySheet extends StatefulWidget {
   const CitySheet({super.key, required this.city, required this.service});
 
@@ -139,7 +139,7 @@ class _CitySheetState extends State<CitySheet> {
                   ],
                 ),
                 const SizedBox(height: 12),
-                Text(cityMonthLine(context, _s), style: text.titleMedium),
+                Text(cityWeekLine(context, _s), style: text.titleMedium),
                 const SizedBox(height: 4),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -187,6 +187,7 @@ class _CitySheetState extends State<CitySheet> {
                   _DifficultyRow(
                     board: _s.board(widget.city.id, d),
                     champion: champs?[d],
+                    week: _s.week,
                     loaded: champs != null,
                     myUid: _s.uid,
                     state: _s.store.stateOf(_s.board(widget.city.id, d).id),
@@ -248,6 +249,7 @@ class _DifficultyRow extends StatelessWidget {
   const _DifficultyRow({
     required this.board,
     required this.champion,
+    required this.week,
     required this.loaded,
     required this.myUid,
     required this.state,
@@ -262,6 +264,9 @@ class _DifficultyRow extends StatelessWidget {
 
   final CityBoard board;
   final ChampEntry? champion;
+
+  /// 이번 주 키. 1등 기록이 이전 주 것이면 "지난 1등"으로 보여 준다.
+  final String week;
   final bool loaded;
   final String? myUid;
   final CityBoardState state;
@@ -280,27 +285,48 @@ class _DifficultyRow extends StatelessWidget {
     final warning = SudokuColors.of(context).warning;
     final c = champion;
     final isMe = c != null && myUid != null && c.uid == myUid;
+    // 매주 초기화하지만 이번 주 기록이 나오기 전까지는 지난 1등을 보여 준다.
+    final previous = c != null && c.isPrevious(week);
 
-    final champLine = c != null
-        ? Row(
+    final Widget champLine = c != null
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Icon(Icons.emoji_events, size: 18, color: warning),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  c.nick.isEmpty ? l10n.anonymous : c.nick,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: text.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+              // 좁은 화면에서도 닉네임·시간 줄이 넘치지 않도록 라벨은 따로 한 줄.
+              if (previous)
+                Text(
+                  l10n.cityPrevChamp,
+                  style: text.bodySmall?.copyWith(
+                    color: AppTheme.textSecondary,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                formatClockTenths(c.ms),
-                style: text.bodyLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  fontFeatures: AppTheme.tabular,
-                ),
+              Row(
+                children: [
+                  Icon(
+                    Icons.emoji_events,
+                    size: 18,
+                    color: previous ? AppTheme.textSecondary : warning,
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      c.nick.isEmpty ? l10n.anonymous : c.nick,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    formatClockTenths(c.ms),
+                    style: text.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      fontFeatures: AppTheme.tabular,
+                    ),
+                  ),
+                ],
               ),
             ],
           )

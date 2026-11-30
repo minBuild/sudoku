@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
-import '../services/city/city_board.dart';
 import '../services/city/city_service.dart';
 import '../services/world/map_art.dart';
 import '../theme/app_theme.dart';
@@ -63,10 +62,8 @@ class WorldCard extends StatelessWidget {
     return ValueListenableBuilder<int>(
       valueListenable: service.store.changes,
       builder: (context, _, _) {
-        final champs = {
-          for (final id in service.store.mineIn(service.month))
-            ?CityBoard.parse(id)?.cityId,
-        }.length;
+        // 내가 1등인 도시 수 (새 기록이 나오기 전까지 남는 지난 1등 포함).
+        final champs = service.store.mineCities.length;
         return Material(
           color: Colors.transparent,
           child: Ink(

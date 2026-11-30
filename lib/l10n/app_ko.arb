@@ -611,26 +611,16 @@
   "@worldTitle": {
     "description": "세계 도전 기능 이름 (홈 카드·화면 제목)"
   },
-  "worldCardSub": "도시를 골라 이번 달 1등에 도전하세요",
+  "worldCardSub": "도시를 골라 이번 주 1등에 도전하세요",
   "@worldCardSub": {
     "description": "홈 세계 도전 카드 설명"
   },
   "worldChampCount": "{count, plural, other{{count}개 도시에서 1등}}",
   "@worldChampCount": {
-    "description": "홈 카드: 이번 달 내가 1등인 도시 수",
+    "description": "홈 카드: 내가 1등인 도시 수(새 기록이 나오기 전까지 남는 지난 1등 포함)",
     "placeholders": {
       "count": {
         "type": "int"
-      }
-    }
-  },
-  "worldMonth": "{month} 도전",
-  "@worldMonth": {
-    "description": "도시 도전 달 제목. month 는 기기 언어의 달 이름",
-    "placeholders": {
-      "month": {
-        "type": "String",
-        "example": "12월"
       }
     }
   },
@@ -652,7 +642,7 @@
   },
   "worldLegendPlayed": "도전함",
   "@worldLegendPlayed": {
-    "description": "지도 범례: 이번 달 도전한 도시"
+    "description": "지도 범례: 이번 주 도전한 도시"
   },
   "worldLegendChamp": "내가 1등",
   "@worldLegendChamp": {
@@ -662,7 +652,7 @@
   "@worldLoadFailed": {
     "description": "지도 데이터를 읽지 못함"
   },
-  "cityRule": "도시·난이도마다 이번 달 첫 도전은 무료예요. 다시 도전하려면 재도전권이 필요해요",
+  "cityRule": "도시·난이도마다 이번 주 첫 도전은 무료예요. 다시 도전하려면 재도전권이 필요해요",
   "@cityRule": {
     "description": "도시 도전 규칙: 첫 도전 무료, 재도전은 재도전권"
   },
@@ -773,15 +763,19 @@
   "@cityLeave": {
     "description": "도전 중 나가기 버튼"
   },
-  "cityResultChampion": "{city} 이번 달 1등!",
+  "cityResultChampion": "{city} 이번 주 1등!",
   "@cityResultChampion": {
-    "description": "결과: 이번 달 1등이 됨",
+    "description": "결과: 이번 주 1등이 됨",
     "placeholders": {
       "city": {
         "type": "String",
         "example": "서울"
       }
     }
+  },
+  "cityPrevChamp": "지난 1등",
+  "@cityPrevChamp": {
+    "description": "도시 시트: 이번 주 기록이 아직 없어 이전 주의 1등을 보여 줄 때 붙는 짧은 라벨"
   },
   "cityResultNotChampion": "1등 {nick} · {time}",
   "@cityResultNotChampion": {

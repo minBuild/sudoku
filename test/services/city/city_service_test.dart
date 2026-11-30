@@ -23,6 +23,7 @@ class _SlowGateway extends LocalCityGateway {
     required int ms,
     required String nick,
     required int attempt,
+    required String week,
   }) {
     advance();
     return super.claim(
@@ -32,6 +33,7 @@ class _SlowGateway extends LocalCityGateway {
       ms: ms,
       nick: nick,
       attempt: attempt,
+      week: week,
     );
   }
 }
@@ -61,7 +63,7 @@ void main() {
   );
 
   setUp(() async {
-    t = DateTime.utc(2026, 12, 10, 3);
+    t = DateTime.utc(2026, 12, 10, 3); // 주 2971 (12/7 월 ~ 12/13 일)
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
     gw = LocalCityGateway(uid: 'me', now: () => t);
@@ -122,10 +124,10 @@ void main() {
       final s = await _settled(svc.onCleared(ch, 180000));
       expect(s, isA<CityChampion>());
       expect((s as CityChampion).needsNick, isFalse);
-      expect(svc.store.isMine(ch.board.id), isTrue);
+      expect(svc.store.isMine('seoul-kr', Difficulty.hard), isTrue);
       expect(svc.store.stateOf(ch.board.id).bestMs, 180000);
       final e = gw.docs[ch.board.champDoc]![Difficulty.hard]!;
-      expect((e.uid, e.ms, e.nick), ('me', 180000, 'Alpha'));
+      expect((e.uid, e.ms, e.nick, e.week), ('me', 180000, 'Alpha', '2971'));
     });
 
     test('닉네임이 없으면 1등 후 닉네임을 묻는다', () async {
@@ -137,19 +139,44 @@ void main() {
       expect((s as CityChampion).needsNick, isTrue);
     });
 
-    test('더 빠른 1등이 있으면 그 기록을 보여 준다', () async {
+    test('이번 주에 더 빠른 1등이 있으면 그 기록을 보여 준다', () async {
       final b = hard();
       gw.seed(
         b.champDoc,
         Difficulty.hard,
-        const ChampEntry(uid: 'other', ms: 100000, nick: 'Fast'),
+        const ChampEntry(uid: 'other', ms: 100000, nick: 'Fast', week: '2971'),
       );
       final ch = (await svc.begin(b))!;
       t = t.add(const Duration(minutes: 3));
       final s = await _settled(svc.onCleared(ch, 180000));
       expect(s, isA<CityNotChampion>());
       expect((s as CityNotChampion).champion.nick, 'Fast');
-      expect(svc.store.isMine(b.id), isFalse);
+      expect(svc.store.isMine('seoul-kr', Difficulty.hard), isFalse);
+    });
+
+    test('매주 초기화: 지난주 1등은 더 빨라도 이번 주 첫 기록이 1등이 된다', () async {
+      final b = hard();
+      gw.seed(
+        b.champDoc,
+        Difficulty.hard,
+        const ChampEntry(uid: 'other', ms: 61000, nick: 'Old', week: '2970'),
+      );
+      final ch = (await svc.begin(b))!;
+      t = t.add(const Duration(minutes: 3));
+      final s = await _settled(svc.onCleared(ch, 180000));
+      expect(s, isA<CityChampion>());
+      final e = gw.docs[b.champDoc]![Difficulty.hard]!;
+      expect((e.uid, e.ms, e.week), ('me', 180000, '2971'));
+      expect(svc.cachedChampions('seoul-kr'), isNull, reason: '조회 전에는 캐시 없음');
+    });
+
+    test('주 경계를 넘긴 도전은 등록되지 않는다 (서버 규칙과 같음)', () async {
+      t = DateTime.utc(2026, 12, 13, 23, 58); // 일요일 23:58 UTC = 월요일 08:58 KST
+      final ch = (await svc.begin(hard()))!;
+      t = t.add(const Duration(minutes: 3)); // 다음 주
+      final s = await _settled(svc.onCleared(ch, 180000));
+      expect(s, isA<CityRejected>());
+      expect(gw.docs, isEmpty);
     });
 
     test('서버가 잰 시간보다 30초 넘게 짧은 기록은 거부 (일시정지·캡처 풀이)', () async {
@@ -214,37 +241,57 @@ void main() {
       expect(gw.championsCalls, 3);
     });
 
-    test('조회 결과로 내 1등 표시를 맞춘다', () async {
+    test('조회 결과로 내 1등 표시를 맞춘다 (지난 1등 포함)', () async {
       final b = hard();
-      await svc.store.setMine(b.id, true);
+      await svc.store.setMine('seoul-kr', Difficulty.hard, true);
       gw.seed(
         b.champDoc,
         Difficulty.hard,
-        const ChampEntry(uid: 'other', ms: 90000, nick: ''),
+        const ChampEntry(uid: 'other', ms: 90000, nick: '', week: '2971'),
       );
       gw.seed(
         b.champDoc,
         Difficulty.easy,
-        const ChampEntry(uid: 'me', ms: 60000, nick: 'Alpha'),
+        const ChampEntry(uid: 'me', ms: 60000, nick: 'Alpha', week: '2968'),
       );
       final r = await svc.champions('seoul-kr');
       expect(r, isA<LbOk<Champions>>());
       await Future<void>.delayed(Duration.zero);
-      expect(svc.store.isMine(b.id), isFalse);
-      expect(
-        svc.store.isMine(svc.board('seoul-kr', Difficulty.easy).id),
-        isTrue,
+      expect(svc.store.isMine('seoul-kr', Difficulty.hard), isFalse);
+      expect(svc.store.isMine('seoul-kr', Difficulty.easy), isTrue);
+    });
+
+    test('이번 주 기록이 없으면 지난 1등을 그대로 돌려준다', () async {
+      final b = hard();
+      gw.seed(
+        b.champDoc,
+        Difficulty.hard,
+        const ChampEntry(uid: 'other', ms: 90000, nick: 'Kim', week: '2969'),
       );
+      final r = await svc.champions('seoul-kr');
+      final e = (r as LbOk<Champions>).value[Difficulty.hard]!;
+      expect(e.nick, 'Kim');
+      expect(e.isPrevious(svc.week), isTrue);
+      expect(svc.cachedChampions('seoul-kr')?[Difficulty.hard]?.nick, 'Kim');
     });
   });
 
-  test('닉네임을 바꾸면 이번 달 내가 1등인 기록에 반영한다', () async {
+  test('닉네임을 바꾸면 내가 1등인 기록(지난 1등 포함)에 반영한다', () async {
     final ch = (await svc.begin(hard()))!;
     t = t.add(const Duration(minutes: 3));
     await _settled(svc.onCleared(ch, 180000));
+    final tokyo = CityBoard.champDocOf('tokyo-jp');
+    gw.seed(
+      tokyo,
+      Difficulty.easy,
+      const ChampEntry(uid: 'me', ms: 50000, nick: 'Alpha', week: '2965'),
+    );
+    await svc.store.setMine('tokyo-jp', Difficulty.easy, true);
     await svc.syncNick('Beta');
     expect(gw.docs[ch.board.champDoc]![Difficulty.hard]!.nick, 'Beta');
-    expect(gw.updateNickCalls, 1);
+    final old = gw.docs[tokyo]![Difficulty.easy]!;
+    expect((old.nick, old.week), ('Beta', '2965'), reason: '주는 그대로');
+    expect(gw.updateNickCalls, 2);
   });
 
   test('실패는 기록하고 서버에는 보내지 않는다', () async {
@@ -255,11 +302,16 @@ void main() {
     expect(gw.claimCalls, 0);
   });
 
-  test('달이 바뀌면 새 보드 (무료 도전이 다시 생긴다)', () async {
+  test('주가 바뀌면 새 보드 (무료 도전이 다시 생긴다)', () async {
     await svc.begin(hard());
     expect(svc.needsTicket(hard()), isTrue);
-    t = DateTime.utc(2027, 1, 1, 0, 0, 1);
-    expect(svc.month, '2027-01');
+    t = DateTime.utc(2026, 12, 14, 0, 0, 1); // 다음 월요일 (KST 09:00)
+    expect(svc.week, '2972');
     expect(svc.needsTicket(hard()), isFalse);
+    expect(
+      hard().champDoc,
+      CityBoard.champDocOf('seoul-kr'),
+      reason: '1등 문서는 그대로',
+    );
   });
 }

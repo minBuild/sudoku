@@ -474,7 +474,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get worldTitle => 'Světová výzva';
 
   @override
-  String get worldCardSub => 'Vyberte město a zabojujte o 1. místo měsíce';
+  String get worldCardSub => 'Vyberte město a zabojujte o 1. místo týdne';
 
   @override
   String worldChampCount(int count) {
@@ -487,11 +487,6 @@ class AppLocalizationsCs extends AppLocalizations {
       one: '1. místo v $count městě',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return 'Výzva: $month';
   }
 
   @override
@@ -517,7 +512,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get cityRule =>
-      'V každém městě a obtížnosti je první pokus v měsíci zdarma. Další pokus vyžaduje vstupenku.';
+      'V každém městě a obtížnosti je první pokus v týdnu zdarma. Další pokus vyžaduje vstupenku.';
 
   @override
   String get cityLoadFailed => 'Rekordy se nepodařilo načíst';
@@ -610,8 +605,11 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String cityResultChampion(String city) {
-    return '1. místo ve městě $city tento měsíc!';
+    return '1. místo ve městě $city tento týden!';
   }
+
+  @override
+  String get cityPrevChamp => 'Předchozí 1. místo';
 
   @override
   String cityResultNotChampion(String nick, String time) {

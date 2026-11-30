@@ -463,7 +463,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get worldTitle => 'Tantangan Dunia';
 
   @override
-  String get worldCardSub => 'Pilih kota dan rebut peringkat 1 bulan ini';
+  String get worldCardSub => 'Pilih kota dan rebut peringkat 1 minggu ini';
 
   @override
   String worldChampCount(int count) {
@@ -473,11 +473,6 @@ class AppLocalizationsId extends AppLocalizations {
       other: 'Peringkat 1 di $count kota',
     );
     return '$_temp0';
-  }
-
-  @override
-  String worldMonth(String month) {
-    return 'Tantangan $month';
   }
 
   @override
@@ -503,7 +498,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get cityRule =>
-      'Di tiap kota dan tingkat kesulitan, percobaan pertama bulan ini gratis. Percobaan ulang perlu tiket.';
+      'Di tiap kota dan tingkat kesulitan, percobaan pertama minggu ini gratis. Percobaan ulang perlu tiket.';
 
   @override
   String get cityLoadFailed => 'Rekor tidak dapat dimuat';
@@ -591,8 +586,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String cityResultChampion(String city) {
-    return 'Peringkat 1 di $city bulan ini!';
+    return 'Peringkat 1 di $city minggu ini!';
   }
+
+  @override
+  String get cityPrevChamp => 'Peringkat 1 sebelumnya';
 
   @override
   String cityResultNotChampion(String nick, String time) {
