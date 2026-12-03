@@ -20,14 +20,14 @@ Android는 **지금 출시하지 않습니다**(2026-10-26, 사용자). AdMob An
 | iOS AdMob App ID·전면 단위 | 완료 (`ios/Flutter/Release.xcconfig`, `lib/services/ads/ad_ids.dart` `iosProd`) |
 | Android AdMob | 2026-10-26 등록·코드 반영(`build.gradle.kts` `prodAdmobAppId`, `ad_ids.dart` `androidProd`). 맥북 iOS 출시와는 별개 트랙 |
 | IAP `remove_ads` | 가격 **$0.49** 확정(2026-10-26). 콘솔 등록은 아직(F3). App Store는 IAP를 첨부하지 않으면 반려(F7) |
-| 개인정보처리방침 | 호스팅 완료(2026-10-26): https://minbuild.github.io/sudoku/privacy.html, 영어 `/sudoku/en/privacy.html`. `privacyPolicyUrl` 반영, `legal_links_test` skip 0 |
+| 개인정보처리방침 | 호스팅 완료(2026-10-26), 2026-12-03 https://play.lookjesus.com/sudoku/privacy 로 옮김(영어 `/sudoku/en/privacy`, 옛 주소는 넘어간다). `privacyPolicyUrl` 반영, `legal_links_test` skip 0 |
 | app-ads.txt | 완료: https://minbuild.github.io/app-ads.txt (다른 앱과 같은 퍼블리셔라 이미 올라가 있음) |
 | 맥북 작업 | `pod install`·서명 Team 선택 완료(2026-10-26). 빌드 2.0.0 (3) 업로드·TestFlight 내부 그룹 배포 완료, 2026-10-31 (5)·(6) 업로드. 2026-11-30 `firebase_app_check` 포함 `pod install` 후 빌드 2.0.0 (7) 업로드(Firebase 미설정이라 세계 도전·주간 대결 숨김). 같은 날 Firebase 설정·세계 도전 주간 초기화 후 **빌드 2.0.0 (8) 업로드**(세계 도전·주간 대결 표시). 남은 것: D4(테스트 기기 등록) |
 | 보상형 광고 단위(힌트·이어 도전) | **미생성 (콘솔 작업 필요)**. `ad_ids.dart` `androidRewardedProd`/`iosRewardedProd`가 `''`라 릴리스에서 보상형은 항상 사용 불가(무료 힌트·광고 제거 경로는 정상). 체크리스트 E5 |
 | Firebase(세계 도전·주간 대결) | **설정 완료(2026-11-30)**: 프로젝트 `world-sudoku-51fc7`(Spark), iOS·Android 앱, 익명 로그인, Firestore 서울(`asia-northeast3`), 규칙 게시. `lib/firebase_options.dart`에 값을 넣어 **릴리스 빌드에서도 세계 도전·주간 대결이 보임**(빌드 2.0.0 (8)부터). 남은 것: App Check 등록·적용(H13), API 키 제한(H8), 실기기 확인(H9·H15). §[Firebase](#firebase) |
 | 재도전권 IAP `city_retry` | **App Store Connect 등록 완료(2026-11-30)**: 소모품, Apple ID 6840993924, 식별 정보 Retry Ticket, 기준가 USD $0.29(175개 국가, KRW ₩500 자동 환산), 표시 이름 en "Retry Ticket"·ko "재도전권", 심사용 스크린샷·메모, 2.0.0 제출 초안에 추가("심사 준비됨"). 남은 것: TestFlight 샌드박스 구매 확인(F3b). Play는 출시 때(C3b) |
 | App Check | 코드 반영(`lib/services/firebase_bootstrap.dart`, Play Integrity·DeviceCheck, 디버그는 디버그 공급자). 콘솔 등록·적용은 체크리스트 H13 |
-| 신고 이메일 | `lib/services/legal_links.dart` `supportEmail` = hayaeseong@gmail.com (2026-10-31 반영) → 주간 대결 화면의 "부적절한 닉네임 신고" 행 표시 |
+| 신고 이메일 | `lib/services/legal_links.dart` `supportEmail` = contact@lookjesus.com (2026-10-31 반영, 2026-12-03 사업자 메일로 바꿈) → 주간 대결 화면의 "부적절한 닉네임 신고" 행 표시 |
 
 **"한국어뿐이면 언어를 전부 추가"** → 33개 언어를 지원합니다(§[지원 언어](#지원-언어)). 33개 밖의 기기 언어는 영어로 표시됩니다.
 
@@ -52,7 +52,7 @@ Flutter 스도쿠 앱. Android 먼저 출시하고, iOS는 코드와 설정을 �
 **사용자가 정해야 할 결정 2개**
 
 - **결정 A — 광고 제거 가격**(이전 4·8·10 통합): **USD $0.49** 로 확정(2026-10-26, 사용자). App Store Connect에서 기준가 $0.49(가격 등급)를 고르면 KRW 등 다른 통화는 Apple이 자동 환산합니다. 결과는 §가격표에 기록합니다.
-- **결정 B — 개인정보처리방침 호스팅·공개 연락처**: 완료(2026-10-26). 운영자 minBuild, 연락처 hayaeseong@gmail.com, 시행일 2026-10-26. 공개본 https://minbuild.github.io/sudoku/privacy.html (원본 `docs/privacy-policy.md`).
+- **결정 B — 개인정보처리방침 호스팅·공개 연락처**: 완료(2026-10-26). 운영자 minBuild, 연락처 contact@lookjesus.com(2026-12-03에 바꿈), 시행일 2026-10-26. 공개본 https://play.lookjesus.com/sudoku/privacy (2026-12-03 minbuild.github.io 에서 옮김, 원본 `docs/privacy-policy.md`).
 
 **고지 사항**
 
@@ -67,7 +67,7 @@ Flutter 스도쿠 앱. Android 먼저 출시하고, iOS는 코드와 설정을 �
 9. 광고 노출 정책: 첫 판부터, 15분 간격
 10. (결정 A로 통합)
 11. **31개 언어 AI 번역·미검수 출시**(사용자 지시). ko·en 검수와 ko·en 법적 문구(ATT·`privacyOptions*`·`privacyPolicy`) 검수는 유지합니다. 33개 밖의 기기 언어는 영어로 나옵니다.
-12. 설정에 개인정보처리방침 링크 추가(`url_launcher`, 외부 브라우저). URL은 `lib/services/legal_links.dart`(minbuild.github.io).
+12. 설정에 개인정보처리방침 링크 추가(`url_launcher`, 외부 브라우저). URL은 `lib/services/legal_links.dart`(play.lookjesus.com).
 13. Android AdMob App ID(`ca-app-pub-7432278320907197~1580424878`, 2026-10-26 등록)를 `android/app/build.gradle.kts`에 커밋합니다. App ID는 APK에 평문으로 들어가는 공개값입니다.
 14. 스토어 기본 언어는 **English(U.S.)**, 한국어는 현지화로 추가합니다. 스토어는 맞는 현지화가 없으면 기본 언어를 보여 주므로, 기본이 한국어면 "없으면 영어" 규칙과 어긋납니다.
 15. **세계 도전 규칙**(2026-11-30 사용자 결정): 위치 정보는 받지 않고 지도·검색으로 도시를 고릅니다. 도시마다 쉬움·보통·어려움·지옥 4단계(전문가는 지옥과 실제 빈칸 수가 거의 같아 뺌). **도시·난이도마다 이번 주 첫 도전만 무료**, 다시 도전하려면 소모성 IAP **재도전권 `city_retry` 1장($0.29)**. 서버에는 도시·난이도마다 가장 최근 1등 1명만 남습니다. **1등은 매주 월요일 09:00(KST) 초기화**하지만(2026-11-30 사용자 결정, 처음엔 월간), 이번 주 기록이 나오기 전까지는 지난 1등을 "지난 1등"으로 계속 보여 줍니다(빈 순위표를 보이지 않기 위해). 이번 주 첫 클리어는 시간과 상관없이 지난 1등을 대신합니다.
@@ -296,9 +296,9 @@ open build/ios/archive/Runner.xcarchive   # Organizer > Distribute App > App Sto
 1. 앱 생성(번들 `io.minbuild.sudoku`, 기본 언어 English(U.S.), 한국어 현지화 추가, 이름 `World Sudoku`(F1b, 기존 `Sudoku JANG`에서 변경))
 2. 유료 앱 계약
 3. `remove_ads` 비소모성 상품: USD $0.49 → 확인한 KRW 표시값을 README 가격표에 기록
-4. App Privacy(기기 ID·광고 데이터, 추적=예, Organizer Privacy Report 참고. 주간 대결: 사용자 ID·기타 사용자 콘텐츠·게임 플레이 콘텐츠 = 앱 기능, [스토어 등록정보](docs/store-listing.md)) + 개인정보처리방침 URL: 영어 https://minbuild.github.io/sudoku/en/privacy.html, 한국어 https://minbuild.github.io/sudoku/privacy.html
+4. App Privacy(기기 ID·광고 데이터, 추적=예, Organizer Privacy Report 참고. 주간 대결: 사용자 ID·기타 사용자 콘텐츠·게임 플레이 콘텐츠 = 앱 기능, [스토어 등록정보](docs/store-listing.md)) + 개인정보처리방침 URL: 영어 https://play.lookjesus.com/sudoku/en/privacy, 한국어 https://play.lookjesus.com/sudoku/privacy
 5. 연령 등급
-6. 6.9″ iPhone 스크린샷 + 마케팅 URL https://minbuild.github.io/sudoku/ · 지원 URL https://minbuild.github.io/sudoku/support.html (영어는 `/sudoku/en/`)
+6. 6.9″ iPhone 스크린샷 + 마케팅 URL https://play.lookjesus.com/sudoku/ · 지원 URL https://play.lookjesus.com/sudoku/support (영어는 `/sudoku/en/`)
 7. TestFlight 실기기에서 ATT 창, 샌드박스 구매·복원, "복원할 구매가 없어요" 확인 + F6b QA 표 기록
 8. 버전 페이지 "앱 내 구입"에 `remove_ads` 첨부(심사용 스크린샷 포함, 빠지면 반려)
 9. 심사 메모(**영어 병기**, 문안은 체크리스트 F8):

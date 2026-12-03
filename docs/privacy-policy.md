@@ -1,4 +1,4 @@
-> 법률 검토를 받지 않은 초안입니다. 공개본은 https://minbuild.github.io/sudoku/privacy.html (영어 /sudoku/en/privacy.html)에 호스팅했습니다. 바뀌면 두 곳을 같이 고칩니다.
+> 법률 검토를 받지 않은 초안입니다. 공개본은 https://play.lookjesus.com/sudoku/privacy (영어 /sudoku/en/privacy)에 있습니다(비공개 저장소 minBuild/minit-play). 바뀌면 두 곳을 같이 고칩니다.
 > 주간 대결(Firebase) 항목은 Firebase 콘솔 설정(README §Firebase) 결과에 맞춰 다시 확인합니다. 특히 TTL을 설정하면 §4 보존 기간을 고치고, 국외 이전 고지(§6 TODO)는 법률 검토가 필요합니다.
 > 영어본은 별도로 작성·검수해 호스팅합니다(체크리스트 G2·G5).
 > 2026-11-30 개정: 앱 이름 World Sudoku, 세계 도전(도시별 주간 1등, 새 1등 전까지 지난 1등 표시)·App Check 반영. 호스팅본(ko·en) 갱신과 시행일·변경 고지는 체크리스트 D5.
@@ -89,7 +89,7 @@ Google이 파트너 앱에서 정보를 사용하는 방식: https://policies.go
 ## 8. 개인정보 보호책임자
 
 - 성명: minBuild
-- 이메일: hayaeseong@gmail.com
+- 이메일: contact@lookjesus.com
 
 ## 9. 시행일과 변경 고지
 

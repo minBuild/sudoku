@@ -8,9 +8,9 @@
 |---|---|
 | 앱 이름 | World Sudoku |
 | 카테고리 | 게임 > 퍼즐 |
-| 이메일 | hayaeseong@gmail.com |
-| 웹사이트 | https://minbuild.github.io/sudoku/ (루트 https://minbuild.github.io/ 에 app-ads.txt) |
-| 개인정보처리방침 URL | https://minbuild.github.io/sudoku/privacy.html (영어 https://minbuild.github.io/sudoku/en/privacy.html) |
+| 이메일 | contact@lookjesus.com |
+| 웹사이트 | https://play.lookjesus.com/sudoku/ (https://play.lookjesus.com/ 에 app-ads.txt) |
+| 개인정보처리방침 URL | https://play.lookjesus.com/sudoku/privacy (영어 https://play.lookjesus.com/sudoku/en/privacy) |
 
 ## 짧은 설명 (80자 이내)
 
