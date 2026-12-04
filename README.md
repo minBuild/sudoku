@@ -5,7 +5,7 @@
 ## 맥북 출시까지 남은 일
 
 1. ~~IAP 가격 결정~~ → **USD $0.49** 로 확정(2026-10-26, 사용자). 콘솔 등록은 3번.
-2. ~~개인정보처리방침 호스팅~~ → 완료(2026-10-26). https://minbuild.github.io/sudoku/privacy.html (영어 `/sudoku/en/privacy.html`). `privacyPolicyUrl` 반영, 설정에 방침 행 표시.
+2. ~~개인정보처리방침 호스팅~~ → 완료(2026-10-26), 2026-12-03 https://play.lookjesus.com/sudoku/privacy 로 옮김 (영어 `/sudoku/en/privacy`). `privacyPolicyUrl` 반영, 설정에 방침 행 표시.
 3. App Store Connect 앱 생성(번들 `io.minbuild.sudoku`, **기본 언어 English(U.S.)** + 한국어 현지화)·유료 앱 계약·`remove_ads` 등록($0.49).
 4. ~~맥 빌드 준비(`pod install`·서명 Team 선택)~~ → 완료(2026-10-26, 사용자). 남은 것: TestFlight·D4(테스트 기기 등록).
 5. 제출.
@@ -21,7 +21,7 @@ Android는 **지금 출시하지 않습니다**(2026-10-26, 사용자). AdMob An
 | Android AdMob | 2026-10-26 등록·코드 반영(`build.gradle.kts` `prodAdmobAppId`, `ad_ids.dart` `androidProd`). 맥북 iOS 출시와는 별개 트랙 |
 | IAP `remove_ads` | 가격 **$0.49** 확정(2026-10-26). 콘솔 등록은 아직(F3). App Store는 IAP를 첨부하지 않으면 반려(F7) |
 | 개인정보처리방침 | 호스팅 완료(2026-10-26), 2026-12-03 https://play.lookjesus.com/sudoku/privacy 로 옮김(영어 `/sudoku/en/privacy`, 옛 주소는 넘어간다). `privacyPolicyUrl` 반영, `legal_links_test` skip 0 |
-| app-ads.txt | 완료: https://minbuild.github.io/app-ads.txt (다른 앱과 같은 퍼블리셔라 이미 올라가 있음) |
+| app-ads.txt | 완료: https://play.lookjesus.com/app-ads.txt (다른 앱과 같은 퍼블리셔라 이미 올라가 있음, 옛 https://minbuild.github.io/app-ads.txt 에도 있음) |
 | 맥북 작업 | `pod install`·서명 Team 선택 완료(2026-10-26). 빌드 2.0.0 (3) 업로드·TestFlight 내부 그룹 배포 완료, 2026-10-31 (5)·(6) 업로드. 2026-11-30 `firebase_app_check` 포함 `pod install` 후 빌드 2.0.0 (7) 업로드(Firebase 미설정이라 세계 도전·주간 대결 숨김). 같은 날 Firebase 설정·세계 도전 주간 초기화 후 **빌드 2.0.0 (8) 업로드**(세계 도전·주간 대결 표시). 남은 것: D4(테스트 기기 등록) |
 | 보상형 광고 단위(힌트·이어 도전) | **미생성 (콘솔 작업 필요)**. `ad_ids.dart` `androidRewardedProd`/`iosRewardedProd`가 `''`라 릴리스에서 보상형은 항상 사용 불가(무료 힌트·광고 제거 경로는 정상). 체크리스트 E5 |
 | Firebase(세계 도전·주간 대결) | **설정 완료(2026-11-30)**: 프로젝트 `world-sudoku-51fc7`(Spark), iOS·Android 앱, 익명 로그인, Firestore 서울(`asia-northeast3`), 규칙 게시. `lib/firebase_options.dart`에 값을 넣어 **릴리스 빌드에서도 세계 도전·주간 대결이 보임**(빌드 2.0.0 (8)부터). 남은 것: App Check 등록·적용(H13), API 키 제한(H8), 실기기 확인(H9·H15). §[Firebase](#firebase) |

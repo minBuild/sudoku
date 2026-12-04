@@ -9,7 +9,7 @@
 ### iOS(맥북) 트랙 5개 — README "맥북 출시까지 남은 일"과 같은 순서
 
 1. [x] IAP 가격 결정 → **USD $0.49**(2026-10-26) → F3
-2. [x] 개인정보처리방침 호스팅 → https://minbuild.github.io/sudoku/privacy.html, `legal_links.dart` 반영 (D1·D2·A8, 2026-10-26)
+2. [x] 개인정보처리방침 호스팅 → https://play.lookjesus.com/sudoku/privacy (2026-12-03 minbuild.github.io 에서 옮김), `legal_links.dart` 반영 (D1·D2·A8)
 3. [x] App Store Connect 앱 생성(Apple ID 6827115588, 번들 `io.minbuild.sudoku`, en-US + ko)·`remove_ads` $0.49(KRW ₩900) 등록·무료·175개국 (F1·F3, 2026-10-26)
 4. [x] 빌드 2.0.0 (3) 업로드·버전 페이지에 선택, 스크린샷(en·ko 각 4장, 1206×2622), 설명·키워드·URL·심사 메모·연락처, 앱 개인정보 게시, 연령 등급 4+ (F4·F5·F7·F8, 2026-10-26)
 5. [ ] **제출 전 사용자 작업 2개**: ① 앱 정보 > 콘텐츠 권한 > 편집 > "아니요, 타사 콘텐츠 없음" > 완료 > 저장(자동화가 동의성 선택이라 막힘) ② 버전 페이지 > 심사에 추가 > 제출 초안(IAP Remove Ads 포함됨) > 심사를 위해 제출 (F9). D4(테스트 기기)·F6(샌드박스 구매)는 TestFlight 설치 후 별도
@@ -59,7 +59,7 @@
 | [x] | A5 문서 초안 (이 문서, 개인정보처리방침, 스토어 등록정보) | AI | - | `docs/` 파일 3개 |
 | [ ] | A6 스토어 스크린샷을 에뮬레이터로 캡처 (후속 작업) | AI | - | 휴대폰 스크린샷 2장 이상 |
 | [x] | A7 다국어 33개 언어(README §지원 언어) ARB, 폴백 en, 해석 콜백(`no→nb`, `zh-TW/HK/MO→번체`, 2순위 언어), iOS CFBundleLocalizations·InfoPlist.xcstrings·knownRegions | AI | - | test/l10n/*, ios_config_test 통과 |
-| [x] | A8 앱 내 개인정보처리방침 링크(설정, `url_launcher`). URL https://minbuild.github.io/sudoku/privacy.html 반영(2026-10-26) | AI | D2 | `settings_privacy_link_test`, `legal_links_test` skip 0 |
+| [x] | A8 앱 내 개인정보처리방침 링크(설정, `url_launcher`). URL https://play.lookjesus.com/sudoku/privacy 반영(2026-12-03, 처음엔 minbuild.github.io) | AI | D2 | `settings_privacy_link_test`, `legal_links_test` skip 0 |
 | [ ] | A9 수동 게이트: 효과음 4종 사람 청취 승인(tap < wrong < solved, 피로감 없음). 소리를 바꾸면 `dart run tool/gen_sounds.dart` 후 다시 청취 | 사용자 | - | `assets/sounds/*.wav` 청취 기록(검수자·날짜) |
 | [ ] | A10 수동 게이트: `design/icon/contact_sheet.png` 승인. 2026-11-30 지구본(유럽·아프리카 중심, Natural Earth 육지) + 3×3 칸선 + 앰버 점으로 교체. 20px에서 칸선과 앰버 점이 구분되는지 | 사용자 | - | 승인 기록. 바꾸면 `RENDER_ICON=1` 렌더 후 `dart run flutter_launcher_icons` (iOS·Android 모두 덮어씀) |
 | [ ] | A11 Android 실기기 게이트(사용자 기기): 시스템 터치음 ON에서 숫자패드·툴바 이중음 없음, 200회 연타 뒤에도 소리와 앱이 정상 | 사용자 | - | 실기기 확인 기록 |
@@ -97,7 +97,7 @@
 | [ ] | 항목 | 담당 | 선행 | 어떻게 확인하나 |
 |---|---|---|---|---|
 | [x] | D1 [개인정보처리방침](privacy-policy.md) 초안을 채움(운영자 minBuild, hayaeseong@gmail.com, 시행일 2026-10-26) | AI | - | `TODO_` 검색 결과 0건 |
-| [x] | D2 https://minbuild.github.io/sudoku/privacy.html (영어 `/sudoku/en/privacy.html`, 소개 `/sudoku/`, 지원 `/sudoku/support.html`)에 호스팅, 2026-10-26 | AI | D1 | 로그인 없이 열림 |
+| [x] | D2 https://play.lookjesus.com/sudoku/privacy (영어 `/sudoku/en/privacy`, 소개 `/sudoku/`, 지원 `/sudoku/support`)에 호스팅 (2026-10-26 minbuild.github.io 에 올림, 2026-12-03 옮김) | AI | D1 | 로그인 없이 열림 |
 | [ ] | D5 방침 개정 반영(2026-11-30 원본 수정): 앱 이름 World Sudoku, 세계 도전 데이터(도시·난이도·기록·시작 시각), App Check, 공개 범위. 호스팅본 ko·en 갱신과 시행일·변경 고지(§9) | 사용자 | D2 | 호스팅 페이지에 World Sudoku·세계 도전 항목 |
 | [ ] | D3 UMP 메시지. C4 ATT 채널이 있으면 IDFA 메시지는 선택, ATT 블록을 제거했으면 필수(없으면 ATT 창이 뜨지 않아 App Store 5.1.2 반려 위험). GDPR 메시지는 D2 이후. 메시지 언어에 앱 지원 33개 언어(README §지원 언어)와 EEA 지역 언어 추가. 언어 추가는 사용자가 메시지를 **게시**해야 반영됨. EEA 언어의 Google 기본 번역 여부는 콘솔에서 확인 | 사용자 | D2 | AdMob > 개인정보 보호 및 메시지에서 게시 상태 |
 | [ ] | D4 테스트 기기 등록. 실기기 릴리스 테스트 전에 반드시. 광고는 클릭하지 않음. 내부 테스트 빌드도 실제 광고를 받음 | 사용자 | E1 | `--dart-define-from-file=config/ads.release.json`의 `ADMOB_TEST_DEVICES`, 광고에 "테스트 광고" 표시. **Android**: 테스트 기기 해시는 logcat의 `setTestDeviceIds(...)` 줄에서 얻고, 해시를 넣기 전 첫 실행 때는 새 게임을 시작하지 않음 |
@@ -110,7 +110,7 @@
 | [x] | E1-Android Android 앱 `스도쿠`(스토어 미등록)와 전면광고 단위 `sudoku_pregame_interstitial_android` 등록, 광고 유형은 동영상만, 게재빈도 설정 없음 → 등록 완료(2026-10-26), 값은 README | AI | - | 콘솔 앱·단위 목록 텍스트 대조(2026-10-26), A1-Android 테스트 |
 | [ ] | E2 결제 프로필, 주소 PIN (2026-10-22 콘솔 작업 중 "계정 설정 완료" 배너는 보이지 않았음) | 사용자 | E1 | AdMob > 결제 |
 | [ ] | E3 C7 이후 스토어 연결, 앱 검토(수일 소요). 그 전까지는 송출이 제한되어 R2를 체감하기 어려움 | 사용자 | C7 | 앱 상태 "준비됨" |
-| [x] | E4 https://minbuild.github.io/app-ads.txt 에 `google.com, pub-7432278320907197, DIRECT, f08c47fec0942fa0` 게시됨(다른 앱과 같은 퍼블리셔, 이미 있음). AdMob 크롤링 확인은 스토어 연결(E3) 뒤 | AI | E1 · D2 | AdMob > 앱 > app-ads.txt 상태 |
+| [x] | E4 https://play.lookjesus.com/app-ads.txt (옛 https://minbuild.github.io/app-ads.txt 에도) 에 `google.com, pub-7432278320907197, DIRECT, f08c47fec0942fa0` 게시됨(다른 앱과 같은 퍼블리셔, 이미 있음). AdMob 크롤링 확인은 스토어 연결(E3) 뒤 | AI | E1 · D2 | AdMob > 앱 > app-ads.txt 상태 |
 | [ ] | E5 보상형 광고 단위 생성: 먼저 앱 `스도쿠` Android(`~1580424878`)·iOS(`~4407658951`) 단위 목록을 조회해 보상형 단위가 있으면 재사용, 없으면 `sudoku_reward_android` / `sudoku_reward_ios`(보상 1개 `hint`, 서버 측 확인·게재빈도 설정 끔) 생성 → `ad_ids.dart` `androidRewardedProd`/`iosRewardedProd` 반영, README 광고 ID 표 2행 기록. **미완료**(2026-10-29, 브라우저 미연결). 그 전까지 릴리스 빌드에서 보상형은 항상 `unavailable`(무료 힌트·광고 제거 경로는 정상) | AI/사용자 | E1 | 콘솔 단위 목록 텍스트 대조, `ad_ids_test` 통과 |
 
 ## F. App Store (맥북 로컬 → 이후 CI)
@@ -140,7 +140,7 @@
 | [ ] | G2 **법적 문구 검수(검수 전 출시 금지)**: ATT 문구 ko·en, `privacyOptions*`, `privacyPolicy`, 개인정보처리방침 ko·en | 사용자 | A7 | 검수자·날짜 기록 |
 | [ ] | G3 31개 언어는 사용자 지시로 미검수 출시(README 사용자 확인 11). 문제가 보고되면 README 플랜 B로 제외 | 사용자 | A7 | 보고 접수 시 제외 커밋 |
 | [ ] | G4 스토어 등록정보(Play·App Store Connect) 기본 언어 영어(U.S.) **출시 필수**, 한국어 현지화 **필수**, 그 밖의 언어는 권장(사람이 번역). 언어별 스크린샷 | 사용자 | C5 · F1 | 콘솔 등록정보 언어 목록 |
-| [x] | G5 개인정보처리방침 영어본 호스팅 https://minbuild.github.io/sudoku/en/privacy.html (2026-10-26). App Store Connect 언어별 방침 URL 입력은 F4 | AI | D2 | 로그인 없이 열림 |
+| [x] | G5 개인정보처리방침 영어본 호스팅 https://play.lookjesus.com/sudoku/en/privacy (2026-12-03, 처음엔 minbuild.github.io). App Store Connect 언어별 방침 URL 입력은 F4 | AI | D2 | 로그인 없이 열림 |
 
 ## H. Firebase(세계 도전·주간 대결)
 

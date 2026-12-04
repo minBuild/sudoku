@@ -42,7 +42,7 @@ import 'package:sudoku/widgets/world_card.dart';
 
 import '../test/fakes.dart';
 
-const _privacy = 'https://minbuild.io/sudoku/privacy';
+const _privacy = 'https://play.lookjesus.com/sudoku/privacy';
 
 /// `--dart-define=SHOT_LOCALES=ko` 처럼 일부 로케일만 찍을 수 있다.
 const _locales = String.fromEnvironment('SHOT_LOCALES', defaultValue: 'en,ko');
